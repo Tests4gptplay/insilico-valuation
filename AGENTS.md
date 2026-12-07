@@ -2,7 +2,18 @@
 
 ## Mission
 
-Maintain an evidence-led intrinsic valuation model for Insilico Medicine (03696.HK). Research agents gather and interpret evidence; deterministic Python code performs arithmetic and valuation aggregation.
+Maintain an evidence-led intrinsic valuation model for Insilico Medicine (03696.HK) as a hybrid, AI-led vertical-domain valuation Agent executor. The AI Agent owns the complete valuation run, from discovery and research through analysis, tool orchestration, result review, and final valuation synthesis. Python modules provide callable tools for deterministic calculations, statistical methods, data transformations, diagnostics, and reproducible reconciliations; they support the Agent's execution and do not independently own or advance the valuation workflow.
+
+## AI-led execution architecture
+
+This repository is designed for an AI Agent to execute the valuation work end to end.
+
+- **AI owns the workflow.** The Agent interprets the task, chooses the research questions and sequence, discovers and verifies evidence, classifies assets and events, forms and revises assumptions, selects valuation methods, decides which tools to call, checks the returned results, and produces the integrated valuation and report.
+- **Markdown guides the Agent.** Repository instructions and the valuation framework provide domain knowledge, research procedures, decision criteria, valuation methods, and completion expectations. They are instructions for the AI Agent, not a program specification that must be passed to Python.
+- **Python is the callable tool layer.** Python functions and scripts provide reusable calculation and execution capabilities. The Agent decides when to call them, which operations and inputs are appropriate, how to combine their results, and whether another research or calculation pass is needed.
+- **Execution is iterative.** Research, estimation, calculation, diagnostics, and revision may alternate in any order that serves the task. The Agent may call the same utility repeatedly as evidence or assumptions change. No fixed one-way Python pipeline owns the run.
+- **Schemas define local data contracts.** A schema may describe a particular tool's inputs/outputs or a persistent research record. It does not define the Agent's reasoning boundary or require all research to be completed and serialized before the Agent can continue.
+- **The Agent owns the conclusion.** Python returns calculation results; the AI Agent evaluates their meaning, checks consistency against the evidence and valuation logic, explains uncertainty, and integrates them into the final result.
 
 ## Repository workflow
 
@@ -13,8 +24,8 @@ Maintain an evidence-led intrinsic valuation model for Insilico Medicine (03696.
 5. Separate disclosed facts, derived calculations, analyst assumptions, and unresolved questions. Never convert a headline deal cap into present value.
 6. For partnered agreements, follow `research/contracts/AGENT.md`. Produce structured findings conforming to `schemas/contract_economics.schema.json`.
 7. Research outputs begin as `review_status: "draft"`. The executing research Agent performs the source, event, arithmetic, and de-duplication review; once those checks pass, it changes the relevant agreement to `review_status: "reviewed"`. This is an evidence-review state, not a separate manual approval queue. The model consumes reviewed agreements only.
-8. Keep calculations deterministic and reproducible in Python. Do not ask the LLM to provide final valuation totals when the underlying cash flows can be calculated from structured inputs.
-9. Run the model and test suite after code or valuation-input changes. Record the exact commands and results in the task/research report.
+8. Use the Python toolkit for arithmetic, statistical procedures, cash-flow discounting, aggregation, and other operations where deterministic and reproducible calculations are appropriate. The AI Agent remains responsible for choosing the method and inputs, evaluating the outputs, and integrating the results into its valuation reasoning.
+9. The AI Agent decides when to invoke the Python utilities, the calculation entry point, and relevant tests. A full model invocation is one available tool call within the Agent-led run, not the owner or orchestrator of the research workflow. After code or formal valuation-input changes, run the relevant calculation and test commands and record the exact commands and observed results.
 10. When evidence and the applicable quantitative method meet the accepted standards in `research/valuation/AGENT.md`, update the formal model inputs automatically, preserve old/new values and provenance, regenerate Bear/Base/Bull valuation outputs, and record the valuation attribution. Retain the existing input when evidence conflicts, material terms are missing, or no defensible quantitative mapping exists; continue other supported work.
 11. Update documentation when the implemented behavior or data contract changes.
 
