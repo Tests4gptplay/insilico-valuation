@@ -239,3 +239,76 @@ A complete research run reports:
 - Model changes and tests actually executed.
 
 Do not describe unexecuted schema checks, model calculations, tests, commits, or check-ins as completed. After substantive repository work, post the minimal execution check-in required by root AGENTS.md.
+
+
+### Clinical signal profile and observability
+
+For every clinical program, create or refresh a Clinical Signal Profile for each materially distinct indication and pivotal trial. The profile characterizes how reliably the therapeutic effect can be detected, interpreted, replicated, and translated into a confirmatory study. It is a structured evidence layer used by the probability model, not a subjective score that is multiplied into a benchmark rate.
+
+Required dimensions:
+
+- **Onset and observation window:** pharmacological onset, time to measurable response, endpoint assessment schedule, and whether the expected biological effect can be observed within the trial duration.
+- **Effect magnitude and precision:** treatment-placebo or treatment-control difference, standardized effect where appropriate, standard error, confidence interval, and missing-data sensitivity.
+- **Clinical relevance:** prespecified minimal clinically important difference (MCID) or other accepted responder threshold, responder distribution, and functional benefit.
+- **Dose/exposure response:** dose-response shape, exposure-response relationship, target engagement, dose selection rationale, and evidence of a therapeutic window.
+- **Endpoint properties:** objective versus patient-/observer-reported components, validation status, reliability, within-subject variability, inter-rater/site variability, multiplicity, and endpoint hierarchy.
+- **Placebo and comparator behavior:** placebo response and variance, active comparator performance, rescue medication, background standard-of-care, and risk of assay sensitivity failure.
+- **Consistency and replication:** concordance across endpoints, doses, studies, sites, regions, and prespecified subgroups; independent replication where available.
+- **Durability:** persistence of benefit, rebound, tolerance, disease modification versus symptomatic effect, and follow-up completeness.
+- **Population heterogeneity:** phenotype, biomarker-defined enrichment, baseline severity, disease duration, comorbidities, and treatment-line differences.
+- **Safety and usable exposure:** adverse events, discontinuations, dose reductions, exposure duration, and whether the effective dose can be maintained in a larger/longer trial.
+
+Do not collapse these dimensions into a single hand-assigned "observability score". Preserve raw measurements and categorical descriptors. If a composite feature is used by a statistical model, its construction, scaling, missingness treatment, training cohort, and out-of-sample calibration must be documented.
+
+### Disease- and endpoint-specific reference classes
+
+Reference classes must be as specific as the available data support. Use a hierarchical structure:
+
+1. Therapeutic area and clinical phase transition.
+2. Disease family and specific indication/subtype.
+3. Disease pathology/phenotype and treatment setting (acute/chronic, first-line/later-line, symptomatic/disease-modifying).
+4. Modality, target, mechanism, and target-validation maturity.
+5. Endpoint family and its measurement properties.
+6. Trial design, sponsor experience, geography, and regulatory pathway where empirically supported.
+
+A pain program must not be grouped simply as "pain". Distinguish at least nociceptive and neuropathic pain, and further separate acute from chronic pain and clinically meaningful etiologies when source data allow. Record the pain model, patient population, background analgesia, endpoint instrument, assessment window, rescue medication, and abuse-potential classification as separate features. Do not assume that fast onset guarantees a higher probability of success; it may improve signal detectability, while placebo response, subjective endpoint noise, patient heterogeneity, durability, safety, and confirmatory-trial reproducibility remain relevant.
+
+The same principle applies to other indications: use disease-specific natural history, endpoint sensitivity, event rate, biomarker availability, placebo response, duration needed to observe benefit, and clinically meaningful effect thresholds. The endpoint/observability profile is an explanatory predictor, not a substitute for indication-specific outcome data.
+
+### Separate outcome labels and denominators
+
+Maintain separate datasets and model targets for:
+- Trial-level primary endpoint success (with the prespecified endpoint and analysis population).
+- Trial-level overall benefit-risk / development decision, where observable.
+- Program-level transition to the next clinical phase.
+- Program-level progression to regulatory filing.
+- Filing-level regulatory approval.
+- Eventual approval from the valuation-date state.
+
+Do not treat a program's administrative advancement as proof that its preceding trial met its primary endpoint. Do not treat sponsor discontinuation as clinical failure unless the evidence supports that classification. Record reasons for discontinuation (efficacy, safety, commercial, financing, strategic, operational, unknown) separately. Preserve censored, ongoing, and unknown-outcome programs as such; do not count them as failures.
+
+Each benchmark record must define its unit of analysis (trial, drug-indication program, asset, or phase transition), cohort entry rule, outcome window, success definition, numerator, denominator, censoring and missing-data treatment, and whether transitions are conditional on reaching the phase. Do not pool unlike units or calculate a transition rate from cumulative LOA values.
+
+### Statistical estimation and calibration
+
+Use a hierarchical model to partially pool sparse subgroups toward their parent reference class. A simple Beta-Binomial estimate may be used for a clearly defined binary transition cohort; richer hierarchical logistic or survival models may be used when record-level data support them. Do not infer a phase-specific transition rate from a Phase I-to-approval LOA.
+
+Project-specific clinical results should update the predictive probability for the next relevant event using a likelihood model or a predictive model validated on comparable historical trials. Include effect size and uncertainty, endpoint properties, trial design/power, dose/exposure response, replication, safety, durability, and population fit. Avoid double counting: if the transition benchmark already incorporates trial outcomes, do not apply a second generic "positive trial" uplift to the same event.
+
+Validate probability calibration separately from discrimination. Report Brier score/log loss and calibration plots or bins where sample size permits; use temporal or external validation rather than random-only splits when possible. A model that ranks programs well but produces poorly calibrated probabilities must not supply the formal point estimate without recalibration.
+
+### Geography, origin, and expedited pathways
+
+Store drug origin, sponsor domicile, trial site countries, participant population, global/multiregional design, and target regulator as distinct fields. Estimate geographic effects only from cohorts that match the question and account for bridging, ethnic sensitivity, GCP/inspection, endpoint acceptance, and regulatory requirements. Do not transfer a China-origin-in-US cohort rate to all US trials or a China-trial cohort rate to all NMPA/FDA pathways.
+
+Record Fast Track, Breakthrough Therapy, Accelerated Approval, Priority Review, Orphan Drug, and comparable designations with grant date, scope, qualifying endpoint, review effect, and confirmatory obligations. These are pathway variables; designation alone does not establish clinical efficacy and is not an automatic probability uplift.
+
+### Pain benchmark pilot
+
+Use analgesic development as the first validation case for disease/endpoint-aware probability estimation. Start with the published Maher et al. 2000–2020 cohort (469 pain development programs / 399 unique active ingredients) as an indication-specific cumulative benchmark: overall Phase I-to-approval 10.4%; nociceptive pain 13.3%; neuropathic pain 7.1%. The reported high-/low-abuse-potential cohorts (27.8% / 4.7%) are descriptive historical associations and must not be interpreted causally or used as a standalone adjustment.
+
+Add the 2015–2025 Pharmaprojects analgesic cohort reported in PAIN Research (2026) as a separate late-stage attrition dataset: Phase II failure 151/238 (63.4%); Phase III failure 49/87 (56.3%). Its outcome definition and cohort window differ from the Maher study; do not merge these rates or convert them into success rates for an individual program without checking the paper's methods and cohort construction.
+
+The pilot must expand beyond these two aggregate studies by extracting trial/program-level records where lawful and available, including indication subtype, mechanism, endpoint instrument, onset/assessment window, effect size, placebo response, dose response, replication, safety, and discontinuation reason. Acute nociceptive pain, chronic nociceptive pain, neuropathic pain, and other etiologies should be separate cohorts when sample sizes permit; otherwise use hierarchical pooling and disclose subgroup counts.
+
+The pilot's first output is a documented benchmark table and Clinical Signal Profile dataset with source-level provenance, cohort definitions, numerator/denominator, and uncertainty. Only after the dataset and outcome labels are reconciled should the probability estimator be fitted and evaluated. Do not alter any Insilico asset's formal probability solely because an aggregate pain benchmark exists; the pain pilot is a method-validation cohort, while Insilico-specific updates require program-matched evidence.
