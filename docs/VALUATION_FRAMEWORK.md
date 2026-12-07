@@ -488,3 +488,24 @@ Direct verified evidence with a clear field mapping is updated after source, dat
 When evidence conflicts, material contract terms are missing, or no defensible conversion method exists, the existing formal input is retained and the unresolved item is recorded; other supported work continues. When an economic relationship cannot be represented by the current schema or engine, the Agent specifies the missing fields and calculation, then makes the smallest structural change with tests and documentation before using that value.
 
 Each update preserves old and new values, supporting sources, derivation, update date, run identifier, and valuation impact. The run regenerates Bear/Base/Bull outputs and records module attribution, sensitivities, reconciliation results, and tests actually executed.
+
+
+### 12.8 Disease-specific clinical reference classes and endpoint observability
+
+Clinical probability estimation must distinguish disease and indication cohorts, mechanism/modality, trial endpoints, and the observability and reproducibility of therapeutic effects. A single phase-wide or broad therapeutic-area rate is only a parent prior. The model should use the narrowest adequately supported reference class and partially pool sparse subgroups toward broader cohorts.
+
+For each program/indication/trial, maintain a Clinical Signal Profile containing onset and observation window, effect magnitude and uncertainty, clinical relevance/MCID, dose/exposure response, endpoint objectivity and measurement reliability, placebo/comparator behavior, cross-study/site consistency, durability, population heterogeneity, safety, and usable exposure. Store source measurements and evidence. A hand-assigned composite observability score must not directly multiply or arbitrarily adjust a historical success rate. Any composite feature must have a documented construction and empirical calibration.
+
+A fast and pronounced effect can make a clinical signal easier to detect, but it is not by itself proof of a higher probability of phase transition or approval. The model must also account for endpoint noise, placebo response, population heterogeneity, durability, safety, and replication in the confirmatory trial. Disease-specific endpoint properties should be modeled as predictors only where historical or trial-level data support the relationship.
+
+Pain is the first validation cohort. At minimum, distinguish nociceptive and neuropathic pain, and separate acute/chronic settings and clinically meaningful etiologies when the sample supports it. Record pain instrument, assessment window, background analgesia, rescue medication, responder threshold, placebo response, and abuse-potential classification as distinct features.
+
+The initial published pain benchmarks are not interchangeable:
+- Maher et al. (2000–2020; 469 pain development programs / 399 unique active ingredients) report cumulative Phase I-to-approval probabilities: all pain 10.4%, nociceptive pain 13.3%, neuropathic pain 7.1%. High- and low-abuse-potential cohorts were 27.8% and 4.7%; these are descriptive associations, not causal adjustments.
+- PAIN Research (2026), using Pharmaprojects 2015–2025, reports late-stage discontinuation/failure rates of 151/238 (63.4%) in Phase II and 49/87 (56.3%) in Phase III. This cohort and outcome definition differ from Maher et al.; do not merge the datasets or mistake these attrition figures for program-specific trial-endpoint probabilities.
+
+Maintain separate labels and datasets for trial primary-endpoint success, overall trial benefit-risk, program phase transition, filing, regulatory approval, and eventual approval from the current valuation-date state. Define each cohort's unit, entry rule, outcome window, success definition, numerator, denominator, censoring, and missing-data treatment. Ongoing and unknown outcomes are not failures; administrative progression is not proof of endpoint success; sponsor discontinuation is classified by reason where evidence permits.
+
+Use Beta-Binomial estimates for well-defined binary cohorts and hierarchical logistic/survival models when record-level data support them. Validate calibration as well as ranking performance, preferably with temporal or external validation. Do not infer phase-specific transition rates from cumulative Phase I-to-approval LOA. Do not double-count a positive endpoint result if the phase-transition prior already embeds trial outcome information.
+
+Geographic fields must separately represent drug origin, sponsor domicile, trial countries, participant population, multiregional design, and target regulator. China-origin assets tested in the US, China-conducted trials intended for FDA submission, and domestic NMPA programs are distinct cohorts. Geography and expedited regulatory designations affect the model only through demonstrated data acceptability, bridging, trial design, timing, cost, or regulatory-pathway evidence.
