@@ -2,76 +2,58 @@
 
 ## Objective
 
-The AI valuation Agent researches each Insilico Medicine collaboration, license, co-development, and research agreement; reconstructs the economic rights retained by Insilico; and records event-level cash-flow findings for the integrated valuation.
+The AI valuation Agent independently discovers and researches each currently relevant Insilico Medicine collaboration, license, co-development, and research agreement. It reconstructs the rights and obligations retained by Insilico and estimates event-level future net cash flows where public evidence supports them.
 
-The task is to understand the economics of the agreement, not merely extract headline numbers. This Markdown file guides the AI Agent's research and judgment. It is not passed to Python as a workflow script.
+This file is a research method, not a list of agreements or a pre-filled economic database.
 
-## Required research sequence
+## Clean-start rule
 
-1. Read the matching agreement row in `data/assets.json`, relevant evidence-ledger entries, the current valuation report, and this instruction.
-2. Identify the contracting entities, program/target, indication, territory, agreement type, effective date, and any amendments, extensions, terminations, or successor arrangements.
-3. Search in this order:
-   - Signed agreement, exhibit, prospectus, HKEX filing, or other regulatory disclosure.
-   - Insilico announcement, investor presentation, interim/annual report.
-   - Partner announcement, partner filing, partner investor materials.
-   - Trial registries, regulatory disclosures, patents, and credible industry sources for program status and event timing.
-4. Follow source links and search for later updates. Record publication date and the date the source was accessed.
-5. Reconcile every disclosed amount against the existing asset register and evidence ledger. Identify amounts already received, recognized as revenue, recorded as receivables, or included in cash.
-6. Map each retained economic right and obligation into one or more dated cash-flow events.
-7. Explain each event's trigger, amount basis, expected year, probability, probability basis, territory, sales base, rate, duration, deductions, and cost obligations where disclosed.
-8. If a value or term is not public, preserve it as unknown. Use a range or an explicit analyst scenario only when a defensible external basis exists; label it as an analyst estimate and cite that basis.
-9. Write the agreement result to `research/contracts/findings/portfolio.json`, following `schemas/contract_economics.schema.json`. Keep `review_status: "draft"` until the result has been independently checked.
-10. Update `data/evidence_ledger.json` for material new sources and explain changes in the task note.
+- Discover the current agreement universe from current company and partner primary sources, regulatory filings, investor materials, and other reliable records.
+- Do not use a previous agreement list, task queue, portfolio file, evidence ledger, or valuation report to define the search boundary or supply facts.
+- Verify whether each agreement remains active, has been amended, terminated, superseded, or has generated a new program or right.
+- Reconstruct each agreement's terms and current status from dated evidence. Prior-run values are not assumptions or priors.
+- Use schemas/contract_economics.schema.json only as a temporary working-record shape. Create records in current-run temporary storage.
+- Do not persist agreement findings, source lists, payment schedules, assumptions, or contract valuation outputs in this repository or persistent Library. Deliver the integrated conclusion in the conversation.
 
-## Economic interpretation rules
+## Research sequence
 
-- **Upfronts:** distinguish announced, contracted, invoiced, received, and recognized amounts. A payment already received or recognized is historical, not a future asset cash flow.
-- **Research/project funding:** model payment schedules as inflows and the associated personnel, laboratory, compute, and delivery costs as outflows. The relevant value is the net retained economics.
-- **Development/regulatory milestones:** identify the exact trigger and whether it has already occurred. Model only unpaid future amounts.
-- **Commercial/sales milestones:** link the trigger to the contractual sales definition and avoid treating the maximum cap as an expected payment.
-- **Royalties:** identify rate tiers, net-sales definitions, territory, duration, deductions, royalty stacking, and product/indication scope. Build annual event rows only where sales and rate assumptions have a traceable basis.
-- **Co-development:** reconstruct cost-sharing, decision rights, development responsibilities, profit/loss split, and any upfront/milestone waterfall. Do not substitute a generic 50% share for an undisclosed contractual waterfall.
-- **Equity investments:** treat financing proceeds separately from operating collaboration economics; reconcile them to the balance sheet.
-- **Terminations and amendments:** update the affected event statuses and preserve the history/source trail.
+1. Identify the contracting entities, program/target, indication, territory, agreement type, effective date, and amendments, extensions, terminations, or successor arrangements.
+2. Search signed agreements, exhibits, prospectuses, HKEX filings, company announcements and presentations, partner announcements and filings, and relevant trial/regulatory records.
+3. Follow source links and search for later updates. Record publication date, event date, and access date in the working analysis.
+4. Reconcile disclosed amounts against current financial statements and payment status. Distinguish announced, contracted, invoiced, received, recognized, receivable, and unpaid amounts.
+5. Map each retained economic right and obligation into dated cash-flow events.
+6. Explain each event's trigger, amount basis, expected payment year, probability, probability basis, territory, sales base, royalty rate, duration, deductions, and cost obligations where disclosed.
+7. Preserve unavailable values as unknown. Use analyst estimates only where a defensible external basis exists, and label them explicitly.
+8. Review identity, source quality, event status, signs, timing, probability, receipts, obligations, and overlap before including any event in valuation.
+
+## Economic interpretation
+
+- Upfronts: distinguish announced, contracted, invoiced, received, and recognized amounts. Received or recognized payments are historical and must not be counted again as future asset cash flows.
+- Research/project funding: model funding inflows alongside personnel, laboratory, compute, and delivery costs. Value net retained economics.
+- Development/regulatory milestones: identify exact triggers and whether they have occurred. Model only unpaid future amounts.
+- Commercial/sales milestones: link triggers to contractual sales definitions. A maximum cap is not expected cash flow or present value.
+- Royalties: establish rates, net-sales definitions, territory, duration, deductions, stacking, and product/indication scope. Build annual cash flows only when the sales base and rate have a traceable basis.
+- Co-development: reconstruct cost sharing, decision rights, development responsibilities, profit/loss split, and payment waterfall. Do not substitute a generic retained percentage for an undisclosed contractual waterfall.
+- Equity investments: treat financing separately from operating collaboration economics and reconcile it to the balance sheet.
+- Amendments and terminations: update the current rights and event status using the latest effective disclosure.
 
 ## Event probability and timing
 
-- `probability` is the cumulative probability, as of the valuation date, that the specified event will be paid/earned. It is not automatically the clinical probability of approval.
-- For a milestone requiring several sequential conditions, estimate the joint probability once. Do not multiply the same clinical probability again in the Python model.
-- A fixed, unconditional receivable with high collectability may use a probability close to 1; explain the basis.
-- Timing is the expected payment year, not merely the year of a trial readout or milestone announcement.
-- Use the agreement's valuation-date status. A triggered-but-unpaid event can remain a future cash flow; a received, recognized, cancelled, waived, or expired event cannot.
-- Use signed `cash_flow_usd_m`: positive for cash retained by Insilico, negative for Insilico-funded costs or payments.
+- Probability is the cumulative probability, as of the valuation date, that the specified event will be paid or earned. It is not automatically the clinical probability of approval.
+- For sequential conditions, estimate the joint probability once; do not multiply the same clinical probability again in the calculation engine.
+- A fixed unconditional receivable may use a high collection probability if supported by evidence.
+- Timing is the expected payment year, not merely a trial readout or announcement year.
+- Triggered-but-unpaid events may remain future cash flows. Received, recognized, cancelled, waived, or expired events do not.
+- Use signed cash flows: positive for cash retained by Insilico, negative for company-funded costs and payments.
 
 ## Evidence and confidence
 
-Every included event must have at least one source reference and a concise rationale. Source references should point to stable URLs and, where possible, an evidence-ledger ID. Mark evidence as:
-- `primary`: signed agreement, filing, company/partner primary disclosure, registry, or regulator.
-- `secondary`: reputable independent reporting or industry research.
-- `analyst_estimate`: a modeled amount, probability, or timing derived from disclosed facts and explicitly stated assumptions.
+Every included event needs a source and concise rationale. Distinguish primary disclosure, independent secondary evidence, and analyst estimate. Never present analyst estimates as disclosed contract terms. Keep source facts separate from modeled assumptions.
 
-Never present analyst estimates as disclosed contract terms. Keep source facts and model assumptions in separate fields.
+## Calculation interface
 
-## Structured calculation input
+The Agent owns agreement discovery, source review, economic interpretation, and inclusion decisions. The contract schema is a data interface for temporary calculations, not a transfer of control to Python. Python may discount signed event cash flows after the Agent has established supported inputs. The Agent reviews the result, checks for overlap, and decides whether further research is required.
 
-The AI Agent owns agreement research, source review, economic interpretation, and the decision to include or exclude each event. The resulting JSON is a structured research record and a data interface for calculation tools; it is not a transfer of execution control from the Agent to Python.
+## Completion criteria
 
-Python is available to the Agent as a callable toolkit and execution harness. The Agent may invoke the contract calculation utility with this record, inspect the result, revise its research or assumptions, and call the utility again as needed.
-
-When the Agent chooses to invoke the current Python valuation utility with this file, the utility reads only agreements marked `review_status: "reviewed"` and events marked `valuation_treatment: "future_cash_flow"`. It discounts signed expected cash flows using the event probability and year. The utility does not infer missing contract terms. The AI Agent remains responsible for deciding whether the findings are sufficiently supported, interpreting the calculation, checking for overlap, and continuing the valuation run.
-
-Agreement names must exactly match the corresponding `name` in `data/assets.json` whenever the agreement is already present there. This lets the calculation replace that row's legacy future-PV fields rather than add a duplicate.
-
-## Deliverable
-
-For each agreement, provide:
-- Agreement identity and scope.
-- Rights and obligations retained by Insilico.
-- Source-backed payment and royalty waterfall.
-- Event-level cash-flow schedule.
-- Probability and timing rationale.
-- Received/recognized payment reconciliation.
-- Explicit unknowns and diligence questions.
-- Review status and update date.
-
-Prioritize agreements with material disclosed economics or active programs, including Lilly 2026, Exelixis USP1, Menarini KAT6/KIF18A, Takeda, SK, Servier, Qilu, CMS, Tenacia, Hygtia, Fosun, and Sanofi.
+For each material agreement, the integrated analysis should explain agreement identity and scope; rights and obligations retained by Insilico; source-backed payment and royalty waterfall; event-level future cash flows and their probability/timing basis; received/recognized payment reconciliation; explicit unknowns and their valuation impact; and overlap controls with proprietary assets and other agreements.
