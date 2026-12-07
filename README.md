@@ -30,6 +30,7 @@ Optional paths:
 python src/model.py \
   --inputs assumptions/base.json \
   --assets data/assets.json \
+  --contracts research/contracts/findings/portfolio.json \
   --out reports/latest.json
 ```
 
