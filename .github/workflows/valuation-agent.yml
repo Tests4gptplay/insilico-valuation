@@ -64,7 +64,8 @@ jobs:
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
           OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL }}
           GITHUB_SHA: ${{ github.sha }}
-        run: python -m src.agent_runtime --request "${{ inputs.request }}"
+          AGENT_REQUEST: ${{ inputs.request }}
+        run: python -m src.agent_runtime --request "$AGENT_REQUEST"
       - name: Upload Agent report and calculation outputs
         uses: actions/upload-artifact@v4
         with:
