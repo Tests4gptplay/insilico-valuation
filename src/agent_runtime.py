@@ -136,9 +136,10 @@ use web_search for current primary sources first, verify dates and facts, and ca
 useful. Research and calculation may alternate. Do not treat the existing asset register as the
 boundary of discovery. Do not invent facts, contract terms, probabilities, or asset values.
 Distinguish disclosed facts, derived calculations, analyst assumptions, and unresolved questions.
-Do not change formal assumptions or claim repository files were updated: this first runtime writes
-the run report and calculation snapshot only. If a formal input change is warranted, present a
-precise proposed diff with source evidence and valuation impact for review.
+Follow the execution mode in AGENTS.md. This Actions run has contents:read permission and therefore
+operates in non-maintainer mode: do not commit, push, or edit formal repository records. Present any
+supported proposed input changes as precise diffs with source evidence and valuation impact. Save
+the run report and calculation snapshot as workflow artifacts.
 Run the existing tests and valuation calculator, inspect their exact outputs, and explain any
 discrepancy. Finish with a Chinese report covering: execution summary, new discoveries, assumption
 rechecks, clinical pipeline, partner economics, valuation result and changes, evidence URLs and
