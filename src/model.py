@@ -5,6 +5,7 @@ All monetary inputs/outputs are USD millions unless otherwise stated.
 from __future__ import annotations
 import argparse, json
 from pathlib import Path
+from clinical_probability import estimate_transition_chain
 
 ROOT = Path(__file__).resolve().parents[1]
 RAMP = [0.10, 0.25, 0.45, 0.65, 0.80, 0.90, 1.00, 1.00, 0.90, 0.80]
@@ -36,6 +37,11 @@ def rentosertib_peak_sales(market: dict, scenario: dict) -> dict:
 
 def asset_rnpv(asset: dict, discount: float, approval_probability: float, peak_sales: float | None = None,
                launch_year: int | None = None, margin: float | None = None) -> dict:
+    clinical_probability_detail = None
+    transition_chain = asset.get("clinical_transition_chain")
+    if transition_chain:
+        clinical_probability_detail = estimate_transition_chain(transition_chain)
+        approval_probability = clinical_probability_detail["remaining_transition_probability"]
     peak = peak_sales if peak_sales is not None else asset["peak_sales_usd_m"]
     launch = launch_year if launch_year is not None else asset["launch_year"]
     fcf_margin = margin if margin is not None else asset["company_fcf_margin"]
@@ -51,7 +57,9 @@ def asset_rnpv(asset: dict, discount: float, approval_probability: float, peak_s
                          ((1.0 + discount) ** license["years_to_license"]))
     return {"self_development_rnpv_usd_m": self_development_value,
             "risked_license_option_pv_usd_m": license_value,
-            "selected_asset_value_usd_m": max(self_development_value, license_value)}
+            "selected_asset_value_usd_m": max(self_development_value, license_value),
+            "approval_probability_used": approval_probability,
+            "clinical_probability_detail": clinical_probability_detail}
 
 
 def contract_event_pv(event: dict, discount: float, valuation_year: int, scenario: str) -> dict:
