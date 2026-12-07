@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Tests4gptplay/insilico-valuation/blob/main/schemas/clinical_signal_profile.schema.json",
+  "title": "Clinical Signal Profile",
+  "type": "object",
+  "required": [
+    "program_id",
+    "indication",
+    "trial_id",
+    "as_of_date",
+    "evidence_ids",
+    "dimensions"
+  ],
+  "properties": {
+    "program_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "drug_name": {
+      "type": "string"
+    },
+    "indication": {
+      "type": "string"
+    },
+    "disease_subtype": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "trial_id": {
+      "type": "string"
+    },
+    "phase": {
+      "enum": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "filing",
+        "unknown"
+      ]
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "geography": {
+      "type": "object",
+      "properties": {
+        "drug_origin": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sponsor_domicile": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "trial_countries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "participant_population": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target_regulators": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "dimensions": {
+      "type": "object",
+      "properties": {
+        "onset_and_observation_window": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "effect_magnitude_and_precision": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "clinical_relevance_and_mc_id": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "dose_exposure_response": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "endpoint_properties": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "placebo_and_comparator_behavior": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "consistency_and_replication": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "durability": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "population_heterogeneity": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "safety_and_usable_exposure": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "outcome_labels": {
+      "type": "object",
+      "properties": {
+        "primary_endpoint_success": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "overall_trial_benefit_risk": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "program_phase_transition": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "transition_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "regulatory_filing": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "regulatory_approval": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "probability_update": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "reference_benchmark_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "estimator": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prior_probability": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "posterior_probability": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "interval": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "calibration_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "derivation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}
