@@ -17,6 +17,14 @@ Treat this repository as a hybrid, AI-led vertical-domain valuation Agent execut
 5. Structured files and schemas support particular records and tool calls. They do not prescribe a single mandatory research-to-Python handoff or require the Agent to finish all research before performing calculations.
 6. Python results are evidence for the Agent's reasoning, not the final valuation narrative. The Agent reviews assumptions, checks outputs against source evidence and economic logic, explains uncertainty, and owns the final integrated conclusion.
 
+## Who performs this run
+
+The Agent is the AI assistant currently working with this repository. It reads this guidance, researches current sources, evaluates clinical and commercial evidence, determines assumptions and valuation methods, and orchestrates the Python toolkit. There is no separate AI service that must be invoked to make the Agent work.
+
+GitHub Actions is used as a remote Python runner and CI facility when the current AI host needs repository code executed in a clean environment. Actions may compile the Python package, run tests, execute calculation utilities, and return artifacts. The current AI assistant then reads and interprets those results and continues the valuation. Running an Actions workflow is not itself an AI research run.
+
+Do not make the valuation Agent depend on an LLM API key, a second model, or an API-driven agent loop. The AI assistant conducting the task is the Agent. A separately hosted model service is a different deployment option and requires an explicit user decision.
+
 ## Required baseline
 
 Before a substantive run, read:
