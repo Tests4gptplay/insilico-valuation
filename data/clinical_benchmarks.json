@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Source-traceable clinical development benchmarks. Cohorts with different units, windows, and outcome definitions must remain separate.",
+  "benchmarks": [
+    {
+      "benchmark_id": "pain_maher_2000_2020_phase1_approval",
+      "source": {
+        "citation": "Maher DP et al. Estimates of Probabilities of Successful Development of Pain Medications. Anesthesiology. 2022;137:243-251.",
+        "doi": "10.1097/ALN.0000000000004265",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35504001/",
+        "data_source": "Citeline",
+        "observation_start": "2000-01-01",
+        "observation_end": "2020-06-30",
+        "publication_year": 2022
+      },
+      "unit_of_analysis": "pain drug development program / active ingredient",
+      "outcome": "cumulative Phase I to regulatory approval",
+      "conditional_transition": false,
+      "cohorts": [
+        {
+          "cohort_id": "all_pain",
+          "definition": "All pain medication development programs",
+          "probability": 0.104,
+          "standard_error": 0.015,
+          "sample_programs": 469,
+          "sample_unique_active_ingredients": 399
+        },
+        {
+          "cohort_id": "nociceptive_pain",
+          "definition": "Nociceptive pain medications",
+          "probability": 0.133,
+          "standard_error": 0.023
+        },
+        {
+          "cohort_id": "neuropathic_pain",
+          "definition": "Neuropathic pain medications",
+          "probability": 0.071,
+          "standard_error": 0.019
+        },
+        {
+          "cohort_id": "high_abuse_potential",
+          "definition": "Medications classified by study as having high perceived abuse potential",
+          "probability": 0.278,
+          "standard_error": 0.046,
+          "interpretation": "Descriptive historical association; not a causal effect or standalone probability adjustment."
+        },
+        {
+          "cohort_id": "low_abuse_potential",
+          "definition": "Medications classified by study as having low perceived abuse potential",
+          "probability": 0.047,
+          "standard_error": 0.012,
+          "interpretation": "Descriptive historical association; not a causal effect or standalone probability adjustment."
+        }
+      ],
+      "limitations": [
+        "These are cumulative Phase I-to-approval probabilities, not phase-specific transition probabilities.",
+        "Do not derive II-to-III or III-to-approval rates from these cumulative figures.",
+        "Pain subtype and abuse-potential cohorts may overlap; do not treat them as independent multipliers.",
+        "Program-level development success is not identical to primary-endpoint success in an individual trial."
+      ],
+      "model_use": "Indication-specific parent benchmark for pain pilot only; requires additional conditional transition and trial-level data before program-specific use."
+    },
+    {
+      "benchmark_id": "pain_pharmaprojects_2015_2025_late_stage_attrition",
+      "source": {
+        "citation": "Bridging the gap between mechanism and approval: Why 95% of analgesic trials fail to look beyond subjective scores and a proposal for change. PAIN Research. 2026;41(1):11-22.",
+        "url": "https://www.jstage.jst.go.jp/article/pain/41/1/41_11/_article",
+        "data_source": "Pharmaprojects",
+        "observation_start": "2015",
+        "observation_end": "2025",
+        "publication_year": 2026
+      },
+      "unit_of_analysis": "drug development program reaching the specified clinical phase",
+      "outcome": "program discontinuation / failure during phase, as reported by the study",
+      "conditional_transition": true,
+      "cohorts": [
+        {
+          "cohort_id": "phase2",
+          "phase": "II",
+          "failed": 151,
+          "total": 238,
+          "failure_rate": 0.634,
+          "success_or_progression_rate": 0.366
+        },
+        {
+          "cohort_id": "phase3",
+          "phase": "III",
+          "failed": 49,
+          "total": 87,
+          "failure_rate": 0.563,
+          "success_or_progression_rate": 0.437
+        }
+      ],
+      "limitations": [
+        "Study cohort and outcome definitions differ from Maher et al. and BIO/Informa; do not pool raw rates.",
+        "Program discontinuation is not always equivalent to a failed primary endpoint; retain discontinuation reason where available.",
+        "This is a late-stage attrition cohort, not a validated endpoint-observability model for individual analgesics."
+      ],
+      "model_use": "Separate descriptive late-stage attrition benchmark for analgesic research; use only after cohort definition and event classification are reconciled."
+    },
+    {
+      "benchmark_id": "bio_informa_2011_2020_all_indications",
+      "source": {
+        "citation": "BIO, Informa Pharma Intelligence, QLS Advisors. Clinical Development Success Rates and Contributing Factors 2011-2020.",
+        "url": "https://www.bio.org/clinical-development-success-rates-and-contributing-factors-2011-2020",
+        "report_pdf": "https://go.bio.org/rs/490-EHZ-999/images/ClinicalDevelopmentSuccessRates2011_2020.pdf",
+        "observation_start": "2011-01-01",
+        "observation_end": "2020-11-30",
+        "publication_year": 2021
+      },
+      "unit_of_analysis": "company-sponsored FDA registration-enabling drug-indication development program phase transition",
+      "outcome": "progression to next phase or suspension",
+      "conditional_transition": true,
+      "overall_phase1_to_approval_probability": 0.079,
+      "phase2_to_phase3_transition_probability": 0.289,
+      "programs": 9704,
+      "phase_transitions": 12728,
+      "limitations": [
+        "Broad global parent benchmark; not disease-, endpoint-, or geography-specific.",
+        "Only company-sponsored FDA registration-enabling programs were included.",
+        "Use detailed report tables for disease/modality transition rates before assigning subgroup values."
+      ],
+      "model_use": "Broad parent prior and cross-check; not a substitute for indication-specific and endpoint-aware cohorts."
+    }
+  ]
+}
