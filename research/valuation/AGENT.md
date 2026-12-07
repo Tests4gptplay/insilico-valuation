@@ -321,9 +321,9 @@ Store drug origin, sponsor domicile, trial site countries, participant populatio
 
 Record Fast Track, Breakthrough Therapy, Accelerated Approval, Priority Review, Orphan Drug, and comparable designations with grant date, scope, qualifying endpoint, review effect, and confirmatory obligations. These are pathway variables; designation alone does not establish clinical efficacy and is not an automatic probability uplift.
 
-### Pain benchmark pilot
+### Example benchmark dataset: analgesic development
 
-Use analgesic development as the first validation case for disease/endpoint-aware probability estimation. Start with the published Maher et al. 2000–2020 cohort (469 pain development programs / 399 unique active ingredients) as an indication-specific cumulative benchmark: overall Phase I-to-approval 10.4%; nociceptive pain 13.3%; neuropathic pain 7.1%. The reported high-/low-abuse-potential cohorts (27.8% / 4.7%) are descriptive historical associations and must not be interpreted causally or used as a standalone adjustment.
+The analgesic cohort is one worked example of the general classification-and-benchmark workflow, not a fixed taxonomy or default probability model for other pipelines. Use it when evaluating a pain indication; for every other pipeline, first classify that pipeline and research its own matched evidence. Start with the published Maher et al. 2000–2020 cohort (469 pain development programs / 399 unique active ingredients) as an indication-specific cumulative benchmark: overall Phase I-to-approval 10.4%; nociceptive pain 13.3%; neuropathic pain 7.1%. The reported high-/low-abuse-potential cohorts (27.8% / 4.7%) are descriptive historical associations and must not be interpreted causally or used as a standalone adjustment.
 
 Add the 2015–2025 Pharmaprojects analgesic cohort reported in PAIN Research (2026) as a separate late-stage attrition dataset: Phase II failure 151/238 (63.4%); Phase III failure 49/87 (56.3%). Its outcome definition and cohort window differ from the Maher study; do not merge these rates or convert them into success rates for an individual program without checking the paper's methods and cohort construction.
 
