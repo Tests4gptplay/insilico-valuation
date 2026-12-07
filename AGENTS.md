@@ -15,6 +15,17 @@ This repository is designed for an AI Agent to execute the valuation work end to
 - **Schemas define local data contracts.** A schema may describe a particular tool's inputs/outputs or a persistent research record. It does not define the Agent's reasoning boundary or require all research to be completed and serialized before the Agent can continue.
 - **The Agent owns the conclusion.** Python returns calculation results; the AI Agent evaluates their meaning, checks consistency against the evidence and valuation logic, explains uncertainty, and integrates them into the final result.
 
+## Who executes the AI Agent
+
+The AI Agent in this project is the AI assistant currently conducting the repository task (for example, ChatGPT in the active conversation). It reads and follows these repository instructions, performs web research, evaluates evidence, makes valuation decisions, and decides which repository tools and Python utilities to use. The repository does not require a second AI model or a separately deployed LLM process to act as the Agent.
+
+- The current host AI is the reasoning and research executor. Its available repository, web, and tool integrations determine how it reads files, searches sources, and invokes calculations.
+- Python is a callable toolkit. The host AI chooses and invokes the relevant Python functions or scripts, inspects their outputs, and decides the next step.
+- GitHub Actions is a remote Python execution and CI environment. It can install the project dependencies, run tests, execute deterministic model calculations, and return artifacts/logs to the host AI. It does not become the AI Agent and does not independently conduct research or make valuation decisions.
+- A workflow run that only passes tests or runs the valuation calculator is a Python/CI execution, not a completed AI-led valuation run.
+- Do not introduce an LLM API client, API key requirement, model selection setting, or nested AI-agent invocation as a prerequisite for the host AI to perform the valuation. Only add such an integration if the user explicitly requests a separately autonomous model service.
+- When the host AI cannot directly execute Python in its current environment, it may use an available remote execution mechanism such as GitHub Actions, then retrieve and inspect the outputs. The AI remains responsible for interpreting those outputs and continuing the research.
+
 ## Repository workflow
 
 1. Read this file, `research/valuation/AGENT.md`, `docs/VALUATION_FRAMEWORK.md`, the current valuation report, relevant assumptions, `data/assets.json`, and `data/evidence_ledger.json` before changing model inputs.
