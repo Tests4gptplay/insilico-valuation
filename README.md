@@ -8,6 +8,22 @@ The AI assistant conducting the run is the Agent. It owns research planning, sou
 
 GitHub Actions validates the Python toolkit. It does not independently perform research or generate a current valuation.
 
+## Latest valuation conclusion
+
+**Valuation date: 2026-12-07** · **Currency: USD; HKD per-share values translated at USD/HKD 7.8**
+
+| Scenario | Equity value (USD m) | Implied value per share (HKD) |
+|---|---:|---:|
+| Bear | 607 | 7.85 |
+| Base | 1,160 | 15.01 |
+| Bull | 3,266 | 42.23 |
+
+The Base case implies approximately **HK$15.01 per share**, based on approximately **603.203 million fully diluted shares**. The scenario range reflects different outcomes across net financial assets, existing partnered economics, retained clinical assets, discovery-program options, software/model economics, and future collaboration capacity.
+
+The latest observed share-price reference used in this run was **HK$32.24**. At that reference, the market price was above the Base estimate and close to the Bull-case per-share value. This is a valuation reference, not an input or anchor for future runs.
+
+This section records the completed conclusion only. On each new valuation run, independently reconstruct all current facts, rights, evidence, and assumptions; do not use this table as a starting value. After the new run is complete, replace this section's date, scenario table, and concise description with that run's final conclusion. Keep all research materials and intermediate calculations out of README and the repository.
+
 ## Run isolation
 
 No current asset register, valuation assumptions, evidence ledger, benchmark dataset, prior report, or scenario output is pre-filled in this repository. Every run must independently establish the valuation date and reconstruct the company’s financial position, capital structure, clinical and discovery assets, partnered rights, market assumptions, and relevant clinical reference classes from current sources.
