@@ -15,6 +15,12 @@ A reproducible sum-of-the-parts (SOTP) and risk-adjusted net present value (rNPV
 
 These are model outputs under the assumptions committed in this repository. Review `reports/valuation_refresh_2026-12-07.md` for the full valuation bridge, sensitivity discussion, and diligence priorities.
 
+## Agent execution model
+
+This repository is a hybrid, AI-led vertical-domain valuation Agent executor. The AI Agent owns the complete valuation run: it plans and performs research, verifies evidence, classifies assets and events, forms assumptions, selects valuation methods, invokes tools, reviews results, iterates, and produces the final valuation.
+
+The Markdown instructions provide the domain methodology and operating guidance for the Agent. Python modules are the Agent's callable toolkit for deterministic calculations, statistical methods, data transformations, diagnostics, and reproducible reconciliations. The Agent decides when and how to call these utilities, interprets their outputs, and determines the next action. Research and calculation can alternate throughout the run; the Python CLI is one available calculation operation, not a separate workflow owner.
+
 ## Run
 
 Requires Python 3.10+; the model uses only the Python standard library.
@@ -34,7 +40,7 @@ python src/model.py \
   --out reports/latest.json
 ```
 
-Running the model regenerates the full machine-readable calculation output at `reports/latest.json`. The committed file is a concise scenario snapshot for quick review.
+These commands invoke the Python calculation utility directly and regenerate the machine-readable output at `reports/latest.json`. During an Agent-led valuation run, the AI decides when to invoke this operation, reviews its results, and continues the research or calculation cycle as needed. The committed file is a concise scenario snapshot for quick review.
 
 ## Repository layout
 
@@ -79,7 +85,7 @@ The model discounts each signed event cash flow using its event probability and 
 
 ## Clinical probability model
 
-Clinical probability estimation is implemented in `src/clinical_probability.py`. The engine supports conditional phase-transition estimates with parent-class priors and keeps trial endpoint outcomes separate from program progression.
+Clinical probability estimation is available as a callable utility in `src/clinical_probability.py`. It supports conditional phase-transition estimates with parent-class priors and keeps trial endpoint outcomes separate from program progression. The AI Agent classifies each pipeline, researches the relevant evidence, supplies the selected cohort inputs, and interprets the utility's output.
 
 - **Research method:** [Clinical research instructions](research/valuation/AGENT.md)
 - **Evidence inputs:** [Clinical benchmark registry](data/clinical_benchmarks.json)
