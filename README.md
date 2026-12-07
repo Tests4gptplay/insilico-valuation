@@ -45,6 +45,10 @@ Running the model regenerates the full machine-readable calculation output at `r
 - `reports/valuation_refresh_2026-12-07.md` — human-readable valuation refresh and interpretation.
 - `tests/` — model reconciliation and behavior tests.
 
+## Valuation framework
+
+The model's valuation objective, SOTP structure, asset-level methods, platform economics, risk conventions, capital-structure scenarios, and implementation roadmap are documented in [Valuation Framework](docs/VALUATION_FRAMEWORK.md).
+
 ## Model architecture
 
 - **Net financial assets:** reported cash and current investments, less bank borrowings and lease liabilities, plus convertible-bond net proceeds in the full-conversion case.
