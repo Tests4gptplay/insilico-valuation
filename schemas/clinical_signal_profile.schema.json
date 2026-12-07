@@ -102,7 +102,7 @@
             "null"
           ]
         },
-        "clinical_relevance_and_mc_id": {
+        "clinical_relevance_and_mcid": {
           "type": [
             "object",
             "null"
