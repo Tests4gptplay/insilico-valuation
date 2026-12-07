@@ -6,16 +6,17 @@ Maintain an evidence-led intrinsic valuation model for Insilico Medicine (03696.
 
 ## Repository workflow
 
-1. Read this file, `docs/VALUATION_FRAMEWORK.md`, the current valuation report, relevant assumptions, `data/assets.json`, and `data/evidence_ledger.json` before changing model inputs.
+1. Read this file, `research/valuation/AGENT.md`, `docs/VALUATION_FRAMEWORK.md`, the current valuation report, relevant assumptions, `data/assets.json`, and `data/evidence_ledger.json` before changing model inputs.
 2. Identify the exact research question and the valuation module it affects.
 3. Search primary sources first: HKEX filings, company announcements and presentations, partner announcements/filings, trial registries, patents and regulatory sources. Use secondary sources to add context and cross-check.
 4. Record source URLs, publication dates, access dates, the exact fact supported, and the evidence class. Add material sources to `data/evidence_ledger.json` using the existing conventions.
 5. Separate disclosed facts, derived calculations, analyst assumptions, and unresolved questions. Never convert a headline deal cap into present value.
 6. For partnered agreements, follow `research/contracts/AGENT.md`. Produce structured findings conforming to `schemas/contract_economics.schema.json`.
-7. Research outputs begin as `review_status: "draft"`. After source and arithmetic review, change the relevant agreement to `review_status: "reviewed"`; the model consumes reviewed agreements only.
+7. Research outputs begin as `review_status: "draft"`. The executing research Agent performs the source, event, arithmetic, and de-duplication review; once those checks pass, it changes the relevant agreement to `review_status: "reviewed"`. This is an evidence-review state, not a separate manual approval queue. The model consumes reviewed agreements only.
 8. Keep calculations deterministic and reproducible in Python. Do not ask the LLM to provide final valuation totals when the underlying cash flows can be calculated from structured inputs.
 9. Run the model and test suite after code or valuation-input changes. Record the exact commands and results in the task/research report.
-10. Update documentation when the implemented behavior or data contract changes.
+10. When evidence and the applicable quantitative method meet the accepted standards in `research/valuation/AGENT.md`, update the formal model inputs automatically, preserve old/new values and provenance, regenerate Bear/Base/Bull valuation outputs, and record the valuation attribution. Retain the existing input when evidence conflicts, material terms are missing, or no defensible quantitative mapping exists; continue other supported work.
+11. Update documentation when the implemented behavior or data contract changes.
 
 ## Valuation integrity
 
@@ -23,8 +24,11 @@ Maintain an evidence-led intrinsic valuation model for Insilico Medicine (03696.
 - Model only Insilico's retained contractual economics, net of obligations and cost-sharing.
 - Distinguish received/recognized payments from future cash flows; reconcile historical receipts to financial statements and never count them twice.
 - Keep conditional, triggered-but-unpaid, recurring, and commercial cash flows distinct.
+- Clinical success probabilities use conditional phase-transition rates from a documented reference class selected by phase, disease/indication, and supported mechanism/modality cohorts. Multiply only transitions remaining from the valuation-date state. Update priors from project-specific evidence through a reproducible predictive or Bayesian method; do not invent qualitative adjustment factors. Trial geography and regulatory designations are assessed separately from clinical phase and do not receive automatic blanket probability adjustments.
 - Probabilities must describe the chance of the specific event occurring from the valuation date, with an explicit basis. Avoid multiplying nested probabilities twice.
 - Use event-level expected timing and signed net cash flows; partner-funded receipts are positive and Insilico obligations are negative.
+- Preserve Program ID, Agreement ID, Right ID, and Event ID across the lifecycle. PCC programs move out of the PCC valuation pool when human clinical development begins; continuing program tracking does not create duplicate value.
+- A completed and settled milestone exits future contract PV. Any surviving royalty, profit share, research payment, or other right remains as a separate future cash-flow schedule; if no economics survive, close the right. Reconcile receipts to financial assets and do not count the same cash flow twice.
 - Preserve agreement-level and asset-level identity to prevent duplicate SOTP inclusion.
 - Missing contract terms remain explicit unknowns. Do not infer confidential rates, thresholds, caps, or payment schedules from aggregate deal values.
 - Do not overwrite existing assumptions merely to make the model produce a larger or smaller result.
