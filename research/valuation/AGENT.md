@@ -25,6 +25,13 @@ The repository is a methodology and tooling library. Its data folders are not a 
 - The existing valuation framework is an outline of what the Agent must investigate, not a pre-filled conclusion or a list of facts to accept.
 - Build any structured JSON inputs only as temporary files in the current execution environment. Pass them to Python when useful; do not save them in repository data folders.
 
+## Task execution logging — Issue #2
+
+- Before beginning substantive work on a task, first add a `started` comment to repository Issue #2 with an ISO 8601 timestamp and concise activity label. This is the first execution action.
+- At task close-out, normally add a separate `completed` comment; use `partially completed` or `blocked` when applicable. Include timestamp, status, and concise activity label only.
+- Completion logging is expected practice, not a hard gate. If the completion comment is accidentally missed, deliver the completed work and add the record when noticed if its timestamp/status can be stated accurately.
+- Never put valuation results, research facts, source lists, assumptions, or conversation contents in Issue #2.
+
 ## Research cycle
 
 Conduct three complementary passes:
@@ -88,4 +95,6 @@ Present the completed valuation in the conversation, including:
 
 ## Run isolation and persistence
 
-**Do not persist run data.** Do not write sources, evidence ledgers, asset registers, benchmark datasets, clinical profiles, contract findings, assumptions, temporary inputs, intermediate calculations, scenario outputs, or valuation reports into the repository or persistent Library. Do not update files that a later run would load as defaults. Keep all working data in the current execution environment and deliver the final conclusion in the conversation. Persist a final conclusion only when the user explicitly requests that specific output. Never use previous run data as a starting point for a new valuation.
+**Keep run working data ephemeral.** Do not write sources, evidence ledgers, asset registers, benchmark datasets, clinical profiles, contract findings, assumptions, temporary inputs, intermediate calculations, scenario working tables, or machine-readable run outputs into the repository or persistent Library. Keep all working data in the current execution environment.
+
+**README final-conclusion update:** after each completed valuation, update only the designated latest-valuation section in the repository README with the final Bear/Base/Bull valuation table and a concise description of the completed conclusion. This is the routine, authorized persistence destination for the final valuation summary. Do not add research notes, evidence trails, asset-level working data, or intermediate assumptions there. The README summary is for readers; it must never be loaded as an input, prior, or anchor in a subsequent run. Every subsequent run starts from independently researched current evidence and rebuilds all assumptions. Never use previous run data as a starting point for a new valuation.
