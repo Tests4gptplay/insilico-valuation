@@ -56,6 +56,8 @@ Never present analyst estimates as disclosed contract terms. Keep source facts a
 
 The AI Agent owns agreement research, source review, economic interpretation, and the decision to include or exclude each event. The resulting JSON is a structured research record and a data interface for calculation tools; it is not a transfer of execution control from the Agent to Python.
 
+Python is available to the Agent as a callable toolkit and execution harness. The Agent may invoke the contract calculation utility with this record, inspect the result, revise its research or assumptions, and call the utility again as needed.
+
 When the Agent chooses to invoke the current Python valuation utility with this file, the utility reads only agreements marked `review_status: "reviewed"` and events marked `valuation_treatment: "future_cash_flow"`. It discounts signed expected cash flows using the event probability and year. The utility does not infer missing contract terms. The AI Agent remains responsible for deciding whether the findings are sufficiently supported, interpreting the calculation, checking for overlap, and continuing the valuation run.
 
 Agreement names must exactly match the corresponding `name` in `data/assets.json` whenever the agreement is already present there. This lets the calculation replace that row's legacy future-PV fields rather than add a duplicate.
