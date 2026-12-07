@@ -45,6 +45,24 @@ Research every known clinical program and search for newly disclosed programs. M
 - Remaining development phases, expected start/completion dates, development costs, and expected filing/launch dates.
 - Geographic data acceptability, bridging requirements, and the rights retained by Insilico in each territory.
 
+### Pipeline-first classification and benchmark discovery
+
+For every valuation run, classify each pipeline independently before selecting or estimating its clinical success probabilities. Do not begin from a fixed disease taxonomy, a preselected therapeutic-area dataset, or the examples already present in the repository. The target pipeline determines which classifications and reference classes need to be researched.
+
+Required sequence:
+1. **Define the event being estimated.** Identify the asset's current phase and estimate each remaining conditional event separately: trial primary-endpoint success, overall benefit-risk/development decision, phase transition, filing, and regulatory approval. State the unit of analysis and valuation-date status.
+2. **Build the pipeline classification.** Identify the disease and exact indication/subtype; pathology or phenotype; acute/chronic and treatment setting; intended treatment line; symptomatic versus disease-modifying objective; modality; target and mechanism; target validation; and relevant patient population. Record uncertainty and competing classifications rather than forcing an unsupported label.
+3. **Characterize clinical signal observability.** For the actual endpoint and trial context, investigate onset and observation window, effect size and precision, MCID/responder threshold, dose/exposure response, endpoint validity/reliability, measurement noise, placebo/comparator behavior, event rate, population heterogeneity, durability, safety/therapeutic window, and replication. Select only dimensions relevant to the disease and endpoint; do not assume every feature has the same meaning across therapeutic areas.
+4. **Search for matched historical evidence.** Search primary literature, trial registries, regulatory reviews, and credible development datasets for cohorts matching the event, phase, indication/subtype, mechanism/modality, endpoint family, and trial setting. Broaden one dimension at a time when samples are sparse, recording each relaxation. Search for both successes and failures, ongoing/censored cases, and discontinued programs with reasons.
+5. **Reconcile cohort definitions.** For every candidate benchmark record its source, period, unit (trial, drug-indication program, asset, or transition), cohort entry rule, success/failure definition, numerator, denominator, conditionality, follow-up window, censoring, geography, and exclusions. Do not combine incompatible cohorts or mistake cumulative LOA for a phase-specific transition rate.
+6. **Estimate and partially pool.** Select the narrowest defensible cohort. Use a hierarchical estimate that shrinks sparse indication/mechanism/endpoint subgroups toward the best-supported parent cohort. Show the subgroup sample size, prior, effective prior strength, posterior, interval, and sensitivity to alternative parent classes. If evidence is inadequate, retain a range or mark the probability unresolved rather than inventing precision.
+7. **Update with program-specific evidence.** Use actual trial data and a validated likelihood/predictive relationship to update the matched prior. Preserve effect estimates and uncertainty. Do not convert qualitative impressions into arbitrary probability multipliers. Avoid double-counting evidence already embedded in the transition cohort.
+8. **Explain the classification and valuation impact.** Report the chosen classification, alternatives considered, benchmark search strategy, included/excluded cohorts, probability by remaining transition, cumulative approval probability, uncertainty interval, and change to asset/equity value. Record which new evidence would cause reclassification or a probability update.
+
+The classification is a research result, not a permanent hard-coded lookup table. On each refresh, revisit it when the indication, mechanism, endpoint, population, standard of care, trial design, or evidence base changes. A pipeline may require multiple reference classes for different indications or materially different trials.
+
+Do not give a pipeline the success rate of a superficially similar disease or a convenient dataset. Similarity must be justified on the event definition and clinically relevant drivers of development success. If no sufficiently matched cohort exists, use a transparent parent prior with wider uncertainty and identify the missing evidence.
+
 ### Reference-class probability method
 
 Do not assign one universal success probability to every asset in the same nominal phase. Build or refresh a reference class using, in order of relevance:
