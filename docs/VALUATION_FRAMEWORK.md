@@ -509,3 +509,12 @@ Maintain separate labels and datasets for trial primary-endpoint success, overal
 Use Beta-Binomial estimates for well-defined binary cohorts and hierarchical logistic/survival models when record-level data support them. Validate calibration as well as ranking performance, preferably with temporal or external validation. Do not infer phase-specific transition rates from cumulative Phase I-to-approval LOA. Do not double-count a positive endpoint result if the phase-transition prior already embeds trial outcome information.
 
 Geographic fields must separately represent drug origin, sponsor domicile, trial countries, participant population, multiregional design, and target regulator. China-origin assets tested in the US, China-conducted trials intended for FDA submission, and domestic NMPA programs are distinct cohorts. Geography and expedited regulatory designations affect the model only through demonstrated data acceptability, bridging, trial design, timing, cost, or regulatory-pathway evidence.
+
+
+### 12.9 Initial deterministic clinical probability engine
+
+The first executable probability utility is implemented in `src/clinical_probability.py`. It provides a Beta-Binomial posterior for a defined binary phase-transition cohort, accepts a broader parent-class prior for partial pooling, and multiplies only the conditional transitions supplied for the asset's remaining development path. It separately records trial primary-endpoint outcome and program phase-transition outcome, including unknown outcomes and discontinuation reasons.
+
+The parent prior's effective sample size is an explicit calibrated input. The engine does not infer it from a single aggregate benchmark or qualitative judgment. Its approximate interval is diagnostic; production reporting should use exact Beta quantiles or a validated statistical implementation. Clinical Signal Profile dimensions are stored as evidence features and are not yet converted into numerical probability adjustments. That mapping requires trial-level training data and out-of-sample calibration.
+
+The pain benchmark registry is a source-indexed starting dataset, not yet a complete record-level training cohort. Its cumulative Phase I-to-approval probabilities and later-stage attrition rates remain separate. They are not used as phase-specific transition probabilities by this engine.
