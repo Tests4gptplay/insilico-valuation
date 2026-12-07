@@ -5,7 +5,7 @@ All monetary inputs/outputs are USD millions unless otherwise stated.
 from __future__ import annotations
 import argparse, json
 from pathlib import Path
-from clinical_probability import estimate_transition_chain
+try:\n    from .clinical_probability import estimate_transition_chain\nexcept ImportError:  # direct execution: python src/model.py\n    from clinical_probability import estimate_transition_chain
 
 ROOT = Path(__file__).resolve().parents[1]
 RAMP = [0.10, 0.25, 0.45, 0.65, 0.80, 0.90, 1.00, 1.00, 0.90, 0.80]
