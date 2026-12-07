@@ -26,6 +26,42 @@ class ModelTests(unittest.TestCase):
     def test_partnered_unquantified_future_rights_not_invented(self):
         self.assertEqual(self.result['scenarios']['base']['partnered_future_rights_pv_usd_m'], 0)
 
+    def test_draft_contract_findings_do_not_change_legacy_model(self):
+        from src.model import partnered_rights_value
+        draft = {"agreements": [{
+            "agreement_id": "TEST.AGREEMENT",
+            "agreement_name": self.assets["partnered_assets"][0]["name"],
+            "review_status": "draft",
+            "events": [{"event_id": "M1", "valuation_treatment": "future_cash_flow",
+                        "event_status": "conditional", "expected_year": 2028,
+                        "cash_flow_usd_m": 100.0, "probability": 0.5}]
+        }]}
+        detail = partnered_rights_value(draft, self.assets["partnered_assets"], 0.10, 2026, "base")
+        self.assertEqual(detail["reviewed_contract_pv_usd_m"], 0.0)
+        self.assertEqual(detail["replaced_legacy_agreements"], [])
+
+    def test_reviewed_contract_event_is_probability_weighted_and_discounted(self):
+        from src.model import partnered_rights_value
+        name = self.assets["partnered_assets"][0]["name"]
+        reviewed = {"agreements": [{
+            "agreement_id": "TEST.AGREEMENT",
+            "agreement_name": name,
+            "review_status": "reviewed",
+            "events": [{"event_id": "M1", "valuation_treatment": "future_cash_flow",
+                        "event_status": "conditional", "expected_year": 2028,
+                        "cash_flow_usd_m": 100.0, "probability": 0.5}]
+        }]}
+        detail = partnered_rights_value(reviewed, self.assets["partnered_assets"], 0.10, 2026, "base")
+        self.assertAlmostEqual(detail["reviewed_contract_pv_usd_m"], 100.0 * 0.5 / 1.1**2)
+        self.assertIn(name, detail["replaced_legacy_agreements"])
+
+    def test_received_contract_event_is_not_counted_as_future_value(self):
+        from src.model import contract_event_pv
+        event = {"event_id": "UPFRONT", "valuation_treatment": "future_cash_flow",
+                 "event_status": "received", "expected_year": 2026,
+                 "cash_flow_usd_m": 50.0, "probability": 1.0}
+        self.assertEqual(contract_event_pv(event, 0.10, 2026, "base")["pv_usd_m"], 0.0)
+
     def test_early_clinical_assets_have_separate_license_option_value(self):
         self.assertGreater(self.result['scenarios']['base']['other_clinical_rnpv_usd_m'], 0)
 
