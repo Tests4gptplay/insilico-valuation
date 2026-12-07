@@ -49,7 +49,7 @@ These commands invoke the Python calculation utility directly and regenerate the
 - `data/assets.json` — clinical assets, Rentosertib market build, and partnered-asset register.
 - `data/evidence_ledger.json` — source register, evidence classes, cited facts, and unresolved diligence items.
 - `AGENTS.md`, `research/valuation/AGENT.md`, and `research/contracts/AGENT.md` — repository, integrated valuation-research, and contract-research Agent instructions.
-- `research/contracts/findings/portfolio.json` — structured Agent research handoff consumed by the valuation model.
+- `research/contracts/findings/portfolio.json` — structured contract research records that the AI Agent may use when invoking contract valuation calculations.
 - `schemas/contract_economics.schema.json` — machine-readable contract research output schema.
 - `research/contracts/tasks/README.md` — initial agreement research queue.
 - `reports/latest.json` — concise machine-readable scenario snapshot; regenerated in full by the model.
@@ -64,7 +64,7 @@ The model's valuation objective, SOTP structure, asset-level methods, platform e
 
 The integrated valuation research instructions in `research/valuation/AGENT.md` define recurring research across clinical probability, territory-level commercial forecasts, contract economics, PCC lifecycle, platform cohorts, finance, and capital structure. The root `AGENTS.md` defines repository authority and automatic formal-input update rules. `research/contracts/AGENT.md` provides the specialist method for reconstructing retained agreement rights and obligations and writing event-level findings to `research/contracts/findings/portfolio.json`.
 
-The findings schema is `schemas/contract_economics.schema.json`. Each agreement starts as `review_status: "draft"`; after its evidence, payment reconciliation, event timing, probabilities, and retained economics are reviewed, mark it `review_status: "reviewed"`. The model consumes reviewed agreements and future-cash-flow events only. Reviewed agreement names replace matching legacy partnered-asset PV rows, avoiding duplicate inclusion; unmatched legacy rows remain in the calculation.
+The findings schema is `schemas/contract_economics.schema.json`. Each agreement starts as `review_status: "draft"`; the AI Agent changes it to `review_status: "reviewed"` after reviewing its evidence, payment reconciliation, event timing, probabilities, and retained economics. When the Agent invokes the current Python contract calculation utility, the utility uses reviewed agreements and future-cash-flow events. Reviewed agreement names replace matching legacy partnered-asset PV rows, avoiding duplicate inclusion; unmatched legacy rows remain in the calculation.
 
 Run the valuation with the contract findings file:
 
@@ -72,7 +72,7 @@ Run the valuation with the contract findings file:
 python src/model.py --contracts research/contracts/findings/portfolio.json
 ```
 
-The model discounts each signed event cash flow using its event probability and expected payment year. Scenario-specific event assumptions can be supplied for bear, base, and bull. Historical receipts and disclosure-only headline values remain outside future contract PV.
+The Python contract calculation utility discounts each signed event cash flow using its event probability and expected payment year when invoked by the AI Agent. Scenario-specific event assumptions can be supplied for bear, base, and bull. Historical receipts and disclosure-only headline values remain outside future contract PV.
 
 ## Model architecture
 
