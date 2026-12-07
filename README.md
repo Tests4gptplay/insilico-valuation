@@ -86,7 +86,7 @@ Clinical probability estimation is implemented in `src/clinical_probability.py`.
 - **Program/trial data structure:** [Clinical Signal Profile schema](schemas/clinical_signal_profile.schema.json)
 - **Implementation tests:** `tests/test_clinical_probability.py`
 
-The pain-development cohort is the first validation case. Cumulative Phase I-to-approval benchmarks and phase-specific attrition data are stored separately and are not treated as interchangeable transition probabilities.
+The Agent first classifies each pipeline and its remaining clinical events, then researches matched disease-, mechanism-, endpoint-, and trial-specific historical cohorts before estimating probabilities. The analgesic datasets are example evidence for pain programs; they do not define the model's fixed taxonomy or default probabilities.
 
 ## Evidence and assumptions
 
