@@ -126,6 +126,7 @@ def compute(inputs: dict, assets: dict, contract_data: dict | None = None):
     net_financial_assets = (cash["cash_and_cash_management_usd_m"] - cash["bank_borrowings_usd_m"]
                             - cash["lease_liabilities_usd_m"] + cash["convertible_net_proceeds_usd_m"])
     results = {}
+    valuation_year = int(str(inputs["valuation_date"])[:4])
     for name, sc in inputs["scenarios"].items():
         rs = inputs["rentosertib_scenarios"][name]
         market = rentosertib_peak_sales(assets["rentosertib_market"], rs)
@@ -198,10 +199,13 @@ def compute(inputs: dict, assets: dict, contract_data: dict | None = None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--inputs", default=str(ROOT / "assumptions/base.json"))
-    ap.add_argument("--assets", default=str(ROOT / "data/assets.json"))\n    ap.add_argument("--contracts", default=str(ROOT / "research/contracts/findings/portfolio.json"))
+    ap.add_argument("--assets", default=str(ROOT / "data/assets.json"))
+    ap.add_argument("--contracts", default=str(ROOT / "research/contracts/findings/portfolio.json"))
     ap.add_argument("--out", default=str(ROOT / "reports/latest.json"))
     args = ap.parse_args()
-    contract_path = Path(args.contracts)\n    contract_data = load_json(contract_path) if contract_path.exists() else None\n    result = compute(load_json(Path(args.inputs)), load_json(Path(args.assets)), contract_data)
+    contract_path = Path(args.contracts)
+    contract_data = load_json(contract_path) if contract_path.exists() else None
+    result = compute(load_json(Path(args.inputs)), load_json(Path(args.assets)), contract_data)
     out = Path(args.out); out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Valuation date: {result['valuation_date']}")
