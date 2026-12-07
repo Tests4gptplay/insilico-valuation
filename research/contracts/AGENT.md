@@ -2,9 +2,9 @@
 
 ## Objective
 
-Research each Insilico Medicine collaboration, license, co-development, and research agreement; reconstruct the economic rights retained by Insilico; and produce event-level cash-flow findings that the deterministic valuation model can consume.
+The AI valuation Agent researches each Insilico Medicine collaboration, license, co-development, and research agreement; reconstructs the economic rights retained by Insilico; and records event-level cash-flow findings for the integrated valuation.
 
-The task is to understand the economics of the agreement, not merely extract headline numbers.
+The task is to understand the economics of the agreement, not merely extract headline numbers. This Markdown file guides the AI Agent's research and judgment. It is not passed to Python as a workflow script.
 
 ## Required research sequence
 
@@ -52,11 +52,13 @@ Every included event must have at least one source reference and a concise ratio
 
 Never present analyst estimates as disclosed contract terms. Keep source facts and model assumptions in separate fields.
 
-## Model handoff
+## Structured calculation input
 
-The Python model reads only agreements marked `review_status: "reviewed"` and events marked `valuation_treatment: "future_cash_flow"`. It discounts the signed expected cash flow using the event probability and year. The model does not infer missing contract terms.
+The AI Agent owns agreement research, source review, economic interpretation, and the decision to include or exclude each event. The resulting JSON is a structured research record and a data interface for calculation tools; it is not a transfer of execution control from the Agent to Python.
 
-Agreement names must exactly match the corresponding `name` in `data/assets.json` whenever the agreement is already present there. This lets the model replace that row's legacy future-PV fields rather than add a duplicate.
+When the Agent chooses to invoke the current Python valuation utility with this file, the utility reads only agreements marked `review_status: "reviewed"` and events marked `valuation_treatment: "future_cash_flow"`. It discounts signed expected cash flows using the event probability and year. The utility does not infer missing contract terms. The AI Agent remains responsible for deciding whether the findings are sufficiently supported, interpreting the calculation, checking for overlap, and continuing the valuation run.
+
+Agreement names must exactly match the corresponding `name` in `data/assets.json` whenever the agreement is already present there. This lets the calculation replace that row's legacy future-PV fields rather than add a duplicate.
 
 ## Deliverable
 
