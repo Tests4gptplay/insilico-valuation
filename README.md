@@ -56,7 +56,7 @@ The model's valuation objective, SOTP structure, asset-level methods, platform e
 
 ## Agent-driven contract research
 
-Valuation research follows an integrated Agent workflow. `research/valuation/AGENT.md` directs recurring research across clinical probability, territory-level commercial forecasts, contract economics, PCC lifecycle, platform cohorts, finance, and capital structure. The root `AGENTS.md` defines repository authority and automatic formal-input update rules. `research/contracts/AGENT.md` provides the specialist method for reconstructing retained agreement rights and obligations and writing event-level findings to `research/contracts/findings/portfolio.json`.
+The integrated valuation research instructions in `research/valuation/AGENT.md` define recurring research across clinical probability, territory-level commercial forecasts, contract economics, PCC lifecycle, platform cohorts, finance, and capital structure. The root `AGENTS.md` defines repository authority and automatic formal-input update rules. `research/contracts/AGENT.md` provides the specialist method for reconstructing retained agreement rights and obligations and writing event-level findings to `research/contracts/findings/portfolio.json`.
 
 The findings schema is `schemas/contract_economics.schema.json`. Each agreement starts as `review_status: "draft"`; after its evidence, payment reconciliation, event timing, probabilities, and retained economics are reviewed, mark it `review_status: "reviewed"`. The model consumes reviewed agreements and future-cash-flow events only. Reviewed agreement names replace matching legacy partnered-asset PV rows, avoiding duplicate inclusion; unmatched legacy rows remain in the calculation.
 
