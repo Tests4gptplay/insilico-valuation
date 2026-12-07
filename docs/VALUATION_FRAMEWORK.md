@@ -40,6 +40,18 @@ Per-share value is calculated by dividing equity value by the share count approp
 
 The architecture is modular. Each economic right or cash flow should be assigned once to the module that best represents its source. The final SOTP bridge must reconcile all modules and disclose any residual or unallocated items.
 
+## 2.1 AI-led hybrid valuation Agent architecture
+
+This repository is a hybrid, AI-led vertical-domain valuation Agent executor. The AI Agent executes the valuation work end to end; Python supplies callable tools that the Agent uses as needed.
+
+- **AI Agent — execution and decision layer:** owns task interpretation, research planning, discovery, source verification, asset and event classification, economic analysis, assumption formation, method selection, tool selection, result review, iteration, and final valuation synthesis.
+- **Markdown — domain guidance:** defines the valuation framework, research standards, decision criteria, module methods, and execution expectations. Markdown instructions guide the Agent; they are not a program or workflow payload that must be passed to Python.
+- **Python — callable tool layer:** supplies deterministic calculation and data-processing capabilities, including probability utilities, rNPV and cash-flow calculations, discounting, aggregation, sensitivity analysis, diagnostics, and validation. The AI Agent chooses when to invoke each capability and how to use its result.
+- **Iterative execution:** the Agent may alternate research, estimation, calculation, and review in response to what it learns. It may call the same utility repeatedly as assumptions change. The valuation run is not owned by a fixed, one-way Python pipeline.
+- **Schemas and structured records:** define the data required by a specific calculation tool or durable research record. They support precise tool use and reproducibility without constraining the Agent's research reasoning or requiring a complete research-to-Python handoff before work can proceed.
+
+A Python command-line invocation can generate a reproducible calculation snapshot. It is one available operation within the Agent-led valuation run. The AI Agent remains responsible for interpreting the output, resolving inconsistencies, deciding the next research or calculation step, and presenting the final conclusion.
+
 ## 3. Valuation modules
 
 ### 3.1 Net financial assets
@@ -266,7 +278,7 @@ These items are a research and model-development agenda. They do not change the 
 
 ### 11.1 Purpose of a research run
 
-Each valuation run should operate as a repeatable company-research and model-update cycle. Its purpose is to discover material new information, re-check important existing assumptions, translate verified evidence into explicit economic variables, and determine whether the valuation inputs or model structure should change.
+Each valuation run is an AI-led, repeatable company-research and model-update cycle. The Agent discovers material new information, re-checks important existing assumptions, translates verified evidence into explicit economic variables, and determines whether valuation inputs or model structure should change. The Agent controls the execution and may interleave research, calculation, diagnostics, and revision as the findings require.
 
 The run should start from a recorded valuation date and a known repository/model baseline. It should compare the current information set with the preceding research run, while also revisiting older assumptions when their evidence has become stale, new information challenges them, or their valuation impact makes them important to re-test.
 
@@ -400,7 +412,7 @@ A run is complete as a research exercise when its findings, unresolved questions
 
 The existing `research/contracts/AGENT.md` remains the specialist method for reconstructing agreement-level economics. Its structured contract findings are one input stream within the wider research process described here.
 
-The research and valuation methodology has now been agreed. The integrated operating instructions are in research/valuation/AGENT.md; research/contracts/AGENT.md retains the agreement-specific reconstruction method; and root AGENTS.md governs repository authority, automatic input updates, reproducibility, and execution records. The Python valuation engine and run-record tooling still need to be developed to implement all of the intended calculations. Only behavior present in code and supported by executed tests should be reported as implemented.
+The research and valuation methodology is maintained in research/valuation/AGENT.md; research/contracts/AGENT.md retains the agreement-specific reconstruction method; and root AGENTS.md governs repository authority, automatic input updates, reproducibility, and execution records. The current Python modules provide callable calculation capabilities, with further quantitative utilities and run-record tooling remaining part of the implementation roadmap. These utilities support the AI Agent's end-to-end execution; they do not independently orchestrate the valuation run. Only behavior present in code and supported by executed tests should be reported as implemented.
 
 
 ## 12. Agreed quantitative methods and lifecycle rules
@@ -514,9 +526,9 @@ Use Beta-Binomial estimates for clearly defined binary cohorts and hierarchical 
 
 Geography must distinguish drug origin, sponsor domicile, trial countries, participant population, multiregional design, and target regulator. Estimate geographic effects only from cohorts that match the question and account for bridging, ethnic sensitivity, GCP/inspection, endpoint acceptance, and regulatory requirements. Expedited designations are pathway variables and do not automatically increase clinical efficacy probabilities.
 
-### 12.9 Initial deterministic clinical probability engine
+### 12.9 Initial deterministic clinical probability utility
 
-The first executable probability utility is implemented in `src/clinical_probability.py`. It provides a Beta-Binomial posterior for a defined binary phase-transition cohort, accepts a broader parent-class prior for partial pooling, and multiplies only the conditional transitions supplied for the asset's remaining development path. It separately records trial primary-endpoint outcome and program phase-transition outcome, including unknown outcomes and discontinuation reasons.
+The first callable probability utility is implemented in `src/clinical_probability.py`. The AI Agent selects and supplies the research-backed cohort inputs, invokes the utility when useful, and interprets its output within the wider clinical and valuation analysis. It provides a Beta-Binomial posterior for a defined binary phase-transition cohort, accepts a broader parent-class prior for partial pooling, and multiplies only the conditional transitions supplied for the asset's remaining development path. It separately records trial primary-endpoint outcome and program phase-transition outcome, including unknown outcomes and discontinuation reasons.
 
 The parent prior's effective sample size is an explicit calibrated input. The engine does not infer it from a single aggregate benchmark or qualitative judgment. Its approximate interval is diagnostic; production reporting should use exact Beta quantiles or a validated statistical implementation. Clinical Signal Profile dimensions are stored as evidence features and are not yet converted into numerical probability adjustments. That mapping requires trial-level training data and out-of-sample calibration.
 
