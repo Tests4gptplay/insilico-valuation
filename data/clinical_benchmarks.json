@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "description": "Source-traceable clinical development benchmarks. Cohorts with different units, windows, and outcome definitions must remain separate.",
+  "description": "Open, source-traceable clinical development benchmark registry. Each valuation run first classifies the target pipeline and then selects or researches matched cohorts. Current pain datasets are examples, not a closed taxonomy or default probability model. Cohorts with different units, windows, and outcome definitions must remain separate.",
   "benchmarks": [
     {
       "benchmark_id": "pain_maher_2000_2020_phase1_approval",
@@ -58,7 +58,7 @@
         "Pain subtype and abuse-potential cohorts may overlap; do not treat them as independent multipliers.",
         "Program-level development success is not identical to primary-endpoint success in an individual trial."
       ],
-      "model_use": "Indication-specific parent benchmark for pain pilot only; requires additional conditional transition and trial-level data before program-specific use."
+      "model_use": "Example indication-specific evidence for pain programs after pipeline-first classification; cumulative Phase I-to-approval only, not a phase-specific transition rate."
     },
     {
       "benchmark_id": "pain_pharmaprojects_2015_2025_late_stage_attrition",
@@ -96,7 +96,7 @@
         "Program discontinuation is not always equivalent to a failed primary endpoint; retain discontinuation reason where available.",
         "This is a late-stage attrition cohort, not a validated endpoint-observability model for individual analgesics."
       ],
-      "model_use": "Separate descriptive late-stage attrition benchmark for analgesic research; use only after cohort definition and event classification are reconciled."
+      "model_use": "Separate descriptive late-stage attrition evidence for pain programs after pipeline-first classification; not a default model prior and not a trial-endpoint success rate."
     },
     {
       "benchmark_id": "bio_informa_2011_2020_all_indications",
