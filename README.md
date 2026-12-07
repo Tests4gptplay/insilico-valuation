@@ -19,7 +19,7 @@ These are model outputs under the assumptions committed in this repository. Revi
 
 This repository is a hybrid, AI-led vertical-domain valuation Agent executor. The AI Agent owns the complete valuation run: it plans and performs research, verifies evidence, classifies assets and events, forms assumptions, selects valuation methods, invokes tools, reviews results, iterates, and produces the final valuation.
 
-The Markdown instructions provide the domain methodology and operating guidance for the Agent. Python modules are the Agent's callable toolkit for deterministic calculations, statistical methods, data transformations, diagnostics, and reproducible reconciliations. The Agent decides when and how to call these utilities, interprets their outputs, and determines the next action. Research and calculation can alternate throughout the run; the Python CLI is one available calculation operation, not a separate workflow owner.
+The Markdown instructions provide the domain methodology and operating guidance for the Agent. Python modules form the Agent's callable toolkit and execution harness for deterministic calculations, statistical methods, data transformations, diagnostics, and reproducible reconciliations. The Agent decides when and how to call these utilities, interprets their outputs, and determines the next action. Research and calculation can alternate throughout the run; the Python CLI is one available calculation operation, not a separate workflow owner.
 
 ## Run
 
