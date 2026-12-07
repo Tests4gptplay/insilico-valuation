@@ -77,7 +77,7 @@ The model discounts each signed event cash flow using its event probability and 
 - **Partnered rights:** future milestone and royalty value is included only where a contract-level future cash-flow estimate is supported by reviewed public disclosures. Headline deal caps and amounts already received are not capitalized again.
 - **PCC portfolio:** residual portfolio option value is modeled separately using explicit scenario assumptions.
 
-## Evidence and assumptions
+## Clinical probability research\n\nClinical probability research uses disease- and indication-specific reference classes, separate trial-endpoint and program-transition outcomes, and a structured Clinical Signal Profile. See [clinical research instructions](research/valuation/AGENT.md), [clinical signal schema](schemas/clinical_signal_profile.schema.json), and [clinical benchmark registry](data/clinical_benchmarks.json). The pain benchmark is the first validation cohort; aggregate cumulative approval rates and phase-specific attrition rates remain separate datasets.\n\n## Evidence and assumptions
 
 Every material input is traceable to `data/evidence_ledger.json`, `assumptions/base.json`, or `data/assets.json`. The evidence ledger distinguishes regulatory/company/partner primary disclosures, peer-reviewed or industry sources, and analyst assumptions. Items requiring signed-contract detail or later financial disclosure remain listed as open diligence items.
 
