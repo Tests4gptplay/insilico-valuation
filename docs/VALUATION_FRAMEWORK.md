@@ -118,7 +118,7 @@ Headline deal value is a contingent contractual ceiling or aggregate description
 
 Where signed agreement details are unavailable, use disclosed terms and explicit probability/timing assumptions only to the extent supportable. Mark missing terms as diligence items rather than silently treating an undisclosed term as known.
 
-**Current implementation:** The asset register records named partners, reported upfronts, milestone receipts, headline deal values, royalty descriptions, and evidence notes. Future milestone and royalty PV fields are currently zero where the reviewed public information does not support a contract-level cash-flow schedule. The code sums those PV fields but does not yet calculate agreement-level milestone or royalty cash flows. The contract-level rights waterfall is a priority design and evidence task.
+**Current implementation:** The asset register records named partners, reported upfronts, milestone receipts, headline deal values, royalty descriptions, and evidence notes. The Git-based Contract Intelligence Agent workflow is defined in `AGENTS.md` and `research/contracts/AGENT.md`. It researches agreement economics and writes event-level findings to `research/contracts/findings/portfolio.json`, conforming to `schemas/contract_economics.schema.json`. The Python model discounts reviewed future cash-flow events using signed net cash flow, event probability, expected payment year, and the model discount rate. Reviewed agreement names replace matching legacy partnered-asset PV rows; unmatched legacy rows remain in the bridge. The initial findings portfolio is empty, so the existing valuation is unchanged until researched agreements are added and reviewed.
 
 ### 3.5 AI R&D platform and continuing business value
 
