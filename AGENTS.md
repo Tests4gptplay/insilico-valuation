@@ -33,6 +33,32 @@ Maintain an evidence-led intrinsic valuation model for Insilico Medicine (03696.
 
 Make the smallest change that implements the requested research or model improvement. Preserve existing model behavior unless the task explicitly changes it. Do not introduce unrelated dependencies, generated artifacts, monitoring jobs, or release changes.
 
+## Execution modes and repository authority
+
+The research, evidence, quantification, and valuation standards are identical for every execution mode. Repository permissions determine where results are delivered and whether upstream files can be changed.
+
+### Maintainer / upstream write access
+
+When the executing agent has explicit write authorization to the original repository:
+- It may update formal model inputs, reviewed contract findings, evidence records, reports, and implementation files within the task scope.
+- Before changing formal inputs, complete evidence verification and quantify the parameter impact. Preserve the previous values and provenance in the repository's established history/ledger conventions.
+- Run the valuation and relevant tests after changes, inspect the resulting valuation deltas, and commit/push only within the granted authorization.
+- Record substantive execution in Issue #2 after the work.
+
+### Non-maintainer / no upstream write access
+
+When the executing agent can research and run the project but does not have write permission to the original repository:
+- Complete the requested research, evidence verification, quantitative analysis, and valuation calculation using the repository's current model and data as the baseline.
+- Present the resulting findings, updated parameter values (where evidence supports them), Bear/Base/Bull valuation results, valuation deltas, source references, unresolved items, and calculation/test status directly in the conversation.
+- Do not attempt to push, commit, open a pull request, or modify the original repository's formal inputs, reports, or research records. No result submission to the repository is required.
+- Local working-copy changes or temporary calculation files may be used when needed to run and verify the analysis; treat them as execution artifacts and deliver the substantive result in the conversation.
+- Add the minimal execution check-in to Issue #2 if commenting is available. The check-in is the only repository-side record required for this mode; it does not need to contain the research result or any sensitive details.
+- If Issue #2 cannot be commented on, state that the check-in could not be posted and provide the execution date/time and status in the conversation.
+
+### Choosing the mode
+
+Determine the available upstream permissions at the start of execution. Do not infer write access from the ability to read or clone the repository. If permission is absent or a write is rejected, continue in the non-maintainer mode rather than repeatedly attempting upstream writes. A user who explicitly authorizes a different delivery path may override this default for that task.
+
 ## AI execution check-in
 
 After an AI agent performs substantive work involving this repository (such as research, editing repository files, running the valuation model, or executing validation/tests), it must add a check-in comment to [the Agent execution check-in issue](https://github.com/Tests4gptplay/insilico-valuation/issues/2).
