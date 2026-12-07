@@ -1,0 +1,74 @@
+name: AI Valuation Agent
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_agent:
+        description: "Run the AI research and valuation Agent (requires OPENAI_API_KEY secret)"
+        required: true
+        type: boolean
+        default: false
+      request:
+        description: "Research task for the Agent"
+        required: false
+        type: string
+        default: "从当前仓库基线开始，执行一轮完整的英矽智能动态研究与估值复核。"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Python model and test baseline
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Run valuation model
+        run: python src/model.py --out reports/ci/model_snapshot.json
+      - name: Upload deterministic model output
+        uses: actions/upload-artifact@v4
+        with:
+          name: valuation-model-snapshot
+          path: reports/ci/model_snapshot.json
+          if-no-files-found: error
+          retention-days: 14
+
+  agent:
+    name: AI-led research and valuation
+    if: github.event_name == 'workflow_dispatch' && inputs.run_agent
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Agent dependency
+        run: python -m pip install --upgrade openai
+      - name: Run AI Valuation Agent
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: python -m src.agent_runtime --request "${{ inputs.request }}"
+      - name: Upload Agent report and calculation outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-valuation-agent-run
+          path: reports/agent_run/
+          if-no-files-found: error
+          retention-days: 30
