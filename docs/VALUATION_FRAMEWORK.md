@@ -260,9 +260,9 @@ The next methodology work should focus on:
 These items are a research and model-development agenda. They do not change the committed assumptions or valuation outputs until the relevant evidence, methodology, and implementation are separately reviewed.
 
 
-## 11. Research execution and iterative valuation workflow — design discussion
+## 11. Research execution and iterative valuation workflow
 
-**Status:** Proposed operating methodology for discussion. This section describes how a future research run should operate; it does not claim that the workflow or its proposed run artifacts are already implemented. It does not alter the committed model inputs or valuation outputs.
+**Status:** Agreed operating methodology. The executable research instructions are maintained in research/valuation/AGENT.md and the contract-specific method remains in research/contracts/AGENT.md. This methodology defines how research and future model updates should operate; it does not imply that every described calculation or automated tool is already implemented.
 
 ### 11.1 Purpose of a research run
 
@@ -400,4 +400,91 @@ A run is complete as a research exercise when its findings, unresolved questions
 
 The existing `research/contracts/AGENT.md` remains the specialist method for reconstructing agreement-level economics. Its structured contract findings are one input stream within the wider research process described here.
 
-The root `AGENTS.md`, module-specific research instructions, run-record schema, input interfaces, and automated execution workflow should be revised only after this research and valuation methodology has been discussed and agreed. The current section is a design basis for that discussion; it does not itself activate an automated research run or change the Python valuation engine.
+The research and valuation methodology has now been agreed. The integrated operating instructions are in research/valuation/AGENT.md; research/contracts/AGENT.md retains the agreement-specific reconstruction method; and root AGENTS.md governs repository authority, automatic input updates, reproducibility, and execution records. The Python valuation engine and run-record tooling still need to be developed to implement all of the intended calculations. Only behavior present in code and supported by executed tests should be reported as implemented.
+
+
+## 12. Agreed quantitative methods and lifecycle rules
+
+This section records the agreed method that governs future research runs and model reconstruction. Detailed search instructions, required research fields, and evidence-to-input procedures are maintained in research/valuation/AGENT.md.
+
+### 12.1 Clinical success probability
+
+Clinical probabilities are based on conditional transitions from the asset's valuation-date state, not one generic probability assigned to a phase label.
+
+For a program currently in phase \(s\):
+
+\[
+P(\mathrm{approval}\mid s,\mathrm{current\ evidence})
+=
+\prod_{k \in \mathrm{remaining\ transitions}}
+P(\mathrm{transition}_k\mid \mathrm{reached\ state}_k,\mathrm{current\ evidence})
+\]
+
+The reference class is selected by transition, development phase, disease/indication, and—where data support a meaningful distinction—modality and target/mechanism class. Every reference class records its observation period, transition definition, numerator, denominator, and sample size. Small target/mechanism samples are anchored to the broader disease-and-phase class through a documented hierarchical estimate.
+
+The reference-class rate is the prior. Project-specific evidence updates it through a reproducible predictive model or Bayesian likelihood update when an empirical likelihood is available. Trial effect size and uncertainty, endpoint relevance, design and power, dose response, consistency, safety, durability, population relevance, and replication inform the update. Qualitative impressions and p-values alone are not numerical likelihood ratios. Where a defensible mapping is unavailable, retain the existing estimate or represent uncertainty as a range rather than inventing an adjustment factor.
+
+Trial geography is assessed through target-market data acceptance, population relevance, inspection/GCP considerations, bridging needs, additional studies, cost, and timing. It does not receive a blanket success-probability discount or uplift. Expedited regulatory designations are tracked separately from clinical phase and may affect pathway, review timing, or obligations; they do not automatically establish efficacy or increase clinical success probability.
+
+### 12.2 Commercial market and sales forecast
+
+Commercial forecasts are built by program, indication, territory, treatment line, and year. The patient funnel distinguishes disease population, diagnosis, label eligibility, line-of-therapy eligibility, treatment adoption, treatment duration, and annual net price.
+
+For annual chronic treatment:
+
+\[
+\mathrm{Sales}_{r,i,t}
+=
+\mathrm{Treated\ patient\ years}_{r,i,t}
+\times
+\mathrm{Annual\ net\ price}_{r,i,t}
+\]
+
+For episodic or course-based treatment, use treatment courses multiplied by net price per course. The units must be explicit.
+
+Forecasts incorporate regional epidemiology, reimbursement and access, standard of care, competitors and launch timing, product differentiation, treatment duration, patent/exclusivity, generic or biosimilar entry, and price erosion. Company cash flow is then derived from the rights actually retained in each territory: owned commercialization, royalties, profit sharing, cost sharing, or no retained commercial right. Net sales must not be treated automatically as Insilico revenue.
+
+### 12.3 Contract settlement and continuing rights
+
+Contract economics are maintained as agreement, right, and event records. Historical receipts, recognized revenue, receivables, triggered-but-unpaid milestones, contingent milestones, and recurring royalties are distinct states.
+
+A completed payment is removed from future contract PV and reconciled to the financial records. If no economic right survives, the relevant right is closed and its future value is zero. If royalties, profit sharing, research payments, or other entitlements continue, the completed event is closed but the surviving right remains active as a dated future cash-flow schedule in the partnered-rights module. A triggered but unpaid amount remains only to the extent unpaid and collectible.
+
+The valuation capitalization of a surviving right is the discounted value of its future retained cash flows. The same future cash flows must not also appear as a separate capitalized asset amount. Agreement history is retained even when an individual right or event is closed.
+
+### 12.4 PCC lifecycle and platform value
+
+A stable Program ID follows each candidate through discovery, PCC, clinical development, and commercialization. A candidate exits the PCC valuation pool when human clinical development has actually begun, supported by trial initiation/first human dosing or an equivalent documented event. The transition preserves identity and history and assigns its valuation to the clinical-asset module or, where those economics have been licensed, to the partnered-rights module.
+
+A terminated candidate exits the active PCC value pool, with its reason and surviving rights recorded. A preclinical program already licensed to a partner may remain in the tracking inventory, but its economic value is assigned to the retained contract rights rather than duplicated in the unpartnered PCC pool.
+
+The AI platform model values future cohorts not yet generated as of the valuation date. Its drivers include annual throughput, candidate progression and conversion rates, stage timing, unit costs, partnering frequency, retained economics, platform capacity, and ongoing operating costs. Existing PCC programs are valued only in the PCC inventory; existing clinical programs only in clinical assets or partnered rights. Neither population is included again in future platform-generated cohorts.
+
+### 12.5 Finance, capital structure, and rights ownership
+
+The financial bridge uses valuation-date cash and investments, restricted/operational cash, debt, leases, financing proceeds, receivables, and other material claims. Convertible scenarios match the cash/debt treatment to the associated share-count treatment: full conversion retains proceeds and includes conversion shares; repayment reflects the repayment claim/cash flow and excludes conversion shares; other cases follow the executed terms.
+
+A rights register records, for each Program ID and Right ID, the owner/counterparty, territory, indication, exclusivity, right type, retained percentage or royalty, costs, duration, termination terms, evidence, lifecycle state, and valuation home. This register determines whether a future economic flow belongs in clinical assets, partnered rights, PCC, or platform value.
+
+### 12.6 Cross-module identity and de-duplication
+
+The model uses four linked identifiers:
+
+| Identifier | Purpose |
+|---|---|
+| Program ID | The drug/candidate across discovery, PCC, clinical development, and commercialization |
+| Agreement ID | The legal collaboration, license, or research agreement |
+| Right ID | A specific economic entitlement or obligation and its ownership, territory, and duration |
+| Event ID | A dated payment, milestone, royalty period, cost, or settlement event |
+
+A program can remain visible in tracking records after its valuation location changes. Tracking presence does not create a second asset value. Each future cash flow, cost, and obligation has one valuation home. Cash already received is reconciled to financial assets; it is not also capitalized as a future contract receipt.
+
+### 12.7 Automatic formal-input updates
+
+Once the applicable evidence and quantitative method meet the agreed quality standard, the research Agent updates the formal model input automatically, preserves the prior value and provenance, and regenerates the valuation. Routine evidence-backed updates do not wait in a manual approval queue.
+
+Direct verified evidence with a clear field mapping is updated after source, date, status, and arithmetic checks. Quantified estimates are also updated automatically when their reference data, sample, method, assumptions, and uncertainty treatment are reproducible. Bear/Base/Bull ranges are used where the evidence supports ranges.
+
+When evidence conflicts, material contract terms are missing, or no defensible conversion method exists, the existing formal input is retained and the unresolved item is recorded; other supported work continues. When an economic relationship cannot be represented by the current schema or engine, the Agent specifies the missing fields and calculation, then makes the smallest structural change with tests and documentation before using that value.
+
+Each update preserves old and new values, supporting sources, derivation, update date, run identifier, and valuation impact. The run regenerates Bear/Base/Bull outputs and records module attribution, sensitivities, reconciliation results, and tests actually executed.
