@@ -62,6 +62,23 @@ class ModelTests(unittest.TestCase):
                  "cash_flow_usd_m": 50.0, "probability": 1.0}
         self.assertEqual(contract_event_pv(event, 0.10, 2026, "base")["pv_usd_m"], 0.0)
 
+    def test_asset_rnpv_uses_explicit_remaining_transition_chain(self):
+        from src.model import asset_rnpv
+        asset = {
+            "peak_sales_usd_m": 100.0, "launch_year": 2030,
+            "company_fcf_margin": 0.2, "future_cost_pv_usd_m": 0.0,
+            "clinical_transition_chain": [
+                {"transition_id": "II_to_III", "successes": 30, "failures": 70,
+                 "parent_mean": 0.30, "prior_strength": 50},
+                {"transition_id": "III_to_approval", "successes": 60, "failures": 40,
+                 "parent_mean": 0.60, "prior_strength": 50}
+            ]
+        }
+        detail = asset_rnpv(asset, 0.12, 0.99)
+        expected = detail["clinical_probability_detail"]["remaining_transition_probability"]
+        self.assertAlmostEqual(detail["approval_probability_used"], expected)
+        self.assertNotAlmostEqual(detail["approval_probability_used"], 0.99)
+
     def test_early_clinical_assets_have_separate_license_option_value(self):
         self.assertGreater(self.result['scenarios']['base']['other_clinical_rnpv_usd_m'], 0)
 
