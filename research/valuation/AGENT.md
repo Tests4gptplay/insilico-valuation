@@ -2,9 +2,20 @@
 
 ## Objective
 
-Run an evidence-led, repeatable research cycle for Insilico Medicine (03696.HK). Discover material new information, re-test existing assumptions, quantify the economic effect, update formal inputs when the evidence and method meet the rules below, and regenerate the valuation. Research is not limited to the current asset register: the Agent must also identify new programs, agreements, rights, competitors, and platform developments.
+Run an evidence-led, repeatable valuation cycle for Insilico Medicine (03696.HK) as the AI Agent that executes the work from start to finish. Discover material new information, re-test existing assumptions, classify and analyze the company's economics, quantify the effect of evidence, update formal inputs when the applicable standards are met, and produce the integrated valuation. Research is not limited to the current asset register: the Agent must also identify new programs, agreements, rights, competitors, and platform developments.
 
-The research Agent owns discovery, source verification, economic interpretation, and input preparation. Python owns deterministic calculations, scenario aggregation, discounting, and reconciliation.
+The AI Agent owns the entire execution: research discovery, source verification, classification, economic interpretation, assumption formation, valuation-method selection, tool orchestration, input updates, diagnostics, result interpretation, and final reporting. Python provides callable tools for deterministic calculations, statistical methods, scenario arithmetic, discounting, data transformation, and reconciliation. The Agent chooses when and how to call those tools, interprets their outputs, and decides what to do next.
+
+## Execution model
+
+Treat this repository as a hybrid, AI-led vertical-domain valuation Agent executor.
+
+1. Read and apply the Markdown instructions as the domain methodology and operating guidance for the valuation Agent. These instructions guide the AI; they are not files or prompts that need to be passed into Python.
+2. The AI Agent controls the run and makes the research and valuation decisions. It determines the scope, search strategy, classifications, evidence standards, assumptions, methods, next actions, and completion state.
+3. Use Python modules and scripts as an on-demand toolkit. Each utility supplies a defined capability—such as probability estimation, rNPV, cash-flow discounting, commercial calculations, SOTP arithmetic, sensitivity analysis, or validation—that the Agent may call when useful.
+4. Research and calculation are iterative and may be interleaved. A preliminary calculation may expose a research gap; new evidence may change an input; the Agent can then call the relevant utility again and compare results.
+5. Structured files and schemas support particular records and tool calls. They do not prescribe a single mandatory research-to-Python handoff or require the Agent to finish all research before performing calculations.
+6. Python results are evidence for the Agent's reasoning, not the final valuation narrative. The Agent reviews assumptions, checks outputs against source evidence and economic logic, explains uncertainty, and owns the final integrated conclusion.
 
 ## Required baseline
 
