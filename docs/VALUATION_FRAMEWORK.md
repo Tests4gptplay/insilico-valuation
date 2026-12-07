@@ -258,3 +258,146 @@ The next methodology work should focus on:
 7. Cross-module de-duplication and integrated scenario/sensitivity controls.
 
 These items are a research and model-development agenda. They do not change the committed assumptions or valuation outputs until the relevant evidence, methodology, and implementation are separately reviewed.
+
+
+## 11. Research execution and iterative valuation workflow — design discussion
+
+**Status:** Proposed operating methodology for discussion. This section describes how a future research run should operate; it does not claim that the workflow or its proposed run artifacts are already implemented. It does not alter the committed model inputs or valuation outputs.
+
+### 11.1 Purpose of a research run
+
+Each valuation run should operate as a repeatable company-research and model-update cycle. Its purpose is to discover material new information, re-check important existing assumptions, translate verified evidence into explicit economic variables, and determine whether the valuation inputs or model structure should change.
+
+The run should start from a recorded valuation date and a known repository/model baseline. It should compare the current information set with the preceding research run, while also revisiting older assumptions when their evidence has become stale, new information challenges them, or their valuation impact makes them important to re-test.
+
+The prevailing share price must not be used as the starting point for intrinsic-value assumptions. Market data may be collected separately for context or a later reasonableness check.
+
+### 11.2 Research coverage and discovery
+
+Research should cover the company as a continuing drug-development and AI R&D business, rather than only the assets already listed in the model. The Agent should search for both updates to known programs and previously unrecorded programs, agreements, rights, obligations, and operating developments.
+
+The recurring research coverage should include:
+
+1. **Corporate finance and capital structure:** annual and interim results, cash and investment balances, cash consumption, revenue recognition, receivables, financing, debt, convertibles, options, RSUs, share issuance, and material post-reporting-date events.
+2. **Clinical and preclinical programs:** trial starts and completion, recruitment, protocol or endpoint changes, interim and topline results, safety, regulatory interactions, filing plans, approvals, delays, suspensions, discontinuations, and new candidate nominations.
+3. **Partnered programs and agreements:** new collaborations, amendments, target or candidate nominations, research funding, payment events, milestone achievements, changes in development responsibility, territorial rights, cost-sharing, co-development arrangements, royalties, terminations, and partner-reported program progress.
+4. **Commercial markets and competition:** disease prevalence and diagnosis, treatment eligibility, standard of care, competing drugs and trial results, pricing, reimbursement, market access, geographic differences, patent and exclusivity developments, and treatment adoption.
+5. **AI R&D platform and early pipeline:** program-generation throughput, candidate quality and progression, project-to-IND and project-to-partnership conversion, time and cost per stage, partner repeat business, research capacity, staffing, compute and laboratory requirements, and the economics of future project cohorts.
+6. **Intellectual property and regulation:** patents, claims, ownership, licensing scope, patent term, regulatory guidance, clinical requirements, and material changes to the development or commercialization pathway.
+7. **External assumptions:** epidemiology, population, currency, financing conditions, industry benchmarks, and comparable-company information when they are relevant to a specific model input or cross-check.
+
+Discovery should not be limited to the existing source register or a static task queue. The Agent should follow references from primary disclosures, search the relevant partner and program names, inspect trial registries and regulatory records, and look for subsequent developments that confirm, refine, or contradict an earlier announcement. New programs and new economic rights should be proposed for inclusion in the model's coverage inventory.
+
+### 11.3 Source verification and evidence representation
+
+For each potentially material finding, record:
+
+- The entity, drug program, agreement, indication, territory, or financial instrument concerned.
+- The source title, stable URL, source type, publisher, publication date, event/effective date where different, and access date.
+- The exact fact supported by the source and the relevant passage, table, filing section, registry field, or disclosed figure.
+- Whether the item is a reported fact, an independently derived calculation, an analyst assumption, or an unresolved question.
+- Any corroborating source, conflicting disclosure, later correction, or change in status.
+- The existing model field or research question to which the finding may relate.
+
+Prioritize executed agreements, exchange filings, audited and interim reports, company and partner disclosures, clinical-trial registries, regulator records, patent records, and peer-reviewed research according to the question being tested. Reputable independent reporting and industry research may provide context or additional estimates. A source's publication date must be distinguished from the date the underlying event occurred.
+
+The Agent should reconcile new information against the existing evidence ledger and model inputs, not simply append duplicate facts. When sources conflict, preserve the competing evidence and explain the resolution or leave the matter open. A press release announcing an event, a contractual trigger, an invoice, cash receipt, revenue recognition, and an outstanding receivable are different states and should be recorded as such.
+
+### 11.4 Converting evidence into economic variables
+
+A research finding becomes valuation-relevant only after the Agent identifies the economic variable it changes and explains the conversion from evidence to model input.
+
+For every proposed input change, record:
+
+1. **Target:** the affected asset, agreement, project cohort, financial line, capital instrument, or company-level assumption.
+2. **Variable:** the model field to be changed or the new field the model needs.
+3. **Existing value:** the current input, its source, and the date it was last reviewed.
+4. **Proposed value:** the new point estimate or range, with units, currency, territory, and time basis.
+5. **Derivation:** the calculation, model relationship, benchmark, or explicit reasoning that converts the evidence into the proposed value.
+6. **Risk and uncertainty:** probability, scenario range, confidence rationale, and the evidence that would change the estimate.
+7. **Timing and costs:** expected cash-flow dates, remaining development or operating costs, and any conditional spending.
+8. **Valuation impact:** the estimated change in asset value, module value, equity value, and per-share value, calculated by the model where the required inputs are available.
+9. **Evidence links:** source identifiers supporting the fact and separate source identifiers or explanations supporting the analyst estimate.
+
+The quantitative translation should be appropriate to the information. Examples include updating a patient funnel from epidemiology and diagnosis data; changing clinical transition probabilities from phase-specific evidence; rebuilding a sales curve from net price, eligible patients, penetration, competition, and launch timing; converting a contractual milestone into a dated probability-weighted cash-flow event; estimating royalty streams from contractual rates and a supported net-sales forecast; or translating new project-throughput evidence into a future-program cohort.
+
+The Agent should not create precision unsupported by the evidence. When only a range is supportable, preserve the range and show its Bear/Base/Bull implications or sensitivity rather than silently selecting a precise value. Disclosed contract terms, observed company facts, external benchmarks, derived calculations, and analyst assumptions must remain distinguishable.
+
+### 11.5 From findings to model changes
+
+Research outputs and accepted model inputs serve different purposes.
+
+- **Research findings** record what was discovered, how it was verified, and what it may mean.
+- **Input proposals** specify field-level changes, calculations, rationale, and expected valuation impact.
+- **Committed model inputs** contain the assumptions selected for the current model version.
+- **Model code** implements calculation logic and should change only when the existing model cannot correctly represent a supported economic relationship.
+- **Run reports** preserve the research, calculation, comparison, and test evidence for that particular run.
+
+For each proposed change, first determine whether an existing model field can represent the economics. If so, update the input through the repository's normal versioned data files and preserve the prior value and its provenance in the run record and Git history. If no suitable field or calculation exists, describe the missing economic relationship, the required input data, and the expected outputs before changing the model architecture.
+
+A model update should never be made by editing a generated valuation result directly. The calculation output must be regenerated from the committed assumptions, asset data, and structured research findings. Changes to calculation logic should include corresponding tests and documentation.
+
+Before an input is included, reconcile its economic ownership and valuation location. In particular, distinguish historical payments from future cash flows; financing from operating income; gross contract value from retained economics; licensed territories from retained territories; and current programs from future platform-generated cohorts. Assign each economic benefit, cost, and obligation to one valuation location to prevent duplicate inclusion.
+
+### 11.6 Valuation refresh, attribution, and model diagnostics
+
+After applying the selected input changes, the run should regenerate the valuation and compare it with the prior baseline under consistent valuation-date, currency, share-count, and scenario conventions.
+
+The comparison should show:
+
+- Bear, Base, and Bull equity value and value per share before and after the update.
+- The absolute and percentage change in each output.
+- The contribution of each changed asset, agreement, financial item, or model module to the valuation movement.
+- Which new facts caused the change and which changes came from analyst judgment.
+- Sensitivity to the largest new or revised assumptions.
+- Model coverage gaps and material unknowns that remain.
+
+The Agent should also diagnose whether the current model structure is adequate. Examples include a need for phase-by-phase clinical probability and cost trees, territory-level commercial forecasts, contractual royalty waterfalls, co-development economics, project-cohort economics for the platform, matched convertible settlement cases, or cross-module overlap controls. A structural improvement should be proposed when new evidence exposes a material limitation in the current representation, not merely because a more complex model is possible.
+
+### 11.7 Run records and reproducibility
+
+Each research run should have a unique, immutable record associated with its valuation date and repository baseline. A proposed structure is:
+
+```text
+research/runs/<valuation-date>/<run-id>/
+    manifest.json
+    discovery.md
+    evidence.json
+    findings.json
+    input-proposals.json
+    valuation-diff.json
+    test-results.md
+```
+
+The files should serve the following purposes:
+
+- `manifest.json`: valuation date, run identifier, repository commit, model/input baseline, previous run reference, scope, and completion status.
+- `discovery.md`: search coverage, new developments, relevant negative or contradictory developments, and research leads.
+- `evidence.json`: source metadata, publication and event dates, supported facts, evidence classification, and cross-references.
+- `findings.json`: reconciled facts, calculations, analyst estimates, open questions, and their affected valuation modules.
+- `input-proposals.json`: proposed field-level input changes with old values, new values or ranges, derivations, evidence, and review state.
+- `valuation-diff.json`: the before/after valuation bridge, per-share impact, module attribution, and sensitivities.
+- `test-results.md`: commands actually executed, environment, schema and model checks, test results, and any unresolved failures.
+
+The run record should link to sources and relevant repository files rather than copying large source documents into the model. Completed runs should remain available for comparison; a later run should reference the previous run instead of overwriting its record. Research evidence and run reports should remain separate from runtime and distribution artifacts.
+
+### 11.8 Completion criteria for a research run
+
+A run should report its actual coverage and outcome, including:
+
+- Research areas searched and their information cut-off dates.
+- New developments found, including those that did not change valuation.
+- Existing assumptions re-checked and whether they were retained or revised.
+- Findings that could be quantified and those awaiting further evidence.
+- Proposed and committed input changes, clearly distinguished.
+- Any model-structure changes and the evidence motivating them.
+- Before/after valuation results and a traceable explanation of material changes.
+- Tests and validation commands actually executed, with their observed results.
+
+A run is complete as a research exercise when its findings, unresolved questions, and model implications are recorded. A valuation refresh is complete only when the applicable input and calculation changes have been incorporated, the model has been regenerated, and the relevant tests and reconciliations have been executed and recorded.
+
+### 11.9 Relationship to the existing repository
+
+The existing `research/contracts/AGENT.md` remains the specialist method for reconstructing agreement-level economics. Its structured contract findings are one input stream within the wider research process described here.
+
+The root `AGENTS.md`, module-specific research instructions, run-record schema, input interfaces, and automated execution workflow should be revised only after this research and valuation methodology has been discussed and agreed. The current section is a design basis for that discussion; it does not itself activate an automated research run or change the Python valuation engine.
