@@ -1,0 +1,92 @@
+{
+  "valuation_date": "2026-12-07",
+  "fx_usd_hkd": 7.8,
+  "discount_rate": 0.12,
+  "shares": {
+    "issued_m": 586.438946,
+    "treasury_shares_m": 1.92,
+    "convertible_new_m": 41.174737,
+    "options_outstanding_m": 14.993692,
+    "rsu_unissued_m": 0.266678,
+    "ungranted_post_ipo_option_pool_m": 24.055616,
+    "include_ungranted_pool_in_fd": false,
+    "basis_note": "HKEX Nov-2026 monthly return: issued shares excluding treasury 586.438946m; 1.92m treasury shares; 14.993692m options outstanding, of which the return reports 12.681585m shares issuable/transferrable on exercise; 0.266678m RSUs capable of issuance/transfer; convertible bond can convert into 41.174737m shares. FD uses the reported 12.681585m underlying shares issuable, not the raw option contract count. Ungranted post-IPO option capacity 24.055616m is disclosed separately and excluded.",
+    "options_issuable_m": 12.681585
+  },
+  "net_financial_assets": {
+    "cash_and_cash_management_usd_m": 584.818,
+    "bank_borrowings_usd_m": 14.682,
+    "lease_liabilities_usd_m": 4.974,
+    "convertible_net_proceeds_usd_m": 301.6,
+    "h2_net_cash_change_usd_m": 0.0,
+    "note": "Cash and current investment portfolio = bank cash 357.617 + current financial assets at FVTPL 118.251 + term deposits >3 months 108.950 = 584.818m. Less bank borrowings 14.682m and total current/non-current lease liabilities 4.974m. Add convertible net proceeds 301.6m under full-conversion share-count case. H2 cash movement remains an explicit neutral placeholder pending FY2026 disclosure."
+  },
+  "rentosertib_scenarios": {
+    "bear": {
+      "diagnosed_share": 0.15,
+      "treatment_eligible_share": 0.65,
+      "peak_treatment_penetration": 0.15,
+      "net_annual_price_usd": 8000,
+      "approval_probability": 0.25,
+      "launch_year": 2031,
+      "fcf_margin": 0.12,
+      "global_ipf_patients": 1162000
+    },
+    "base": {
+      "diagnosed_share": 0.2,
+      "treatment_eligible_share": 0.75,
+      "peak_treatment_penetration": 0.2,
+      "net_annual_price_usd": 16667,
+      "approval_probability": 0.45,
+      "launch_year": 2030,
+      "fcf_margin": 0.15,
+      "global_ipf_patients": 1469100
+    },
+    "bull": {
+      "diagnosed_share": 0.3,
+      "treatment_eligible_share": 0.8,
+      "peak_treatment_penetration": 0.3,
+      "net_annual_price_usd": 20000,
+      "approval_probability": 0.6,
+      "launch_year": 2029,
+      "fcf_margin": 0.2,
+      "global_ipf_patients": 3000000
+    }
+  },
+  "scenarios": {
+    "bear": {
+      "partnered_multiplier": 1.0,
+      "pcc_multiplier": 0.6,
+      "rd_franchise_usd_m": 0.0,
+      "ai_increment_usd_m": 0.0,
+      "h2_net_cash_change_usd_m": -75.0
+    },
+    "base": {
+      "partnered_multiplier": 1.0,
+      "pcc_multiplier": 1.0,
+      "rd_franchise_usd_m": 0.0,
+      "ai_increment_usd_m": 0.0,
+      "h2_net_cash_change_usd_m": 0.0
+    },
+    "bull": {
+      "partnered_multiplier": 1.0,
+      "pcc_multiplier": 1.0,
+      "rd_franchise_usd_m": 100.0,
+      "ai_increment_usd_m": 50.0,
+      "h2_net_cash_change_usd_m": 75.0
+    }
+  },
+  "pcc_portfolio": {
+    "unmodeled_program_count": 16,
+    "bear_upfront_per_license_usd_m": 12.0,
+    "base_upfront_per_license_usd_m": 20.0,
+    "bull_upfront_per_license_usd_m": 25.0,
+    "bear_license_probability": 0.25,
+    "base_license_probability": 0.4,
+    "bull_license_probability": 0.55,
+    "bear_future_cost_pv_usd_m": 180.0,
+    "base_future_cost_pv_usd_m": 150.0,
+    "bull_future_cost_pv_usd_m": 125.0,
+    "note": "Retained from the prior model rather than re-parameterized in this update. Program count is a rough residual after separately identified assets; all license economics and costs remain analyst assumptions."
+  }
+}
