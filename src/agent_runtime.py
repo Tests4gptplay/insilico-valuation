@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN_DIR = ROOT / "reports" / "agent_run"
-MODEL = os.environ.get("OPENAI_MODEL", "gpt-5.1")
+MODEL = os.environ.get("OPENAI_MODEL", "gpt-6.2-astra")
 
 
 def read_repo_file(path: str) -> dict:
@@ -176,6 +176,7 @@ publication dates, unresolved questions, and exact tool/test results. Never fabr
         response = client.responses.create(
             model=os.environ.get("OPENAI_MODEL", MODEL),
             previous_response_id=response.id,
+            instructions=instructions,
             input=outputs,
             tools=TOOLS,
             max_output_tokens=12000,
