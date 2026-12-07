@@ -4,7 +4,7 @@
 
 Run an evidence-led, repeatable valuation cycle for Insilico Medicine (03696.HK) as the AI Agent that executes the work from start to finish. Discover material new information, re-test existing assumptions, classify and analyze the company's economics, quantify the effect of evidence, update formal inputs when the applicable standards are met, and produce the integrated valuation. Research is not limited to the current asset register: the Agent must also identify new programs, agreements, rights, competitors, and platform developments.
 
-The AI Agent owns the entire execution: research discovery, source verification, classification, economic interpretation, assumption formation, valuation-method selection, tool orchestration, input updates, diagnostics, result interpretation, and final reporting. Python provides callable tools for deterministic calculations, statistical methods, scenario arithmetic, discounting, data transformation, and reconciliation. The Agent chooses when and how to call those tools, interprets their outputs, and decides what to do next.
+The AI Agent owns the entire execution: research discovery, source verification, classification, economic interpretation, assumption formation, valuation-method selection, tool orchestration, input updates, diagnostics, result interpretation, and final reporting. The Python package serves as the Agent's callable toolkit and execution harness, exposing deterministic calculations, statistical methods, scenario arithmetic, discounting, data transformation, and reconciliation. The Agent chooses when and how to call those capabilities, interprets their outputs, and decides what to do next.
 
 ## Execution model
 
