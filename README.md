@@ -70,3 +70,7 @@ Key conventions:
 ## Reproducibility
 
 The model uses only the Python standard library. The committed assumptions and asset register reproduce the valuation outputs shown above; run the commands to regenerate the full calculation detail and execute the tests.
+
+## Support / 支持项目
+
+[GitHub Sponsors](https://github.com/sponsors/Tests4gptplay) · [Ko-fi](https://ko-fi.com/kou392350) · [支付宝 / Alipay](https://github.com/Tests4gptplay/insilico-valuation/blob/main/SPONSOR.md)
