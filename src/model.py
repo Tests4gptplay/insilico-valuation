@@ -54,7 +54,71 @@ def asset_rnpv(asset: dict, discount: float, approval_probability: float, peak_s
             "selected_asset_value_usd_m": max(self_development_value, license_value)}
 
 
-def compute(inputs: dict, assets: dict):
+def contract_event_pv(event: dict, discount: float, valuation_year: int, scenario: str) -> dict:
+    """Discount one reviewed future contract cash-flow event."""
+    if event.get("valuation_treatment") != "future_cash_flow":
+        return {"included": False, "pv_usd_m": 0.0, "reason": "not designated as a future cash flow"}
+    if event.get("event_status") in {"received", "recognized", "cancelled", "waived", "expired"}:
+        return {"included": False, "pv_usd_m": 0.0, "reason": "historical or extinguished event"}
+
+    override = event.get("scenario_overrides", {}).get(scenario, {})
+    cash_flow = override.get("cash_flow_usd_m", event.get("cash_flow_usd_m"))
+    probability = override.get("probability", event.get("probability"))
+    expected_year = override.get("expected_year", event.get("expected_year"))
+    if cash_flow is None or probability is None or expected_year is None:
+        return {"included": False, "pv_usd_m": 0.0, "reason": "incomplete amount, probability, or timing"}
+    if not 0.0 <= float(probability) <= 1.0:
+        raise ValueError(f"Contract event {event.get('event_id')} has probability outside [0, 1]")
+    t = max(0.0, float(expected_year) - float(valuation_year))
+    pv = float(cash_flow) * float(probability) / ((1.0 + discount) ** t)
+    return {"included": True, "pv_usd_m": pv, "cash_flow_usd_m": float(cash_flow),
+            "probability": float(probability), "expected_year": float(expected_year),
+            "discount_period_years": t}
+
+
+def partnered_rights_value(contract_data: dict | None, legacy_assets: list, discount: float,
+                            valuation_year: int, scenario: str) -> dict:
+    """Use reviewed event schedules, replacing matched legacy PV rows by agreement name."""
+    reviewed = []
+    if contract_data:
+        reviewed = [a for a in contract_data.get("agreements", [])
+                    if a.get("review_status") == "reviewed"]
+    reviewed_names = {a["agreement_name"] for a in reviewed}
+    legacy_rows = []
+    for row in legacy_assets:
+        if row["name"] not in reviewed_names:
+            legacy_rows.append({
+                "agreement_name": row["name"],
+                "legacy_pv_usd_m": row["future_milestone_pv_usd_m"] + row["future_royalty_pv_usd_m"]
+            })
+    legacy_pv = sum(row["legacy_pv_usd_m"] for row in legacy_rows)
+
+    agreement_rows = []
+    for agreement in reviewed:
+        event_rows = []
+        agreement_pv = 0.0
+        for event in agreement.get("events", []):
+            result = contract_event_pv(event, discount, valuation_year, scenario)
+            event_rows.append({"event_id": event.get("event_id"), **result})
+            agreement_pv += result["pv_usd_m"]
+        agreement_rows.append({
+            "agreement_id": agreement["agreement_id"],
+            "agreement_name": agreement["agreement_name"],
+            "events": event_rows,
+            "pv_usd_m": agreement_pv
+        })
+    reviewed_pv = sum(row["pv_usd_m"] for row in agreement_rows)
+    return {
+        "legacy_unmatched_pv_usd_m": legacy_pv,
+        "reviewed_contract_pv_usd_m": reviewed_pv,
+        "total_pv_usd_m": legacy_pv + reviewed_pv,
+        "replaced_legacy_agreements": sorted(reviewed_names),
+        "legacy_rows_retained": legacy_rows,
+        "reviewed_agreements": agreement_rows
+    }
+
+
+def compute(inputs: dict, assets: dict, contract_data: dict | None = None):
     fx, discount = inputs["fx_usd_hkd"], inputs["discount_rate"]
     sh = inputs["shares"]
     fd_shares = (sh["issued_m"] + sh["convertible_new_m"] + sh["options_issuable_m"] + sh["rsu_unissued_m"])
@@ -77,8 +141,9 @@ def compute(inputs: dict, assets: dict):
             detail = asset_rnpv(asset, discount, asset["approval_probability"])
             other_clinical += detail["selected_asset_value_usd_m"]
             asset_values[asset["name"]] = detail
-        partnered = sum(x["future_milestone_pv_usd_m"] + x["future_royalty_pv_usd_m"]
-                        for x in assets["partnered_assets"]) * sc["partnered_multiplier"]
+        partnered_detail = partnered_rights_value(contract_data, assets["partnered_assets"],
+                                                        discount, valuation_year, name)
+        partnered = partnered_detail["total_pv_usd_m"] * sc["partnered_multiplier"]
         pcc = inputs["pcc_portfolio"]
         if name == "bear":
             pcc_gross = pcc["unmodeled_program_count"] * pcc["bear_upfront_per_license_usd_m"] * pcc["bear_license_probability"]
@@ -99,7 +164,7 @@ def compute(inputs: dict, assets: dict):
             "rentosertib_valuation_components": rento_detail,
             "other_clinical_rnpv_usd_m": other_clinical,
             "clinical_asset_values_usd_m": asset_values,
-            "partnered_future_rights_pv_usd_m": partnered,
+            "partnered_future_rights_pv_usd_m": partnered,\n            "partnered_contract_analysis": partnered_detail,
             "pcc_portfolio_net_value_usd_m": pcc_value,
             "rd_franchise_pv_usd_m": sc["rd_franchise_usd_m"],
             "ai_incremental_value_usd_m": sc["ai_increment_usd_m"],
@@ -133,10 +198,10 @@ def compute(inputs: dict, assets: dict):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--inputs", default=str(ROOT / "assumptions/base.json"))
-    ap.add_argument("--assets", default=str(ROOT / "data/assets.json"))
+    ap.add_argument("--assets", default=str(ROOT / "data/assets.json"))\n    ap.add_argument("--contracts", default=str(ROOT / "research/contracts/findings/portfolio.json"))
     ap.add_argument("--out", default=str(ROOT / "reports/latest.json"))
     args = ap.parse_args()
-    result = compute(load_json(Path(args.inputs)), load_json(Path(args.assets)))
+    contract_path = Path(args.contracts)\n    contract_data = load_json(contract_path) if contract_path.exists() else None\n    result = compute(load_json(Path(args.inputs)), load_json(Path(args.assets)), contract_data)
     out = Path(args.out); out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Valuation date: {result['valuation_date']}")
