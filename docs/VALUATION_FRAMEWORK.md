@@ -40,6 +40,16 @@ Trace realized value into valuation-date cash, receivables, contract assets/liab
 
 Include platform or AI-related value only where a distinct and supportable economic mechanism can be identified. Avoid arbitrary residual premiums or duplicate capitalization of the same programs and collaborations.
 
+## Advanced comparable-company SOTP cross-check
+
+An optional advanced module applies the same SOTP Base architecture to selected listed peers, then compares each peer's independently calculated SOTP equity value with its same-date public-market equity capitalization:
+
+`K_i = Market Capitalization_i / Peer SOTP Base Equity Value_i`
+
+Use equity market capitalization over SOTP equity value, not enterprise value over equity value. Discover and classify peers from current evidence. Calculate US-listed and Hong Kong-listed cohorts separately, and distinguish platform/hybrid peers from traditional clinical-stage biotech peers where the sample permits. Report the arithmetic mean, median, 25th/75th percentiles, sample size, individual coefficients, and transparent sensitivity statistics.
+
+Apply the resulting US and Hong Kong coefficients to the existing Insilico SOTP Base only as separate market-pricing cross-checks. The primary Insilico SOTP Base and Bear/Base/Bull conclusion remain unchanged. Peer SOTP research and calculated coefficients are ephemeral run data; the reusable method is documented in `docs/COMPARABLE_SOTP_ADVANCED.md`.
+
 ## Capital structure and SOTP
 
 Reconcile net financial assets and fully diluted shares from current filings. Build Bear/Base/Bull from explicit drivers, then calculate equity and per-share value. State FX and valuation date. Run sensitivity analysis on the assumptions that materially drive value.
