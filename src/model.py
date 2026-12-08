@@ -145,17 +145,23 @@ def _success_probability(asset: dict) -> tuple[float, dict | None]:
     return float(p), None
 
 
-def value_cost_schedule(costs: list[dict], rate: float, as_of: str) -> dict:
+def value_cost_schedule(costs: list[dict], rate: float, as_of: str, scenario: str = "base") -> dict:
     rows, unresolved, total = [], [], 0.0
     for cost in costs:
         if not cost.get("cost_id"):
             raise ValueError("Every cost schedule entry requires a unique cost_id")
-        if cost.get("net_cost_usd_m") is None or cost.get("incurrence_probability") is None or not (cost.get("event_date") or cost.get("event_year")):
+        over = cost.get("scenarios", {}).get(scenario, {})
+        amount = over.get("net_cost_usd_m", cost.get("net_cost_usd_m"))
+        probability = over.get("incurrence_probability", cost.get("incurrence_probability"))
+        when = over.get("event_date", cost.get("event_date"))
+        year = over.get("event_year", cost.get("event_year"))
+        if amount is None or probability is None or not (when or year):
             unresolved.append({"cost_id": cost["cost_id"], "status": "unresolved_cost_schedule"})
             continue
-        t = _years(as_of, cost.get("event_date"), cost.get("event_year"))
-        r = float(cost.get("discount_rate") if cost.get("discount_rate") is not None else rate)
-        value = _pv(-abs(float(cost["net_cost_usd_m"])), float(cost["incurrence_probability"]), r, t)
+        t = _years(as_of, when, year)
+        r = over.get("discount_rate", cost.get("discount_rate"))
+        r = float(rate if r is None else r)
+        value = _pv(-abs(float(amount)), float(probability), r, t)
         rows.append({"cost_id": cost["cost_id"], "pv_usd_m": value, "years_from_valuation": t, "discount_rate": r})
         total += value
     return {"pv_usd_m": total, "costs": rows, "unresolved_costs": unresolved,
@@ -182,12 +188,18 @@ def value_clinical_asset(asset: dict, rate: float, as_of: str, scenario: str = "
     for cost in asset.get("development_costs", []):
         if not cost.get("cost_id"):
             raise ValueError(f"Every development cost for {asset.get('asset_id')} needs a cost_id")
-        if cost.get("net_cost_usd_m") is None or cost.get("incurrence_probability") is None or not (cost.get("event_date") or cost.get("event_year")):
+        over = cost.get("scenarios", {}).get(scenario, {})
+        amount = over.get("net_cost_usd_m", cost.get("net_cost_usd_m"))
+        probability = over.get("incurrence_probability", cost.get("incurrence_probability"))
+        when = over.get("event_date", cost.get("event_date"))
+        year = over.get("event_year", cost.get("event_year"))
+        if amount is None or probability is None or not (when or year):
             unresolved_costs.append(cost["cost_id"])
             continue
-        t = _years(as_of, cost.get("event_date"), cost.get("event_year"))
-        r = float(cost.get("discount_rate") if cost.get("discount_rate") is not None else rate)
-        value = _pv(-abs(float(cost["net_cost_usd_m"])), float(cost["incurrence_probability"]), r, t)
+        t = _years(as_of, when, year)
+        r = over.get("discount_rate", cost.get("discount_rate"))
+        r = float(rate if r is None else r)
+        value = _pv(-abs(float(amount)), float(probability), r, t)
         cost_rows.append({"cost_id": cost["cost_id"], "pv_usd_m": value})
         cost_pv += value
     self_value = commercial["pv_usd_m"] + cost_pv
@@ -197,7 +209,7 @@ def value_clinical_asset(asset: dict, rate: float, as_of: str, scenario: str = "
     if asset.get("license_path"):
         path = asset["license_path"]
         lic_events = value_event_schedule(path.get("cash_flows", []), rate, as_of, scenario)
-        lic_costs = value_cost_schedule(path.get("costs", []), rate, as_of)
+        lic_costs = value_cost_schedule(path.get("costs", []), rate, as_of, scenario)
         lic_value = lic_events["pv_usd_m"] + lic_costs["pv_usd_m"]
         license_detail = {"value_usd_m": lic_value, "value_low_usd_m": lic_events["pv_low_usd_m"] + lic_costs["pv_usd_m"],
                           "value_high_usd_m": lic_events["pv_high_usd_m"] + lic_costs["pv_usd_m"],
@@ -228,7 +240,7 @@ def value_discovery_portfolio(programs: list[dict], rate: float, as_of: str, sce
             raise ValueError("Every discovery program requires a unique program_id")
         seen.add(pid)
         events = value_event_schedule(program.get("retained_economic_events", []), rate, as_of, scenario)
-        costs = value_cost_schedule(program.get("remaining_program_costs", []), rate, as_of)
+        costs = value_cost_schedule(program.get("remaining_program_costs", []), rate, as_of, scenario)
         value = events["pv_usd_m"] + costs["pv_usd_m"]
         total += value
         low += events["pv_low_usd_m"] + costs["pv_usd_m"]
@@ -284,8 +296,12 @@ def value_future_collaboration_engine(engine: dict, rate: float, as_of: str, sce
             cost = dict(source)
             if cost.get("net_cost_usd_m") is not None:
                 cost["net_cost_usd_m"] *= float(count)
+            cost["scenarios"] = dict(cost.get("scenarios", {}))
+            for over in cost["scenarios"].values():
+                if over.get("net_cost_usd_m") is not None:
+                    over["net_cost_usd_m"] *= float(count)
             costs.append(cost)
-        cost_value = value_cost_schedule(costs, rate, as_of)
+        cost_value = value_cost_schedule(costs, rate, as_of, scenario)
         value = event_value["pv_usd_m"] + cost_value["pv_usd_m"]
         total += value
         low += event_value["pv_low_usd_m"] + cost_value["pv_usd_m"]
@@ -359,18 +375,18 @@ def net_financial_assets_value(bridge: dict) -> dict:
 
 
 def _assert_unique_ids(collections: list[list[dict]]) -> None:
-    event_ids, right_ids = set(), set()
-    for collection in collections:
+    event_ids, right_owners = set(), {}
+    for owner, collection in enumerate(collections):
         for item in collection:
             eid, rid = item.get("event_id") or item.get("cost_id"), item.get("economic_right_id")
             if eid and eid in event_ids:
                 raise ValueError(f"Duplicate event/cost ID across SOTP components: {eid}")
-            if rid and rid in right_ids:
-                raise ValueError(f"Duplicate economic_right_id across SOTP components: {rid}")
+            if rid and rid in right_owners and right_owners[rid] != owner:
+                raise ValueError(f"Economic right is assigned to multiple SOTP components: {rid}")
             if eid:
                 event_ids.add(eid)
             if rid:
-                right_ids.add(rid)
+                right_owners[rid] = owner
 
 
 def compute(inputs: dict, assets: dict, contracts: dict) -> dict:
