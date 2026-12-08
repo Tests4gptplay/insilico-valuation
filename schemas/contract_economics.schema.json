@@ -1,366 +1,66 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Tests4gptplay/insilico-valuation/blob/main/schemas/contract_economics.schema.json",
-  "title": "Insilico Contract Economics Portfolio",
-  "type": "object",
-  "required": [
-    "schema_version",
-    "valuation_date",
-    "agreements"
-  ],
-  "properties": {
-    "schema_version": {
-      "const": "1.0.0"
-    },
-    "valuation_date": {
-      "type": "string",
-      "format": "date"
-    },
-    "updated_at": {
-      "type": "string",
-      "format": "date"
-    },
-    "agreements": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": [
-          "agreement_id",
-          "agreement_name",
-          "partner",
-          "review_status",
-          "sources",
-          "events",
-          "unknowns"
-        ],
-        "properties": {
-          "agreement_id": {
-            "type": "string",
-            "pattern": "^[A-Z0-9][A-Z0-9._-]+$"
-          },
-          "agreement_name": {
-            "type": "string",
-            "minLength": 3
-          },
-          "partner": {
-            "type": "string",
-            "minLength": 1
-          },
-          "programs": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "agreement_type": {
-            "enum": [
-              "exclusive_license",
-              "research_collaboration",
-              "co_development",
-              "regional_license",
-              "multi_program_collaboration",
-              "other"
-            ]
-          },
-          "territory": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "effective_date": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "date"
-          },
-          "review_status": {
-            "enum": [
-              "draft",
-              "reviewed"
-            ]
-          },
-          "rights_summary": {
-            "type": "string"
-          },
-          "payment_reconciliation": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "required": [
-                "description",
-                "amount_status"
-              ],
-              "properties": {
-                "description": {
-                  "type": "string"
-                },
-                "amount_usd_m": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "minimum": 0
-                },
-                "amount_status": {
-                  "enum": [
-                    "announced",
-                    "contracted",
-                    "invoiced",
-                    "received",
-                    "recognized",
-                    "receivable",
-                    "unknown"
-                  ]
-                },
-                "as_of_date": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
-                },
-                "source_ids": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                }
-              },
-              "additionalProperties": true
-            }
-          },
-          "sources": {
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "type": "object",
-              "required": [
-                "source_id",
-                "url",
-                "source_type",
-                "published_date",
-                "accessed_date",
-                "facts_supported"
-              ],
-              "properties": {
-                "source_id": {
-                  "type": "string"
-                },
-                "url": {
-                  "type": "string",
-                  "format": "uri"
-                },
-                "source_type": {
-                  "enum": [
-                    "primary",
-                    "secondary",
-                    "analyst_estimate"
-                  ]
-                },
-                "published_date": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
-                },
-                "accessed_date": {
-                  "type": "string",
-                  "format": "date"
-                },
-                "facts_supported": {
-                  "type": "array",
-                  "minItems": 1,
-                  "items": {
-                    "type": "string"
-                  }
-                },
-                "evidence_ledger_id": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
-                }
-              },
-              "additionalProperties": true
-            }
-          },
-          "events": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "required": [
-                "event_id",
-                "event_type",
-                "description",
-                "event_status",
-                "valuation_treatment",
-                "expected_year",
-                "cash_flow_usd_m",
-                "probability",
-                "probability_basis",
-                "source_ids"
-              ],
-              "properties": {
-                "event_id": {
-                  "type": "string"
-                },
-                "event_type": {
-                  "enum": [
-                    "upfront",
-                    "research_fee",
-                    "development_milestone",
-                    "regulatory_milestone",
-                    "commercial_milestone",
-                    "sales_milestone",
-                    "royalty",
-                    "cost_reimbursement",
-                    "development_cost",
-                    "commercial_cost",
-                    "equity_financing",
-                    "other"
-                  ]
-                },
-                "description": {
-                  "type": "string"
-                },
-                "event_status": {
-                  "enum": [
-                    "announced",
-                    "contracted",
-                    "triggered_unpaid",
-                    "conditional",
-                    "estimated",
-                    "received",
-                    "recognized",
-                    "cancelled",
-                    "waived",
-                    "expired",
-                    "unknown"
-                  ]
-                },
-                "valuation_treatment": {
-                  "enum": [
-                    "future_cash_flow",
-                    "historical_reconciliation",
-                    "disclosure_only",
-                    "excluded",
-                    "unquantified"
-                  ]
-                },
-                "expected_year": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "minimum": 2020,
-                  "maximum": 2100
-                },
-                "cash_flow_usd_m": {
-                  "type": [
-                    "number",
-                    "null"
-                  ]
-                },
-                "probability": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "minimum": 0,
-                  "maximum": 1
-                },
-                "probability_basis": {
-                  "type": "string"
-                },
-                "amount_basis": {
-                  "type": "string"
-                },
-                "scenario_overrides": {
-                  "type": "object",
-                  "properties": {
-                    "bear": {
-                      "type": "object",
-                      "properties": {
-                        "cash_flow_usd_m": {
-                          "type": "number"
-                        },
-                        "probability": {
-                          "type": "number",
-                          "minimum": 0,
-                          "maximum": 1
-                        },
-                        "expected_year": {
-                          "type": "number"
-                        }
-                      },
-                      "additionalProperties": false
-                    },
-                    "base": {
-                      "type": "object",
-                      "properties": {
-                        "cash_flow_usd_m": {
-                          "type": "number"
-                        },
-                        "probability": {
-                          "type": "number",
-                          "minimum": 0,
-                          "maximum": 1
-                        },
-                        "expected_year": {
-                          "type": "number"
-                        }
-                      },
-                      "additionalProperties": false
-                    },
-                    "bull": {
-                      "type": "object",
-                      "properties": {
-                        "cash_flow_usd_m": {
-                          "type": "number"
-                        },
-                        "probability": {
-                          "type": "number",
-                          "minimum": 0,
-                          "maximum": 1
-                        },
-                        "expected_year": {
-                          "type": "number"
-                        }
-                      },
-                      "additionalProperties": false
-                    }
-                  },
-                  "additionalProperties": false
-                },
-                "source_ids": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                }
-              },
-              "additionalProperties": true
-            }
-          },
-          "unknowns": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "analyst_notes": {
-            "type": "string"
-          },
-          "last_researched_at": {
-            "type": "string",
-            "format": "date"
-          }
-        },
-        "additionalProperties": true
-      }
-    },
-    "additionalProperties": false
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://github.com/Tests4gptplay/insilico-valuation/blob/main/schemas/contract_economics.schema.json",
+  "title":"Insilico Event-Level Contract Economics v2",
+  "type":"object",
+  "required":["schema_version","valuation_date","universe_complete","events"],
+  "properties":{
+    "schema_version":{"const":"2.0.0"},
+    "valuation_date":{"type":"string","format":"date"},
+    "universe_complete":{"type":"boolean"},
+    "events":{"type":"array","items":{"$ref":"#/$defs/event"}}
   },
-  "additionalProperties": false
+  "$defs":{
+    "event":{
+      "type":"object",
+      "required":["event_id","contract_state","accounting_state","cash_state"],
+      "properties":{
+        "event_id":{"type":"string","minLength":1},
+        "economic_right_id":{"type":["string","null"]},
+        "agreement_id":{"type":["string","null"]},
+        "program_id":{"type":["string","null"]},
+        "event_type":{"type":"string"},
+        "economic_right":{"type":"string"},
+        "contract_state":{"enum":["conditional","earned","settled","cancelled","waived","expired","extinguished"]},
+        "accounting_state":{"enum":["recognized","receivable","contract_asset","deferred","not_recognized","unknown"]},
+        "cash_state":{"enum":["received","fully_received","partly_received","unpaid","invoiced_collectible","not_due","disputed","unknown","not_received"]},
+        "net_cash_flow_usd_m":{"type":["number","null"]},
+        "net_cash_flow_low_usd_m":{"type":["number","null"]},
+        "net_cash_flow_high_usd_m":{"type":["number","null"]},
+        "event_probability":{"type":["number","null"],"minimum":0,"maximum":1},
+        "event_probability_low":{"type":["number","null"],"minimum":0,"maximum":1},
+        "event_probability_high":{"type":["number","null"],"minimum":0,"maximum":1},
+        "collection_probability":{"type":["number","null"],"minimum":0,"maximum":1},
+        "event_date":{"type":["string","null"],"format":"date"},
+        "event_year":{"type":["number","null"],"minimum":1900,"maximum":2200},
+        "discount_rate":{"type":["number","null"],"minimum":-0.99},
+        "probability_basis":{"type":"string"},
+        "amount_quality":{"enum":["A","B","C","D"]},
+        "source_ids":{"type":"array","items":{"type":"string"}},
+        "scenarios":{"type":"object","properties":{
+          "bear":{"$ref":"#/$defs/scenario"},
+          "base":{"$ref":"#/$defs/scenario"},
+          "bull":{"$ref":"#/$defs/scenario"}
+        },"additionalProperties":false}
+      },
+      "additionalProperties":true
+    },
+    "scenario":{
+      "type":"object",
+      "properties":{
+        "net_cash_flow_usd_m":{"type":["number","null"]},
+        "net_cash_flow_low_usd_m":{"type":["number","null"]},
+        "net_cash_flow_high_usd_m":{"type":["number","null"]},
+        "event_probability":{"type":["number","null"],"minimum":0,"maximum":1},
+        "event_probability_low":{"type":["number","null"],"minimum":0,"maximum":1},
+        "event_probability_high":{"type":["number","null"],"minimum":0,"maximum":1},
+        "collection_probability":{"type":["number","null"],"minimum":0,"maximum":1},
+        "event_date":{"type":["string","null"],"format":"date"},
+        "event_year":{"type":["number","null"]},
+        "discount_rate":{"type":["number","null"],"minimum":-0.99}
+      },
+      "additionalProperties":false
+    }
+  },
+  "additionalProperties":false
 }
