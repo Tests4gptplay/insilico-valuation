@@ -67,3 +67,29 @@ This advanced module **does not replace or modify the latest intrinsic SOTP Base
 
 Methodology and execution instructions: [Advanced Comparable-Company SOTP Valuation](docs/COMPARABLE_SOTP_ADVANCED.md). The module is integrated into [AGENTS.md](AGENTS.md), [research/valuation/AGENT.md](research/valuation/AGENT.md), and [docs/VALUATION_FRAMEWORK.md](docs/VALUATION_FRAMEWORK.md).
 
+### Advanced comparable-company SOTP result (2026-12-08)
+
+**Market-data date: 2026-12-07.** Peer market capitalizations are compared with independently reconstructed peer SOTP Base equity values. The resulting coefficients are calculated as market capitalization divided by peer SOTP Base; they are not revenue multiples and are not fed back into the primary Insilico SOTP.
+
+| Market cohort | Peer sample | Arithmetic mean K | Median K | Interquartile range K | Insilico implied equity value (USD m) | Implied value per share (HKD) |
+|---|---:|---:|---:|---:|---:|---:|
+| US-listed | 4 | 2.00x | 1.65x | 1.30x–2.35x | 2,199 | 28.60 |
+| Hong Kong-listed | 2 | 1.50x | 1.50x | 1.44x–1.56x | 1,649 | 21.45 |
+
+Peer-level observations (USD billions):
+
+| Cohort | Company | Market capitalization | Peer SOTP Base | K |
+|---|---|---:|---:|---:|
+| US | Schrödinger (SDGR) | 1.84 | 1.30 | 1.42x |
+| US | Recursion (RXRX) | 1.94 | 2.00 | 0.97x |
+| US | Absci (ABSI) | 1.874 | 0.503 | 3.73x |
+| US | Relay Therapeutics (RLAY) | 4.25 | 2.25 | 1.89x |
+| Hong Kong | XtalPi (2228.HK) | 2.58 | 1.87 | 1.38x |
+| Hong Kong | METiS TechBio (7666.HK) | 1.07 | 0.66 | 1.62x |
+
+Applying the cohort arithmetic means to the existing Insilico SOTP Base of USD 1,099.1m gives the US-market reference of approximately **HK$28.60 per share** and the Hong Kong-market reference of approximately **HK$21.45 per share**. Both use 599.387m fully diluted Insilico shares and USD/HKD 7.8. The primary SOTP Base remains **HK$14.30 per share** and is unchanged.
+
+**Interpretation:** the US mean is materially influenced by Absci's high market-to-SOTP coefficient. Excluding ABSI as a sensitivity, the US mean falls to approximately **1.42x**, implying approximately **HK$20.37 per Insilico share**. The Hong Kong cohort contains only two direct platform peers, so its mean is a descriptive reference rather than a stable market-wide estimate. Peer SOTP values are model estimates reconstructed from public disclosures; clinical rights, contingent contract economics, and platform cash-flow values carry materially greater uncertainty than reported cash, debt, and market capitalization.
+
+The US cohort uses Schrödinger, Recursion, Absci, and Relay. The Hong Kong platform cohort uses XtalPi and METiS TechBio. Ascentage Pharma is not included in the core platform cohort because its commercial-stage product economics differ from the no-approved-product platform peers. Peer research and detailed component work remain run-specific; this section preserves only the final comparison output.
+
