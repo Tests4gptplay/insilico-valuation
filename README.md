@@ -14,15 +14,15 @@ GitHub Actions validates the Python toolkit. It does not independently perform r
 
 | Scenario | Equity value (USD m) | Implied value per share (HKD) |
 |---|---:|---:|
-| Bear | 850 | 11.06 |
+| Bear | 850 | 11.05 |
 | Base | 1,050 | 13.66 |
-| Bull | 1,200 | 15.62 |
+| Bull | 1,200 | 15.61 |
 
-The revised intrinsic SOTP Base is approximately **USD 1.05 billion**, or **HK$13.66 per share**, using approximately **599.387 million diluted shares**. The scenario range reflects the valuation-date financial resources, remaining retained collaboration economics, clinical and early-stage assets, separately supported platform and future-collaboration cash flows, and central operating costs. Historical receipts are reflected through current financial resources or the remaining contractual rights, not counted twice.
+The revised intrinsic SOTP Base is approximately **USD 1.05 billion**, or **HK$13.66 per share**, using approximately **approximately 599.8 million diluted shares**. The scenario range reflects the valuation-date financial resources, remaining retained collaboration economics, clinical and early-stage assets, separately supported platform and future-collaboration cash flows, and central operating costs. Historical receipts are reflected through current financial resources or the remaining contractual rights, not counted twice.
 
 The intrinsic SOTP remains the primary valuation. The comparable-company coefficients below are a separate market-pricing cross-check; they do not enter the intrinsic SOTP components.
 
-This section records the current completed valuation conclusion. On each new valuation run, independently reconstruct current facts, rights, evidence, and assumptions; do not use this table as a starting value. Keep research materials and intermediate calculations out of README and the repository.
+This section records the current valuation estimate. On each new valuation run, independently reconstruct current facts, rights, evidence, and assumptions; do not use this table as a starting value. Keep research materials and intermediate calculations out of README and the repository.
 
 ## Run isolation
 
