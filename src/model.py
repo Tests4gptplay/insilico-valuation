@@ -289,6 +289,9 @@ def value_future_collaboration_engine(engine: dict, rate: float, as_of: str, sce
                         over[key] *= float(count)
                 if over.get("event_probability") is not None:
                     over["event_probability"] *= float(conversion)
+                for key in ("event_probability_low", "event_probability_high"):
+                    if over.get(key) is not None:
+                        over[key] *= float(conversion)
             events.append(event)
         event_value = value_event_schedule(events, rate, as_of, scenario)
         costs = []
