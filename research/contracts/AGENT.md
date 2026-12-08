@@ -26,6 +26,88 @@ This file is a research method, not a list of agreements or a pre-filled economi
 7. Preserve unavailable values as unknown. Use analyst estimates only where a defensible external basis exists, and label them explicitly.
 8. Review identity, source quality, event status, signs, timing, probability, receipts, obligations, and overlap before including any event in valuation.
 
+## Realization reconciliation and amount-quality assessment
+
+The contract analysis must establish the current state of economic events, not merely reproduce announced deal values. For every material agreement, reconstruct the relationship between headline potential value, fixed consideration, earned payments, cash collection, recognized revenue, outstanding receivables, deferred obligations, and remaining contingent rights.
+
+### Event-state model
+
+Track each payment/right on three linked axes:
+
+- **Contract trigger:** conditional/not earned; trigger achieved/earned; waived/cancelled/expired; settled/closed.
+- **Accounting:** recognized revenue; receivable/contract asset; cash received but deferred/contract liability; not recognized; unknown.
+- **Cash:** received; partly received; invoiced/collectible but unpaid; not due; disputed/withheld; unknown.
+
+These are independent dimensions, not additive buckets. For example, an earned milestone may also be recognized as revenue and collected later. Never sum the same event once as earned, again as revenue, and again as cash. Record event identifiers, amount, currency, gross/net basis, dates, agreement scope, and sources so that each amount can be reconciled.
+
+### Amount bridge
+
+Where the evidence permits, bridge:
+1. Announced maximum or headline potential value.
+2. Fixed upfront and other fixed consideration.
+3. Research/service funding and reimbursements.
+4. Development and regulatory milestones, by trigger.
+5. Commercial/sales milestones, by trigger.
+6. Royalties and profit shares.
+7. Earned/triggered amounts, split by collected, unpaid/receivable, deferred, disputed, or unknown settlement.
+8. Remaining conditional amounts.
+9. Cancelled, waived, expired, superseded, or transferred rights.
+10. Company-funded costs, cost sharing, refunds, clawbacks, deductions, and other leakage.
+
+Do not calculate remaining value by mechanically subtracting reported revenue from a headline cap unless the contract's scope, cap definition, accounting basis, and timing make those amounts directly comparable. Announced potential value may include multiple payment types, conditional caps, non-cash consideration, or amounts that are not wholly retained by Insilico.
+
+### Amount knowability grades
+
+Assign each material amount one grade:
+
+- **A — directly disclosed** in a primary filing, company/counterparty disclosure, signed contract, or authoritative record.
+- **B — reproducibly derived** from disclosed figures with a transparent formula and matching scope and period.
+- **C — evidence-based estimate** with an identifiable empirical or contractual basis, a range, and sensitivity.
+- **D — unknown** where evidence cannot support a defensible amount.
+
+For A/B/C/D amounts, preserve source, publication date, event/effective date, currency, period, cumulative/period basis, gross/net basis, and the exact economic definition. Do not present C estimates as disclosed facts or fill D gaps with arbitrary point estimates.
+
+Report A/B coverage and C/D portions against a clearly defined, measurable amount base. If the complete agreement portfolio denominator is unknown, report the known measurable base and the unquantified scope separately. Never imply full-portfolio disclosure coverage from a denominator that excludes unknown agreements or undisclosed components.
+
+### Historical realization metrics
+
+Use matched cohorts and denominators that reflect contractual maturity:
+
+- **Cash collection rate:** cash collected / amounts due and collectible in the same cohort and observation window.
+- **Milestone achievement rate:** amount or count of milestones achieved / milestones whose trigger windows matured in the same cohort.
+- **Earned-to-collected conversion:** earned milestone amount collected / earned amount, with collection lag and outstanding receivables shown.
+- **Revenue recognition conversion:** recognized amount / relevant earned service or performance obligation amount, where definitions are comparable.
+- **Cancellation/expiry rate:** cancelled or expired rights / clearly defined cohort rights base.
+- **Time to cash:** collection date less trigger, invoice, or due date, where observable.
+- **Royalty conversion:** royalty receipts relative to comparable reported product sales, only where contractual sales definitions and royalty scope align.
+
+Do not use total announced deal value as the denominator for cash collection or milestone realization. Do not count immature, not-yet-due triggers as failures. Segment by agreement vintage, payment class, stage, and relevant contractual structure when sample size supports it. State cohort size, time window, censoring, and uncertainty. Historical realization informs future assumptions only after assessing whether the cohort transfers to the current event.
+
+### Cash-flow construction and valuation
+
+For each future event, identify the trigger, gross amount basis, retained share, payment timing, probability, collection conditions, and attributable obligations. Calculate expected net cash flow after company-funded research/development, cost sharing, reimbursements, taxes, refunds, deductions, and other contractual leakage.
+
+Keep research/service funding, fixed upfronts, development milestones, sales milestones, royalties, and co-development economics separate. Their cash-flow timing and margins differ. Derive class-specific cost/margin assumptions from disclosed economics or defensible comparables. If using a proxy margin, explain the transfer basis and test sensitivities; do not apply a blanket margin to all headline contract value.
+
+Probability must refer to the specific payment/earning event as of the valuation date. Separate clinical trigger probability from collection/credit probability. For sequential clinical conditions, estimate the joint probability once and avoid duplicate multiplication. Triggered, earned milestones leave the conditional future schedule; unpaid earned amounts are treated as receivables/earned rights with collection risk. Received payments leave future contract cash flows.
+
+Discount expected net event cash flows using risk-, currency-, and duration-appropriate assumptions. Preserve unknown terms as unknown and show their valuation impact through bounded scenarios or sensitivities, rather than inventing contractual rates, caps, thresholds, or schedules.
+
+### Balance-sheet and SOTP reconciliation
+
+Trace received and earned amounts to cash, financial investments, receivables, contract assets/liabilities, working capital, and other reported accounts. Identify whether each amount has already affected net financial assets or another SOTP component. Historical revenue already spent does not remain a separate asset. Assign every surviving right or event to one valuation destination only.
+
+Check for overlap with:
+- Cash and financial assets.
+- Receivables and contract assets.
+- Proprietary clinical asset rNPV.
+- Separate royalty valuation.
+- Platform/software or future collaboration value.
+- Co-development or equity-investment value.
+
+A received upfront may be reflected in cash while future milestones remain in contract PV. A triggered but unpaid milestone may be reflected as an earned receivable/right, but must be removed from the conditional milestone schedule. Royalties already received are historical; future royalties require a separate surviving-right schedule.
+
+
 ## Economic interpretation
 
 - Upfronts: distinguish announced, contracted, invoiced, received, and recognized amounts. Received or recognized payments are historical and must not be counted again as future asset cash flows.
