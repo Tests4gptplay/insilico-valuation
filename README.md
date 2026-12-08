@@ -10,20 +10,19 @@ GitHub Actions validates the Python toolkit. It does not independently perform r
 
 ## Latest valuation conclusion
 
-**Valuation date: 2026-12-07** · **Currency: USD; HKD per-share values translated at USD/HKD 7.8**
+**Valuation date: 2026-12-08** · **Currency: USD; HKD per-share values translated at USD/HKD 7.8**
 
 | Scenario | Equity value (USD m) | Implied value per share (HKD) |
 |---|---:|---:|
-| Bear | 607 | 7.85 |
-| Base | 1,160 | 15.01 |
-| Bull | 3,266 | 42.23 |
+| Bear | 624.6 | 8.13 |
+| Base | 1,104.9 | 14.38 |
+| Bull | 2,570.9 | 33.46 |
 
-The Base case implies approximately **HK$15.01 per share**, based on approximately **603.203 million fully diluted shares**. The scenario range reflects different outcomes across net financial assets, existing partnered economics, retained clinical assets, discovery-program options, software/model economics, and future collaboration capacity.
+The Base case implies approximately **HK$14.38 per share**, based on approximately **599.387 million fully diluted shares**. The scenario range reflects the risk-adjusted value of remaining signed collaboration rights, retained clinical and early-stage assets, the future collaboration engine, financial resources, and other economic interests. Historical realized revenue is reflected through the valuation-date financial position and working-capital bridge rather than added again as a separate asset.
 
-The latest observed share-price reference used in this run was **HK$32.24**. At that reference, the market price was above the Base estimate and close to the Bull-case per-share value. This is a valuation reference, not an input or anchor for future runs.
+The latest observed share-price reference used for comparison was **HK$32.24** (2026-12-07 close). The market price was above the Base estimate and close to the Bull-case per-share value. This is a valuation reference, not an input or anchor for future runs.
 
 This section records the completed conclusion only. On each new valuation run, independently reconstruct all current facts, rights, evidence, and assumptions; do not use this table as a starting value. After the new run is complete, replace this section's date, scenario table, and concise description with that run's final conclusion. Keep all research materials and intermediate calculations out of README and the repository.
-
 ## Run isolation
 
 No current asset register, valuation assumptions, evidence ledger, benchmark dataset, prior report, or scenario output is pre-filled in this repository. Every run must independently establish the valuation date and reconstruct the company’s financial position, capital structure, clinical and discovery assets, partnered rights, market assumptions, and relevant clinical reference classes from current sources.
