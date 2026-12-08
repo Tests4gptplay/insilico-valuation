@@ -53,3 +53,16 @@ Example invocation: python src/model.py --inputs /tmp/run/inputs.json --assets /
 ## Valuation methodology
 
 The framework covers current net financial assets and dilution, proprietary clinical-asset rNPV, partnered future rights, PCC/discovery programs, platform economics where separately supportable, scenario construction, and sensitivity analysis. The Agent must establish the current perimeter and evidence independently on each run.
+
+## Advanced valuation: comparable-company SOTP market pricing
+
+The repository also defines an advanced cross-market valuation module. It applies the same SOTP Base methodology independently to selected comparable companies, then calculates each company's market-pricing coefficient:
+
+`K = Public-market equity capitalization / Comparable-company SOTP Base equity value`
+
+The analysis keeps **US-listed and Hong Kong-listed companies in separate cohorts**, reports the arithmetic mean alongside the median and quartiles, and distinguishes AI/platform hybrids from traditional clinical-stage biotech companies where the sample supports that split. The resulting US and Hong Kong coefficients are applied to Insilico's existing SOTP Base as separate market-pricing cross-checks.
+
+This advanced module **does not replace or modify the latest intrinsic SOTP Base or its Bear/Base/Bull conclusion**. Peer research, peer SOTP calculations, and observed coefficients are rebuilt for each authorized run and remain temporary working data.
+
+Methodology and execution instructions: [Advanced Comparable-Company SOTP Valuation](docs/COMPARABLE_SOTP_ADVANCED.md). The module is integrated into [AGENTS.md](AGENTS.md), [research/valuation/AGENT.md](research/valuation/AGENT.md), and [docs/VALUATION_FRAMEWORK.md](docs/VALUATION_FRAMEWORK.md).
+
