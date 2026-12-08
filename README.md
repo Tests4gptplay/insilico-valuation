@@ -35,9 +35,11 @@ Requires Python 3.10+ and uses the standard library.
 
 Run utility tests with: python -m unittest discover -s tests -v
 
-The calculation engine accepts run-specific inputs through --inputs and --assets; contract records may be supplied through --contracts. Create these files in temporary execution storage for the current run, then invoke src/model.py with explicit paths. Do not restore old repository data as defaults.
+The event-based v2 calculation engine accepts run-specific inputs, assets, and contract events through required --inputs, --assets, and --contracts paths. Output is written only to the required --out path. Create all files in temporary execution storage for the current run; the repository contains no fallback company-data inputs.
 
 Example invocation: python src/model.py --inputs /tmp/run/inputs.json --assets /tmp/run/assets.json --contracts /tmp/run/contracts.json --out /tmp/run/valuation.json
+
+The current valuation table above remains the last completed valuation conclusion. The v2 calculation redesign has not yet been used to produce a replacement company valuation.
 
 ## Repository map
 
@@ -45,15 +47,16 @@ Example invocation: python src/model.py --inputs /tmp/run/inputs.json --assets /
 - research/valuation/AGENT.md — detailed valuation research and analysis procedure.
 - research/contracts/AGENT.md — contract and retained-rights research method.
 - docs/VALUATION_FRAMEWORK.md — valuation scope and methodology outline.
+- docs/CALCULATION_ENGINE_DESIGN.md — event-based SOTP/rNPV calculation architecture and runtime contract.
 - docs/COMPARABLE_SOTP_ADVANCED.md — advanced comparable-company SOTP and US/Hong Kong market-pricing methodology.
-- schemas/ — temporary clinical-signal and contract-record data contracts.
+- schemas/ — temporary clinical-signal, asset-portfolio, and contract-event data contracts.
 - src/ — reusable probability and valuation calculation utilities.
 - tests/ — calculation utility tests.
 - assumptions/, data/, reports/ — explanatory placeholders only; no run data is stored there.
 
 ## Valuation methodology
 
-The framework covers current net financial assets and dilution, proprietary clinical-asset rNPV, partnered future rights, PCC/discovery programs, platform economics where separately supportable, scenario construction, and sensitivity analysis. The Agent must establish the current perimeter and evidence independently on each run.
+The framework covers current net financial assets and dilution, proprietary clinical-asset rNPV, event-level partnered rights, individually valued PCC/discovery programs, explicit platform cash flows, future collaboration cohorts, central corporate costs, scenario construction, and sensitivity analysis. The Agent must establish the current perimeter and evidence independently on each run.
 
 ## Advanced valuation: comparable-company SOTP market pricing
 
