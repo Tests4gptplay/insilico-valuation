@@ -43,6 +43,13 @@ class EventValuationTests(unittest.TestCase):
             "net_cash_flow_usd_m":25,"event_year":2027}],0.1,"2026-01-01")
         self.assertEqual(r["unresolved_count"],1); self.assertFalse(r["complete"])
 
+    def test_multiple_events_can_share_one_economic_right(self):
+        r=value_event_schedule([
+            {"event_id":"royalty-2028","economic_right_id":"royalty-right","net_cash_flow_usd_m":10,"event_probability":1,"event_year":2028},
+            {"event_id":"royalty-2029","economic_right_id":"royalty-right","net_cash_flow_usd_m":12,"event_probability":1,"event_year":2029}
+        ],0,"2026-01-01")
+        self.assertEqual(r["pv_usd_m"],22)
+
 
 class ClinicalAssetTests(unittest.TestCase):
     def test_stage_gated_costs_are_probability_weighted(self):
@@ -65,6 +72,16 @@ class ClinicalAssetTests(unittest.TestCase):
         a={"asset_id":"a","remaining_success_probability":0.5,"commercial_cash_flows":[],"development_costs":[],
            "license_path":{"cash_flows":[],"costs":[]}}
         with self.assertRaises(ValueError): value_clinical_asset(a,0.1,"2026-01-01")
+
+    def test_cost_schedule_uses_scenario_specific_incurrence_and_amount(self):
+        a={"asset_id":"a","remaining_success_probability":1,
+           "commercial_cash_flows":[{"event_id":"sales","net_cash_flow_usd_m":100,"event_probability":1,"event_year":2027}],
+           "development_costs":[{"cost_id":"phase3","net_cost_usd_m":10,"incurrence_probability":1,"event_year":2027,
+             "scenarios":{"bear":{"net_cost_usd_m":30,"incurrence_probability":1},"base":{"net_cost_usd_m":10,"incurrence_probability":1}}}]}
+        bear=value_clinical_asset(a,0,"2026-01-01","bear")
+        base=value_clinical_asset(a,0,"2026-01-01","base")
+        self.assertEqual(bear["selected_value_usd_m"],70)
+        self.assertEqual(base["selected_value_usd_m"],90)
 
 
 class PortfolioAndDilutionTests(unittest.TestCase):
