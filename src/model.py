@@ -27,7 +27,9 @@ def patient_funnel_peak_sales(segments: list[dict]) -> dict:
             raise ValueError(f"Patient segment {seg.get('segment_id')} missing {missing}")
         pop = float(seg["population"])
         rates = [float(seg[k]) for k in ("diagnosed_share", "eligible_share", "peak_penetration")]
-        retained = float(seg.get("retained_commercial_share", 1.0))
+        if seg.get("retained_commercial_share") is None:
+            raise ValueError(f"Patient segment {seg.get('segment_id')} requires retained_commercial_share")
+        retained = float(seg["retained_commercial_share"])
         if pop < 0 or any(not 0 <= x <= 1 for x in rates + [retained]):
             raise ValueError("Population must be non-negative; funnel and retained-share rates must be in [0, 1]")
         diagnosed = pop * rates[0]
@@ -275,7 +277,8 @@ def value_future_collaboration_engine(engine: dict, rate: float, as_of: str, sce
         events = []
         for source in cohort.get("per_deal_events", []):
             event = dict(source)
-            event["event_probability"] = float(event.get("event_probability", 1.0)) * float(conversion)
+            if event.get("event_probability") is not None:
+                event["event_probability"] = float(event["event_probability"]) * float(conversion)
             for key in ("net_cash_flow_usd_m", "net_cash_flow_low_usd_m", "net_cash_flow_high_usd_m"):
                 if event.get(key) is not None:
                     event[key] = float(event[key]) * float(count)
