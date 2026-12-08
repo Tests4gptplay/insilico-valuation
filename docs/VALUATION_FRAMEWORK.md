@@ -28,6 +28,14 @@ Build a bottom-up patient funnel using sourced epidemiology, diagnosis, treatmen
 
 Value future net cash flows attributable to the company, including milestones, royalties, research payments, reimbursements, and obligations. Reconcile received or recognized payments against financial statements. Do not capitalize aggregate headline deal values as present value. Avoid overlap between partner cash flows and proprietary asset values.
 
+## Realized economics and contract reconciliation
+
+Before valuing partnered rights, reconstruct their lifecycle and current economic location. Separate contractual trigger status, accounting recognition, and cash collection; these statuses can occur at different times and must not be added together. Reconcile headline potential value into fixed consideration, services/research funding, earned and unpaid milestones, collected amounts, recognized revenue, receivables, deferred obligations, remaining conditional milestones, royalties, cancellations, and company obligations.
+
+Classify amount evidence as directly disclosed (A), reproducibly derived (B), evidence-based estimate with range (C), or unknown (D). Report disclosure coverage only against a defined measurable denominator; preserve undisclosed scope explicitly. Historical realization metrics must use mature, economically comparable cohorts—not maximum headline deal value as a generic denominator. Assess cash collection, milestone achievement, earned-to-collected conversion, cancellation/expiry, and time-to-cash where data permits, including cohort size and observation window.
+
+Trace realized value into valuation-date cash, receivables, contract assets/liabilities, working capital, or other SOTP components. Historical revenue already spent is not a standalone asset. Assign each economic event to one SOTP destination only. Value only surviving retained rights and future net cash flows, with event-specific probability, timing, costs, cost sharing, and class-appropriate margins. Keep service funding, development milestones, sales milestones, royalties, and co-development economics separate. Reconcile all amounts to financial statements and test sensitivities for unknown terms, realization rates, margins, probabilities, timing, and discount rates. Detailed operating instructions are in `research/contracts/AGENT.md`.
+
 ## Platform and discovery economics
 
 Include platform or AI-related value only where a distinct and supportable economic mechanism can be identified. Avoid arbitrary residual premiums or duplicate capitalization of the same programs and collaborations.
