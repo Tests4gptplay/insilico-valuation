@@ -23,7 +23,7 @@ Build separate exchange cohorts:
 - **US-listed cohort:** AI drug-discovery platforms, computational drug-discovery/software hybrids, platform-led biotech companies, and selected clinical-stage biotech companies with sufficiently observable economic components.
 - **Hong Kong-listed cohort:** AI drug-discovery and technology-biopharma platforms, platform/licensing hybrids, and selected clinical-stage biotech companies with sufficiently observable economic components.
 
-Potential discovery candidates may include Schrödinger (SDGR), Recursion Pharmaceuticals (RXRX), Absci (ABSI), Relay Therapeutics (RLAY), XtalPi (2228.HK), Metis TechBio (7666.HK), and Ascentage Pharma (6855.HK). These are search candidates, not mandatory inclusions. Verify listing status, current business, reporting period, financial position, asset rights, and available disclosure before inclusion.
+Potential discovery candidates may include Schrödinger (SDGR), Recursion Pharmaceuticals (RXRX), Absci (ABSI), Relay Therapeutics (RLAY), Iambic Therapeutics (IAM), Generate Biomedicines (GENB), XtalPi (2228.HK), Metis TechBio (7666.HK), and Ascentage Pharma (6855.HK). These are search candidates, not mandatory inclusions. Verify listing status, current business, reporting period, financial position, asset rights, and available disclosure before inclusion.
 
 Classify each company by economic model, not merely its "AI" label:
 1. Software / computational platform revenue.
