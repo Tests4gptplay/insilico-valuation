@@ -35,7 +35,7 @@ Requires Python 3.10+ and uses the standard library.
 
 Run utility tests with: python -m unittest discover -s tests -v
 
-The event-based v2 calculation engine accepts run-specific inputs, assets, and contract events through required --inputs, --assets, and --contracts paths. Output is written only to the required --out path. Create all files in temporary execution storage for the current run; the repository contains no fallback company-data inputs.
+The event-based v2 calculation engine accepts run-specific inputs, assets, and contract events through required --inputs, --assets, and --contracts paths. Input structures are defined in `schemas/valuation_inputs.schema.json`, `schemas/asset_portfolio.schema.json`, and `schemas/contract_economics.schema.json`. Output is written only to the required --out path. Create all files in temporary execution storage for the current run; the repository contains no fallback company-data inputs.
 
 Example invocation: python src/model.py --inputs /tmp/run/inputs.json --assets /tmp/run/assets.json --contracts /tmp/run/contracts.json --out /tmp/run/valuation.json
 
@@ -48,8 +48,10 @@ The current valuation table above remains the last completed valuation conclusio
 - research/contracts/AGENT.md — contract and retained-rights research method.
 - docs/VALUATION_FRAMEWORK.md — valuation scope and methodology outline.
 - docs/CALCULATION_ENGINE_DESIGN.md — event-based SOTP/rNPV calculation architecture and runtime contract.
+- schemas/valuation_inputs.schema.json — run-specific financial, capital-structure, and scenario input shape.
+- schemas/asset_portfolio.schema.json — clinical, discovery, platform, corporate-cost, and future-collaboration input shape.
 - docs/COMPARABLE_SOTP_ADVANCED.md — advanced comparable-company SOTP and US/Hong Kong market-pricing methodology.
-- schemas/ — temporary clinical-signal, asset-portfolio, and contract-event data contracts.
+- schemas/ — temporary valuation-input, asset-portfolio, and contract-event data contracts.
 - src/ — reusable probability and valuation calculation utilities.
 - tests/ — calculation utility tests.
 - assumptions/, data/, reports/ — explanatory placeholders only; no run data is stored there.
