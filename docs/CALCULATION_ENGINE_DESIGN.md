@@ -46,7 +46,7 @@ Each clinical asset is valued using a dated commercial cash-flow schedule and a 
 
 - `remaining_transition_chain` contains only conditional transitions still outstanding at the valuation date, or `remaining_success_probability` provides the already-computed joint probability from that state.
 - Commercial cash flows are conditional on approval by default. An event may instead declare `probability_basis: joint_from_valuation_date` when its probability already includes the remaining clinical chain. This prevents duplicate probability multiplication.
-- Development costs carry `incurrence_probability`: the probability that the specific spend will be incurred from the valuation-date state. Later-stage costs are not deducted as certain when earlier failure avoids them.
+- Development costs carry `incurrence_probability`: the probability that the specific spend will be incurred from the valuation-date state. Later-stage costs are not deducted as certain when earlier failure avoids them. Bear/Base/Bull may override each cost amount, incurrence probability, timing, and discount rate independently.
 - Commercial cash flows and costs are signed and discounted by event timing; event-specific discount rates are supported.
 - Self-development and licensing are alternative realization paths only when the Agent explicitly marks them mutually exclusive. The licensing path is valued from its complete event schedule—upfront, milestones, royalties, retained co-development economics, and attributable obligations—not from upfront alone.
 - The model does not silently floor a negative asset value to zero. Any abandonment option, committed cost, termination liability, or decision flexibility must be represented explicitly in the cash-flow schedule and interpretation.
