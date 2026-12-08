@@ -14,11 +14,11 @@ GitHub Actions validates the Python toolkit. It does not independently perform r
 
 | Scenario | Equity value (USD m) | Implied value per share (HKD) |
 |---|---:|---:|
-| Bear | 614.3 | 7.99 |
-| Base | 1,107.4 | 14.41 |
+| Bear | 614.3 | 8.00 |
+| Base | 1,099.1 | 14.30 |
 | Bull | 2,570.9 | 33.46 |
 
-The Base case implies approximately **HK$14.41 per share**, based on approximately **599.387 million fully diluted shares**. The scenario range reflects the risk-adjusted value of remaining signed collaboration rights, retained clinical and early-stage assets, the future collaboration engine, financial resources, and other economic interests. Historical realized revenue is reflected through the valuation-date financial position and working-capital bridge rather than added again as a separate asset.
+The Base case implies approximately **HK$14.30 per share**, based on approximately **599.387 million fully diluted shares**. The scenario range reflects the risk-adjusted value of remaining signed collaboration rights, retained clinical and early-stage assets, the future collaboration engine, financial resources, and other economic interests. Historical realized revenue is reflected through the valuation-date financial position and working-capital bridge rather than added again as a separate asset.
 
 The latest observed share-price reference used for comparison was **HK$32.24** (2026-12-07 close). The market price was above the Base estimate and close to the Bull-case per-share value. This is a valuation reference, not an input or anchor for future runs.
 
