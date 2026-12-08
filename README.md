@@ -40,7 +40,6 @@ The event-based v2 calculation engine accepts run-specific inputs, assets, and c
 
 Example invocation: python src/model.py --inputs /tmp/run/inputs.json --assets /tmp/run/assets.json --contracts /tmp/run/contracts.json --out /tmp/run/valuation.json
 
-The current valuation table above remains the last completed valuation conclusion. The v2 calculation redesign has not yet been used to produce a replacement company valuation.
 
 ## Repository map
 
