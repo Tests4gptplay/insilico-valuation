@@ -125,7 +125,7 @@ A received upfront may be reflected in cash while future milestones remain in co
 - For sequential conditions, estimate the joint probability once; do not multiply the same clinical probability again in the calculation engine.
 - A fixed unconditional receivable may use a high collection probability if supported by evidence.
 - Timing is the expected payment year, not merely a trial readout or announcement year.
-- Triggered-but-unpaid events may remain future cash flows. Received, recognized, cancelled, waived, or expired events do not.
+- Triggered/earned but unpaid events remain eligible for receivable valuation, with event probability 1 and a separately supported collection probability. Accounting recognition alone does not remove an unpaid right from valuation. Cash already received is excluded from future cash flows; cancelled, waived, expired, and extinguished rights are excluded.
 - Use signed cash flows: positive for cash retained by Insilico, negative for company-funded costs and payments.
 
 ## Evidence and confidence
@@ -134,7 +134,7 @@ Every included event needs a source and concise rationale. Distinguish primary d
 
 ## Calculation interface
 
-The Agent owns agreement discovery, source review, economic interpretation, and inclusion decisions. The contract schema is a data interface for temporary calculations, not a transfer of control to Python. Python may discount signed event cash flows after the Agent has established supported inputs. The Agent reviews the result, checks for overlap, and decides whether further research is required.
+The Agent owns agreement discovery, source review, economic interpretation, event identity, probability definitions, and inclusion decisions. The v2 contract schema uses a top-level `events` array; each event carries independent contract, accounting, and cash states, signed net cash flow, event/collection probabilities, timing, and optional supported bounds. The engine preserves missing material fields as unresolved and reports valuation completeness. Do not convert unknown events to zero or exclude them merely because accounting recognition has occurred. Keep all agreement-level inputs in temporary run storage. See `docs/CALCULATION_ENGINE_DESIGN.md` for the complete calculation contract.
 
 ## Completion criteria
 
