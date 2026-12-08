@@ -65,6 +65,98 @@ For probability estimation:
 
 The clinical signal schema and Python probability functions are tool contracts, not a pre-populated dataset.
 
+## Realized contract economics, disclosure quality, and valuation reconciliation
+
+Every valuation run must reconstruct the lifecycle of partnered economics before valuing the remaining contract portfolio. The objective is to determine (a) what has already been earned, recognized, or collected; (b) what amounts are publicly knowable; (c) where the resulting economic value exists at the valuation date; and (d) what enforceable or contingent rights remain. This is a methodology requirement, not a pre-filled contract list or company-data template.
+
+### Separate three dimensions
+
+Do not force cash, accounting, and contractual status into one mutually exclusive label. Track each economic event along three linked dimensions:
+
+1. **Contract/event status:** conditional and not yet earned; trigger achieved/earned; waived, cancelled, expired, or otherwise extinguished; settled/closed.
+2. **Accounting status:** revenue recognized; receivable or contract asset recorded; cash received but revenue deferred/contract liability recorded; not yet recognized; accounting treatment not publicly determinable.
+3. **Cash status:** received, partly received, invoiced/collectible but unpaid, not yet due, disputed/withheld, or unknown.
+
+A single event may be earned, recognized, and received at different dates. Reconcile the dates and amounts without adding overlapping labels together. Distinguish announced maximum deal value, contracted upfront, service/research funding, development milestones, regulatory milestones, sales milestones, royalties, reimbursements, equity consideration, and co-development economics. Do not treat a headline deal cap as a homogeneous cash-flow pool.
+
+### Rebuild an amount bridge
+
+For each agreement and economically distinct payment/right, where evidence permits, reconcile:
+
+- Announced headline or maximum potential value and its stated scope.
+- Upfront and other fixed consideration, including contracted, invoiced, received, and recognized amounts.
+- Earned/triggered milestone amounts, separated into received, receivable/unpaid, deferred, disputed, or unknown settlement status.
+- Revenue recognized for research, development, services, or other performance obligations.
+- Remaining conditional milestone amounts by trigger and contractual cap.
+- Royalties and other sales-linked rights already earned/received versus future sales-linked rights.
+- Amounts cancelled, waived, expired, superseded, or no longer retained by the company.
+- Company obligations, cost sharing, refunds, clawbacks, taxes, deductions, and other leakage affecting net retained economics.
+
+Use a consistent agreement-level and portfolio-level bridge. The bridge must explain how the disclosed headline amount relates to the remaining economic rights; it must not assume that headline value equals current remaining contract value. Where disclosures do not permit a complete reconciliation, quantify the known portion, state the unresolved balance or range, and explain the consequence for valuation.
+
+### Amount knowability and evidence quality
+
+Classify every material amount:
+
+- **A — directly disclosed:** explicitly quantified by the company, counterparty, filing, contract, or authoritative record.
+- **B — reproducibly derived:** calculable from disclosed figures with a transparent formula and matching scope/period.
+- **C — evidence-based estimate:** not disclosed directly, but bounded by identifiable evidence and a defensible method; provide a range and sensitivity.
+- **D — unknown:** insufficient evidence for a defensible amount; preserve as unknown and explain its possible valuation impact.
+
+For each amount record currency, gross/net basis, period, recognition/cash basis, agreement scope, source, publication/event date, and whether the value is cumulative or period-specific. Never convert an unknown amount into a precise point estimate merely to complete a table. Do not infer confidential rates, caps, thresholds, or schedules from aggregate deal headlines without an independent basis.
+
+Report disclosure coverage using a denominator whose scope is itself measurable and defined. For example, quantify the share of the *identified and quantifiable agreement amount base* that is A/B, and separately show the C-estimated and D-unknown portions. If the full denominator is not disclosed or cannot be reconstructed, say so and report only the measurable coverage; do not present a misleading percentage of the entire portfolio.
+
+### Historical realization and maturity metrics
+
+Calculate only metrics with economically comparable numerators and denominators. At minimum, assess where data permits:
+
+- Cash collection rate: cash collected divided by amounts contractually due/collectible in the same cohort and observation window.
+- Earned-milestone realization: milestones achieved divided by milestones whose triggers became observable/matured in the cohort; separately show amounts earned and amounts collected.
+- Revenue recognition: recognized revenue against the relevant service/performance obligation or earned amount, with accounting timing explained.
+- Contract survival/cancellation: affected agreement or right value divided by a clearly defined cohort base.
+- Time-to-cash: elapsed time from trigger/invoice/recognition to collection, where dates are available.
+- Royalty conversion: reported royalty receipts relative to the relevant disclosed sales base, only where the contractual sales definition and royalty scope are comparable.
+
+Do not divide cumulative cash receipts by a maximum headline deal cap and call the result a realization rate. Exclude not-yet-matured milestones from failure denominators. Segment historical observations by payment type, agreement vintage, development stage, and other economically relevant characteristics when sample size permits. Report sample size, observation window, cohort definition, censoring, and uncertainty. Use historical results to calibrate future event probabilities and collection assumptions only when transferability is justified; do not apply one portfolio-wide rate indiscriminately.
+
+### Map realized value into the valuation exactly once
+
+Historical revenue is not automatically a current asset. Trace each realized amount to its valuation-date economic location:
+
+- Cash still held: included in cash/financial assets, net of restrictions and relevant liabilities.
+- Receivables or contract assets: included only after checking recoverability, timing, impairment, and whether already included in working-capital/net-asset adjustments.
+- Earned but unpaid contractual rights: value the enforceable collectible amount and timing, after confirming it is not already captured in receivables or another asset.
+- Deferred cash/contract liabilities: recognize the corresponding performance obligation or delivery cost; do not treat the cash receipt as unrestricted net value.
+- Historical income already spent on R&D or operations: do not add it back as a standalone asset. Its remaining effect is reflected through current assets/liabilities and the separately valued future rights or capabilities that still exist.
+- Rights or cash flows already valued in clinical assets, royalties, platform economics, or another SOTP component: assign a single owner and remove the overlap.
+
+Maintain an explicit inclusion map linking each economic event to one—and only one—SOTP destination. A received upfront may be reflected in current cash while the remaining future milestones are valued separately. A triggered milestone exits the conditional future-event schedule; if unpaid, it moves to the appropriate receivable/earned-right treatment rather than disappearing or remaining in the conditional schedule.
+
+### Value only the remaining retained economics
+
+For each future event, estimate expected net cash flow from the valuation date:
+
+E[Net CF_t] = contractual gross payment × probability of payment/earning × retained share − attributable company-funded costs, cost sharing, taxes, and other contractual leakage.
+
+Define the event and probability from the valuation-date state. Use clinical probabilities only for clinical conditions still outstanding; do not multiply the same clinical transition twice. Collection probability for an already earned fixed receivable is a separate credit/collection question. Use expected payment timing, not merely announcement or trial-readout timing.
+
+Discount event-level net cash flows using a rate appropriate to their risk, currency, duration, and economic nature. Keep research/service funding, development milestones, sales milestones, royalties, reimbursements, and co-development profit shares as distinct cash-flow classes. Apply class-specific cost and margin assumptions where supported; do not apply a single generic cash-flow margin to all agreement value without reconciling the actual obligations and cost structure. If a margin proxy is necessary, identify its empirical basis, explain why it transfers, and test a range.
+
+### Required reconciliation and review outputs
+
+The working analysis must show:
+- Contract headline value versus identified fixed and contingent components.
+- Amounts earned, recognized, collected, receivable, deferred, unpaid, cancelled/expired, and unknown, with overlapping accounting/cash statuses clearly reconciled.
+- A/B/C/D amount-quality classification and measurable disclosure coverage.
+- Historical realization metrics with cohort definitions, maturity, sample sizes, and uncertainty.
+- Current balance-sheet/working-capital location of realized value.
+- Remaining retained contractual rights and event-level net cash-flow assumptions.
+- A single-destination SOTP inclusion map and duplicate-value checks against clinical assets, royalties, financial assets, and future collaboration economics.
+- Sensitivity of contract value and total per-share value to unknown amounts, realization assumptions, event probabilities, timing, costs/margins, and discount rates.
+
+These are run-time research and calculation outputs. Keep them ephemeral; do not commit agreement-level amounts, evidence ledgers, historical metric values, assumptions, or working schedules to the repository or persistent Library. Persist methodology only, plus the separately authorized final valuation conclusion in README after a completed valuation.
+
 ## Contract and partnered-rights research
 
 Follow `research/contracts/AGENT.md`. Identify each agreement and underlying program/right separately. Reconcile signed/publicly disclosed economics, payment status, obligations, milestone triggers, royalties, cost sharing, territories, sublicensing, and surviving rights. Model only future net cash flows attributable to Insilico. Avoid double counting received payments in cash and SOTP.
