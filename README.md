@@ -45,6 +45,7 @@ Example invocation: python src/model.py --inputs /tmp/run/inputs.json --assets /
 - research/valuation/AGENT.md — detailed valuation research and analysis procedure.
 - research/contracts/AGENT.md — contract and retained-rights research method.
 - docs/VALUATION_FRAMEWORK.md — valuation scope and methodology outline.
+- docs/COMPARABLE_SOTP_ADVANCED.md — advanced comparable-company SOTP and US/Hong Kong market-pricing methodology.
 - schemas/ — temporary clinical-signal and contract-record data contracts.
 - src/ — reusable probability and valuation calculation utilities.
 - tests/ — calculation utility tests.
