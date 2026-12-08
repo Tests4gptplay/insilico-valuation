@@ -8,7 +8,7 @@
     "valuation_date":{"type":"string","format":"date"},
     "fx_usd_hkd":{"type":"number","exclusiveMinimum":0},
     "discount_rate":{"type":"number","minimum":-0.99},
-    "shares":{"type":"object","required":["issued_m"],"properties":{
+    "shares":{"type":"object","required":["issued_m","convertible_treatment","convertible_shares_if_converted_m","rsu_shares_m","options"],"properties":{
       "issued_m":{"type":"number","exclusiveMinimum":0},
       "convertible_treatment":{"enum":["none","debt","if_converted"]},
       "convertible_shares_if_converted_m":{"type":"number","minimum":0},
