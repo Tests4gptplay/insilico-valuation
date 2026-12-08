@@ -1,0 +1,31 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://github.com/Tests4gptplay/insilico-valuation/blob/main/schemas/valuation_inputs.schema.json",
+  "title":"Insilico Run-Specific Valuation Inputs",
+  "type":"object",
+  "required":["valuation_date","fx_usd_hkd","discount_rate","shares","net_financial_assets","scenarios"],
+  "properties":{
+    "valuation_date":{"type":"string","format":"date"},
+    "fx_usd_hkd":{"type":"number","exclusiveMinimum":0},
+    "discount_rate":{"type":"number","minimum":-0.99},
+    "shares":{"type":"object","required":["issued_m"],"properties":{
+      "issued_m":{"type":"number","exclusiveMinimum":0},
+      "convertible_treatment":{"enum":["none","debt","if_converted"]},
+      "convertible_shares_if_converted_m":{"type":"number","minimum":0},
+      "rsu_shares_m":{"type":"number","minimum":0},
+      "options":{"type":"array","items":{"type":"object","required":["shares_m","strike_hkd"],
+        "properties":{"shares_m":{"type":"number","minimum":0},"strike_hkd":{"type":"number","minimum":0}},
+        "additionalProperties":true}}
+    },"additionalProperties":true},
+    "net_financial_assets":{"type":"object","required":["items","working_capital_treatment"],"properties":{
+      "items":{"type":"array","items":{"type":"object","required":["name","direction","amount_usd_m"],
+        "properties":{"name":{"type":"string"},"direction":{"enum":["asset","liability"]},
+          "amount_usd_m":{"type":["number","null"]},"classification":{"type":"string"}},
+        "additionalProperties":true}},
+      "working_capital_treatment":{"enum":["included_in_items","no_separate_adjustment","separate_adjustment"]},
+      "surplus_or_deficit_working_capital_usd_m":{"type":"number"}
+    },"additionalProperties":true},
+    "scenarios":{"type":"object","minProperties":1,"additionalProperties":{"type":"object"}}
+  },
+  "additionalProperties":true
+}
