@@ -65,6 +65,41 @@ For probability estimation:
 
 The clinical signal schema and Python probability functions are tool contracts, not a pre-populated dataset.
 
+## Calculation engine v2 — research-to-value mapping
+
+The calculation engine is event-based. The Agent must complete the economic interpretation before constructing its temporary inputs.
+
+### Clinical assets
+- Create a separate record for each asset and economically distinct indication when rights, endpoint, market, or development path differ materially.
+- Supply only the remaining clinical transition chain from the valuation-date state, or a single joint remaining-success probability. Do not include completed transitions again.
+- Supply dated commercial net cash flows. The default event probability is conditional on approval and is multiplied by the remaining clinical success probability once. Use `probability_basis: joint_from_valuation_date` only when the event probability already includes the remaining clinical chain.
+- Supply each future development spend separately with its own `incurrence_probability`, date, amount, and attributable obligations. Estimate the chance the spend is actually incurred from the current state; do not deduct all later-stage costs as certain.
+- Build licensing alternatives from all retained upfronts, milestones, royalties, co-development economics, and attributable obligations. Mark paths mutually exclusive only when the economics establish that choice.
+
+### PCC/discovery programs
+- Assign stable unique program IDs and reconstruct each program's own stage, rights, retained events, probabilities, dates, and remaining costs.
+- Keep a program in either its clinical-asset schedule or discovery portfolio, according to its current state and economic treatment. Do not value the same program in both.
+- Do not compress a heterogeneous PCC portfolio into a generic count × upfront × licensing probability formula.
+
+### Contracts and receivables
+- Supply one event per economically distinct right or obligation, with unique event IDs and economic-right IDs where possible.
+- Keep contract trigger, accounting, and cash states independent. Accounting recognition does not itself extinguish an unpaid receivable. An earned unpaid amount uses event probability 1 and a separately supported collection probability.
+- Use signed net cash flows after retained-share allocation, cost sharing, taxes, refunds, and other leakage. Use event-specific dates and discount rates where economically justified.
+- Preserve unknown amount/probability/timing fields as unresolved. Supply low/high bounds only where evidence supports them. The engine's known-value subtotal and range do not constitute a complete valuation while material unresolved items remain.
+
+### Platform and future collaboration engine
+- Value current platform/service activity from explicit dated net cash flows and associated costs.
+- Model future collaboration engine by new-program cohorts: program production, deal-conversion probability, per-deal event schedules, and cohort-level generation/validation/delivery costs.
+- Future cohorts represent new programs created after the valuation date. Exclude every current clinical/PCC program and signed contract right by identity.
+- Deduct central corporate costs once. Do not also bury the same costs in asset or platform margins.
+
+### Financial bridge and dilution
+- Itemize financial assets and liabilities. State whether working capital is already in those items, requires no separate adjustment, or is a separately quantified surplus/deficit.
+- Treat convertibles as debt or if-converted. When converted, include the resulting shares and remove the corresponding debt claim; when debt, retain the claim and add no conversion shares.
+- Calculate options by treasury-stock method using the model-implied per-share value, not the observed market price. Reconcile RSUs, treasury shares, and ungranted pools separately.
+
+See `docs/CALCULATION_ENGINE_DESIGN.md` for the full calculation contract and `schemas/asset_portfolio.schema.json` / `schemas/contract_economics.schema.json` for temporary record shapes.
+
 ## Realized contract economics, disclosure quality, and valuation reconciliation
 
 Every valuation run must reconstruct the lifecycle of partnered economics before valuing the remaining contract portfolio. The objective is to determine (a) what has already been earned, recognized, or collected; (b) what amounts are publicly knowable; (c) where the resulting economic value exists at the valuation date; and (d) what enforceable or contingent rights remain. This is a methodology requirement, not a pre-filled contract list or company-data template.
