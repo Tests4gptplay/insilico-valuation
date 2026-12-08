@@ -98,7 +98,7 @@ The calculation engine is event-based. The Agent must complete the economic inte
 - Treat convertibles as debt or if-converted. When converted, include the resulting shares and remove the corresponding debt claim; when debt, retain the claim and add no conversion shares.
 - Calculate options by treasury-stock method using the model-implied per-share value, not the observed market price. Reconcile RSUs, treasury shares, and ungranted pools separately.
 
-See `docs/CALCULATION_ENGINE_DESIGN.md` for the full calculation contract and `schemas/asset_portfolio.schema.json` / `schemas/contract_economics.schema.json` for temporary record shapes.
+See `docs/CALCULATION_ENGINE_DESIGN.md` for the full calculation contract and `schemas/valuation_inputs.schema.json`, `schemas/asset_portfolio.schema.json`, and `schemas/contract_economics.schema.json` for temporary record shapes. Both asset and contract inputs must declare `universe_complete`; share inputs must explicitly classify convertibles, RSUs, and option tranches.
 
 ## Realized contract economics, disclosure quality, and valuation reconciliation
 
