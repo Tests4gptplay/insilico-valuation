@@ -84,6 +84,8 @@ Convertibles are classified as debt or if-converted. If-converted shares are inc
 ## Completeness and duplicate controls
 
 - Inputs must explicitly include clinical assets, discovery programs, platform cash flows, corporate costs, future collaboration cohorts, and a contract event portfolio. An intentionally empty category is represented by an explicit empty list.
+- Both asset and contract portfolios carry `universe_complete`. The Agent sets it true only after completing the current-run discovery and reconciliation passes; false keeps the valuation marked incomplete.
+- Share inputs explicitly state convertible treatment, convertible shares, RSUs, and option tranches. No omitted share class defaults silently to zero.
 - Event/cost IDs and economic-right IDs are unique across SOTP components.
 - The same program cannot appear in both the current asset universe and a future cohort.
 - Missing values remain unresolved and are counted in the result.
