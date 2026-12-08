@@ -82,7 +82,7 @@ Use `src/model.py` as an event-based calculation engine, not as a pre-filled com
 - Reconcile financial assets, working capital, convertibles, options, RSUs, and dilution explicitly. Options use treasury-stock dilution at the model-implied share price; convertibles are treated as debt or if-converted, never both.
 - Provide all required run-specific sections, including explicit empty lists for genuinely empty categories. Invoke the CLI with explicit temporary paths; no repository data defaults are available.
 
-The detailed input contract, formulas, completeness rules, and component ownership are defined in `docs/CALCULATION_ENGINE_DESIGN.md`. The contract event shape is `schemas/contract_economics.schema.json` v2.0.0 and the asset shape is `schemas/asset_portfolio.schema.json`.
+The detailed input contract, formulas, completeness rules, and component ownership are defined in `docs/CALCULATION_ENGINE_DESIGN.md`. Run inputs, contract events, and asset portfolios follow `schemas/valuation_inputs.schema.json`, `schemas/contract_economics.schema.json` v2.0.0, and `schemas/asset_portfolio.schema.json`.
 
 ## Advanced comparable-company SOTP valuation
 
