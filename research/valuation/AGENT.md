@@ -165,6 +165,21 @@ Follow `research/contracts/AGENT.md`. Identify each agreement and underlying pro
 
 Build indication-specific patient funnels and geographic commercial assumptions from current epidemiology, treatment guidelines, standards of care, competitive products, pricing, and access evidence. For platform and discovery collaborations, identify a measurable economic basis such as contracted research cash flows, validated program-level rights, or separately supportable future cash flows. Do not insert a residual AI/platform premium without an independent valuation basis.
 
+## Advanced comparable-company SOTP cross-check
+
+When this advanced module is requested or authorized, follow `docs/COMPARABLE_SOTP_ADVANCED.md`. It is a separate market-pricing analysis that supplements the primary intrinsic valuation.
+
+- Keep the completed Insilico SOTP Base and Bear/Base/Bull conclusion intact. Do not replace, overwrite, blend, or re-anchor the primary valuation as part of this module.
+- Rebuild a same-method SOTP Base independently for each selected listed peer. Apply the same economic component definitions, valuation conventions, and double-counting controls; set genuinely absent components to zero and preserve unsupported or undisclosed components as unknown/ranges.
+- Only after each peer SOTP is complete, calculate its market coefficient: same-date equity market capitalization divided by independently calculated SOTP Base equity value. Keep the numerator and denominator on the same equity-value basis.
+- Discover and classify the peer universe from current evidence. Calculate US-listed and Hong Kong-listed coefficients and statistics separately. Keep platform/hybrid and traditional clinical-stage groups separately visible where the sample permits.
+- Report the arithmetic mean as the average coefficient, plus median, quartiles, sample size, individual observations, and transparent sensitivity analysis. Show raw statistics before any supplementary trimmed/weighted analysis.
+- Apply the US and Hong Kong statistics to the existing Insilico SOTP Base only to produce separate implied market-pricing cross-checks. Convert to per-share values using freshly verified target-company diluted shares and consistent FX.
+- Do not use market prices or peer coefficients as inputs to peer SOTP calculations. Do not add the market overlay to the primary SOTP or feed it back into its assumptions.
+- Keep peer research, source ledgers, peer asset registers, calculations, and coefficient tables ephemeral. Persist the reusable methodology only.
+
+The advanced cross-check deliverable should identify the peer universe and exclusions, each peer's SOTP bridge and market-cap reconciliation, company-level coefficients, US/HK statistics, target-company implied values, and all material comparability and overlap issues.
+
 ## Scenario construction
 
 Construct Bear, Base, and Bull from explicit, evidence-linked differences in clinical outcomes, timing, commercial adoption, pricing, costs, rights, and financial position. Do not mechanically scale every input. Explain scenario drivers and correlated assumptions. Avoid arbitrary scenario padding.
