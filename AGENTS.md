@@ -39,7 +39,7 @@ The AI assistant currently conducting the repository task (for example, ChatGPT 
 
 ## Repository workflow
 
-1. Read this file, `research/valuation/AGENT.md`, `docs/VALUATION_FRAMEWORK.md`, relevant schemas, and module-specific methodology such as `research/contracts/AGENT.md`.
+1. Read this file, `research/valuation/AGENT.md`, `docs/VALUATION_FRAMEWORK.md`, `docs/COMPARABLE_SOTP_ADVANCED.md` when conducting a comparable-company cross-check, relevant schemas, and module-specific methodology such as `research/contracts/AGENT.md`.
 2. Determine the valuation date and information cut-off for this run.
 3. Conduct incremental, assumption re-check, and open-discovery research from current sources. Since no prior-run data is authoritative, incremental scan is supplementary; the full asset and rights universe must be independently reconstructed.
 4. Prefer primary sources: HKEX filings, company announcements and presentations, partner announcements/filings, trial registries, patents, and regulatory sources. Use independent sources for corroboration and reference-class research.
@@ -67,6 +67,18 @@ The AI assistant currently conducting the repository task (for example, ChatGPT 
 ## Execution modes and repository authority
 
 Determine available write permissions before any repository mutation. This project’s default run behavior is read-only with respect to valuation data and conclusions. The Agent may modify methodology or code only when the user explicitly asks for repository changes. A final valuation run by itself authorizes research and calculation, not persistence of its research data or report.
+
+## Advanced comparable-company SOTP valuation
+
+When the user requests or authorizes the advanced market-comparable valuation, execute `docs/COMPARABLE_SOTP_ADVANCED.md` as a distinct secondary valuation module.
+
+- Preserve the current primary Insilico intrinsic SOTP Base and its Bear/Base/Bull conclusion. Adding or running this module does not authorize replacing, blending, or re-anchoring those values.
+- Construct a fresh, same-method SOTP Base for each selected comparable company before examining its market-price coefficient. Use the same economic component definitions and double-counting controls as the Insilico SOTP, while allowing genuinely absent components to be zero.
+- Calculate each peer's coefficient as same-date public-market equity capitalization divided by that peer's independently constructed SOTP Base equity value. Do not divide EV by an equity-value denominator.
+- Discover peers afresh and classify their business models. Keep US-listed and Hong Kong-listed cohorts separate; report platform/hybrid and traditional clinical-stage subgroups when sample size permits.
+- Report the arithmetic mean as the direct average coefficient, alongside median, quartiles, sample size, individual peer values, and transparent sensitivity statistics. Do not silently trim, winsorize, weight, or exclude observations.
+- Apply US and Hong Kong coefficients to the existing Insilico SOTP Base only as separate market-pricing cross-checks. Keep all peer research, peer SOTP inputs, and coefficient outputs in temporary run storage; persist methodology only.
+- Do not feed market prices or observed peer coefficients back into the peer SOTP inputs. Do not add the comparable-company overlay to the primary SOTP or alter its conclusion unless the user separately authorizes a blended valuation design.
 
 ## Task execution logging — Issue #2
 
