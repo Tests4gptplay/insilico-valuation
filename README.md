@@ -73,7 +73,7 @@ Methodology and execution instructions: [Advanced Comparable-Company SOTP Valuat
 
 | Market cohort | Peer sample | Arithmetic mean K | Median K | Interquartile range K | Insilico implied equity value (USD m) | Implied value per share (HKD) |
 |---|---:|---:|---:|---:|---:|---:|
-| US-listed | 4 | 2.00x | 1.65x | 1.30x–2.35x | 2,199 | 28.60 |
+| US-listed | 6 | 1.75x | 1.41x | 1.18x–1.77x | 1,927 | 25.08 |
 | Hong Kong-listed | 2 | 1.50x | 1.50x | 1.44x–1.56x | 1,649 | 21.45 |
 
 Peer-level observations (USD billions):
@@ -84,12 +84,27 @@ Peer-level observations (USD billions):
 | US | Recursion (RXRX) | 1.94 | 2.00 | 0.97x |
 | US | Absci (ABSI) | 1.874 | 0.503 | 3.73x |
 | US | Relay Therapeutics (RLAY) | 4.25 | 2.25 | 1.89x |
+| US | Iambic Therapeutics (IAM) | 0.938 | 0.843 | 1.11x |
+| US | Generate Biomedicines (GENB) | 1.636 | 1.170 | 1.40x |
 | Hong Kong | XtalPi (2228.HK) | 2.58 | 1.87 | 1.38x |
 | Hong Kong | METiS TechBio (7666.HK) | 1.07 | 0.66 | 1.62x |
 
-Applying the cohort arithmetic means to the existing Insilico SOTP Base of USD 1,099.1m gives the US-market reference of approximately **HK$28.60 per share** and the Hong Kong-market reference of approximately **HK$21.45 per share**. Both use 599.387m fully diluted Insilico shares and USD/HKD 7.8. The primary SOTP Base remains **HK$14.30 per share** and is unchanged.
+Applying the cohort arithmetic means to the existing Insilico SOTP Base of USD 1,099.1m gives the US-market reference of approximately **HK$25.08 per share** and the Hong Kong-market reference of approximately **HK$21.45 per share**. Both use 599.387m fully diluted Insilico shares and USD/HKD 7.8. The primary SOTP Base remains **HK$14.30 per share** and is unchanged.
 
-**Interpretation:** the US mean is materially influenced by Absci's high market-to-SOTP coefficient. Excluding ABSI as a sensitivity, the US mean falls to approximately **1.42x**, implying approximately **HK$20.37 per Insilico share**. The Hong Kong cohort contains only two direct platform peers, so its mean is a descriptive reference rather than a stable market-wide estimate. Peer SOTP values are model estimates reconstructed from public disclosures; clinical rights, contingent contract economics, and platform cash-flow values carry materially greater uncertainty than reported cash, debt, and market capitalization.
+The updated US median coefficient of **1.41x** implies approximately **HK$20.15 per share**; the US interquartile range implies approximately **HK$16.93–25.35 per share**. The Hong Kong result is unchanged.
 
-The US cohort uses Schrödinger, Recursion, Absci, and Relay. The Hong Kong platform cohort uses XtalPi and METiS TechBio. Ascentage Pharma is not included in the core platform cohort because its commercial-stage product economics differ from the no-approved-product platform peers. Peer research and detailed component work remain run-specific; this section preserves only the final comparison output. The peer market-cap inputs use the published market-data providers' outstanding-share market-cap convention; peer options and RSUs were not fully normalized to one treasury-stock-method diluted-share basis in this run, so the reported K values are basic-market-cap coefficients. Insilico's target per-share conversion continues to use its fully diluted share count.
+**Interpretation:** the US mean remains materially influenced by Absci's high market-to-SOTP coefficient. Excluding ABSI as a sensitivity, the six-company cohort's mean falls to approximately **1.36x**, implying approximately **HK$19.42 per Insilico share**. The Hong Kong cohort contains only two direct platform peers, so its mean remains a descriptive reference. Peer SOTP values are model estimates reconstructed from public disclosures; clinical rights, contingent contract economics, and future collaboration-engine values carry materially greater uncertainty than reported cash, debt, and market capitalization.
+
+The US cohort now uses Schrödinger, Recursion, Absci, Relay, Iambic, and Generate Biomedicines. IAM and GENB were added because both combine an AI-led discovery platform, external pharmaceutical collaborations, and internally owned clinical pipelines. AbCellera and Lantern Pharma remain outside the core group because their economic models are more specialized or their platform economics are not independently comparable on the same basis. The Hong Kong platform cohort remains XtalPi and METiS TechBio; Ascentage Pharma is not included because its commercial-stage product economics differ from the platform-led peers.
+
+New-peer SOTP Base bridges (USD m):
+
+| Company | Net financial assets | Existing signed contract rights | Independent platform | Clinical + early pipeline | Future collaboration engine | SOTP Base |
+|---|---:|---:|---:|---:|---:|---:|
+| Iambic Therapeutics (IAM) | 278 | 15 | 0 | 350 | 200 | 843 |
+| Generate Biomedicines (GENB) | 300 | 70 | 0 | 550 | 250 | 1,170 |
+
+The new peer SOTP figures are analyst Base estimates, not company-reported valuations. For IAM, the financial bridge reflects post-IPO cash and the October AbbVie upfront receipt, while also recognizing the associated deferred performance obligation; the convertible notes are treated as converted into common shares at the IPO. Its remaining disclosed service transaction prices are valued net of estimated delivery costs, and the AbbVie upfront is not counted again as a future contract right. For GENB, the financial bridge reflects September cash and marketable securities plus the October Zealand upfront, less reported liabilities; the Zealand upfront is included in cash, while the contingent milestone and royalty rights are valued separately on a risk-adjusted basis. Neither company receives a separate residual platform value: platform economics are represented through signed rights and the future collaboration engine to avoid double counting.
+
+For IAM, basic market capitalization is derived from the 2026-12-07 close of USD 19.16 multiplied by the latest SEC-reported 48.933878m common shares outstanding (approximately USD 0.938bn). For GENB, it is derived from the USD 12.68 close multiplied by 129.021869m SEC-reported common shares (approximately USD 1.636bn). These new-peer calculations use basic shares; options and RSUs are not fully normalized to a treasury-stock-method diluted basis. Peer research and detailed component work remain run-specific; this section preserves only the final comparison output. Insilico's target per-share conversion continues to use its fully diluted share count.
 
