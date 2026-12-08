@@ -302,7 +302,7 @@ def diluted_share_count(shares: dict, equity_usd_m: float, fx: float) -> dict:
     issued = float(shares["issued_m"])
     if issued <= 0:
         raise ValueError("issued_m must be positive")
-    treatment = shares.get("convertible_treatment", "none")
+    treatment = shares["convertible_treatment"]
     if treatment not in {"none", "debt", "if_converted"}:
         raise ValueError("convertible_treatment must be none, debt, or if_converted")
     convertibles = float(shares.get("convertible_shares_if_converted_m", 0.0))
@@ -310,8 +310,8 @@ def diluted_share_count(shares: dict, equity_usd_m: float, fx: float) -> dict:
         raise ValueError("Convertible shares require convertible_treatment=if_converted")
     if treatment == "if_converted" and convertibles <= 0:
         raise ValueError("if_converted treatment requires positive convertible share count")
-    rsu = float(shares.get("rsu_shares_m", 0.0))
-    options = shares.get("options", [])
+    rsu = float(shares["rsu_shares_m"])
+    options = shares["options"]
     base = issued + convertibles + rsu
     price = max(0.0, equity_usd_m * fx / base)
     incremental = 0.0
@@ -385,7 +385,7 @@ def compute(inputs: dict, assets: dict, contracts: dict) -> dict:
     if missing or "universe_complete" not in assets:
         raise ValueError(f"Asset input requires explicit sections and universe_complete: {missing}")
     share_data = inputs["shares"]
-    treatment = share_data.get("convertible_treatment", "none")
+    treatment = share_data["convertible_treatment"]
     classifications = {x.get("classification") for x in inputs["net_financial_assets"].get("items", [])}
     debt_tags = {"convertible_debt", "convertible_liability"}
     if treatment == "none" and classifications & debt_tags:
