@@ -110,7 +110,7 @@ A received upfront may be reflected in cash while future milestones remain in co
 
 ## Economic interpretation
 
-- Upfronts: distinguish announced, contracted, invoiced, received, and recognized amounts. Received or recognized payments are historical and must not be counted again as future asset cash flows.
+- Upfronts: distinguish announced, contracted, invoiced, received, and recognized amounts. Cash already received is historical and must not be counted again as future cash flow. An accounting-recognized but unpaid amount remains an earned receivable/right and is valued once with collection risk; reconcile it against receivables and contract assets to prevent duplication.
 - Research/project funding: model funding inflows alongside personnel, laboratory, compute, and delivery costs. Value net retained economics.
 - Development/regulatory milestones: identify exact triggers and whether they have occurred. Model only unpaid future amounts.
 - Commercial/sales milestones: link triggers to contractual sales definitions. A maximum cap is not expected cash flow or present value.
