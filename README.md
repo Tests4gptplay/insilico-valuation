@@ -24,7 +24,7 @@ The financial bridge starts from the latest disclosed 30 June 2026 cash and fina
 
 Clinical rNPV is assigned to Insilico-retained proprietary programs. Partnered clinical programs are valued through the future contractual economics retained by Insilico, rather than capitalized again as wholly owned drug assets. The Rentosertib estimate incorporates the Phase IIa efficacy signal and the subsequent Phase III start while retaining the uncertainty associated with a small Phase IIa study and longer-duration confirmation. The ISM6331 estimate reflects its early human response signal and ongoing dose selection. Headline collaboration caps are not treated as present value: only risk-adjusted future retained cash flows are included, and historical receipts are reflected through financial resources rather than counted again.
 
-The scenario spread is driven by clinical transition and commercial adoption assumptions, future milestone and royalty realization, early-stage program conversion, post-period financial movements, and the duration of central operating costs. The intrinsic SOTP is the primary valuation. The comparable-company section below is a historical prior-run cross-check and is not an input to this clean-start Base estimate; it will be rebuilt after the primary SOTP is finalized.
+The scenario spread is driven by clinical transition and commercial adoption assumptions, future milestone and royalty realization, early-stage program conversion, post-period financial movements, and the duration of central operating costs. The intrinsic SOTP above is the current valuation conclusion. Comparable-company market-pricing analysis is a separate cross-check and is not included in the intrinsic SOTP.
 
 This section records the current valuation estimate. On each new valuation run, independently reconstruct current facts, rights, evidence, and assumptions; do not use this table as a starting value. Keep research materials and intermediate calculations out of README and the repository.
 
@@ -75,31 +75,3 @@ The analysis keeps **US-listed and Hong Kong-listed companies in separate cohort
 This advanced module **does not replace or modify the latest intrinsic SOTP Base or its Bear/Base/Bull conclusion**. Peer research, peer SOTP calculations, and observed coefficients are rebuilt for each authorized run and remain temporary working data.
 
 Methodology and execution instructions: [Advanced Comparable-Company SOTP Valuation](docs/COMPARABLE_SOTP_ADVANCED.md). The module is integrated into [AGENTS.md](AGENTS.md), [research/valuation/AGENT.md](research/valuation/AGENT.md), and [docs/VALUATION_FRAMEWORK.md](docs/VALUATION_FRAMEWORK.md).
-
-### Historical advanced comparable-company SOTP result (prior run; not used in the current intrinsic estimate)
-
-**Market-data date: 2026-12-07.** The peer pass uses a simplified, consistently structured SOTP Base reconstruction across the selected companies. K is market capitalization divided by peer SOTP Base equity value. The US and Hong Kong cohorts remain separate. These observations are retained here as the prior-run record pending a fresh comparable-company pass against the current primary SOTP.
-
-| Market cohort | Peer sample | Arithmetic mean K | Median K | Interquartile range K | Insilico implied equity value at prior Base (USD m) | Implied value per share (HKD) |
-|---|---:|---:|---:|---:|---:|---:|
-| US-listed | 6 | 3.15x | 2.12x | 1.65x–2.85x | 3,311 (mean) / 2,224 (median) | 43.06 (mean) / 28.92 (median) |
-| Hong Kong-listed | 2 | 2.56x | 2.56x | 2.50x–2.63x | 2,691 | 34.99 |
-
-Peer-level observations (USD billions):
-
-| Cohort | Company | Market capitalization | Peer SOTP Base | K |
-|---|---|---:|---:|---:|
-| US | Schrödinger (SDGR) | 1.840 | 0.770 | 2.39x |
-| US | Recursion (RXRX) | 1.939 | 1.050 | 1.85x |
-| US | Absci (ABSI) | 1.870 | 0.210 | 8.90x |
-| US | Relay Therapeutics (RLAY) | 4.251 | 1.416 | 3.00x |
-| US | Iambic Therapeutics (IAM) | 0.908 | 0.760 | 1.20x |
-| US | Generate Biomedicines (GENB) | 1.630 | 1.030 | 1.58x |
-| Hong Kong | XtalPi (2228.HK) | 2.581 | 0.982 | 2.63x |
-| Hong Kong | METiS TechBio (7666.HK) | 1.069 | 0.428 | 2.50x |
-
-Applying the US median coefficient of **2.12x** to the prior Insilico USD 1,050m Base gave approximately **USD 2.224bn / HK$28.92 per share**. The US interquartile range implied approximately **HK$22.51–38.90 per share**. The raw US arithmetic mean implied HK$43.06, and was strongly affected by Absci's high coefficient.
-
-As an outlier sensitivity, excluding Absci gave a US mean coefficient of **2.00x** and median of **1.85x**, implying approximately **HK$27.35** and **HK$25.22 per share**, respectively. The Hong Kong cohort mean of **2.56x** implied approximately **USD 2.691bn / HK$34.99 per share**. With only two companies, the Hong Kong statistic is descriptive.
-
-Peer SOTP Base figures are analyst estimates reconstructed from public financial, contractual, platform, and pipeline disclosures. The peer pass was deliberately coarse, as authorized for that comparison. Peer values and coefficients are run-specific and must be rebuilt on future runs.
