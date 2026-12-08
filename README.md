@@ -14,13 +14,17 @@ GitHub Actions validates the Python toolkit. It does not independently perform r
 
 | Scenario | Equity value (USD m) | Implied value per share (HKD) |
 |---|---:|---:|
-| Bear | 850 | 11.05 |
-| Base | 1,050 | 13.66 |
-| Bull | 1,200 | 15.61 |
+| Bear | 747 | 9.22 |
+| Base | 1,182 | 14.50 |
+| Bull | 1,850 | 22.61 |
 
-The revised intrinsic SOTP Base is approximately **USD 1.05 billion**, or **HK$13.66 per share**, using approximately **599.8 million diluted shares**. The scenario range reflects the valuation-date financial resources, remaining retained collaboration economics, clinical and early-stage assets, separately supported platform and future-collaboration cash flows, and central operating costs. Historical receipts are reflected through current financial resources or the remaining contractual rights, not counted twice.
+The clean-start intrinsic SOTP Base is approximately **USD 1.18 billion**, or **HK$14.50 per share**, using approximately **635.8 million fully diluted shares** under the model-implied treasury-stock method. The Base components are net financial assets of approximately USD 856m; remaining retained contractual rights of USD 140m; clinical-asset rNPV of USD 356m; individually assessed early-stage PCC value of USD 50m; independent software/platform DCF of USD 35m; future collaboration cohorts of USD 45m; and present value of central operating costs of approximately USD 300m.
 
-The intrinsic SOTP remains the primary valuation. The comparable-company coefficients below are a separate market-pricing cross-check; they do not enter the intrinsic SOTP components.
+The financial bridge starts from the latest disclosed 30 June 2026 cash and financial-investment balances, adds the approximately USD 301.6m net proceeds from the August 2026 convertible-bond issue, and reconciles receivables, borrowings, leases, payables and the estimated cost of outstanding contract-performance obligations. The convertible is treated on an if-converted basis: its proceeds remain in financial resources and the 41.175m potential conversion shares are included in dilution. November 2026 issued shares, treasury shares, outstanding options and RSUs are reflected in the share calculation. Post-June operating cash movements are scenario-tested because a later balance sheet has not been published.
+
+Clinical rNPV is assigned to Insilico-retained proprietary programs. Partnered clinical programs are valued through the future contractual economics retained by Insilico, rather than capitalized again as wholly owned drug assets. The Rentosertib estimate incorporates the Phase IIa efficacy signal and the subsequent Phase III start while retaining the uncertainty associated with a small Phase IIa study and longer-duration confirmation. The ISM6331 estimate reflects its early human response signal and ongoing dose selection. Headline collaboration caps are not treated as present value: only risk-adjusted future retained cash flows are included, and historical receipts are reflected through financial resources rather than counted again.
+
+The scenario spread is driven by clinical transition and commercial adoption assumptions, future milestone and royalty realization, early-stage program conversion, post-period financial movements, and the duration of central operating costs. The intrinsic SOTP is the primary valuation. The comparable-company section below is a historical prior-run cross-check and is not an input to this clean-start Base estimate; it will be rebuilt after the primary SOTP is finalized.
 
 This section records the current valuation estimate. On each new valuation run, independently reconstruct current facts, rights, evidence, and assumptions; do not use this table as a starting value. Keep research materials and intermediate calculations out of README and the repository.
 
@@ -72,11 +76,11 @@ This advanced module **does not replace or modify the latest intrinsic SOTP Base
 
 Methodology and execution instructions: [Advanced Comparable-Company SOTP Valuation](docs/COMPARABLE_SOTP_ADVANCED.md). The module is integrated into [AGENTS.md](AGENTS.md), [research/valuation/AGENT.md](research/valuation/AGENT.md), and [docs/VALUATION_FRAMEWORK.md](docs/VALUATION_FRAMEWORK.md).
 
-### Advanced comparable-company SOTP result (2026-12-08)
+### Historical advanced comparable-company SOTP result (prior run; not used in the current intrinsic estimate)
 
-**Market-data date: 2026-12-07.** The peer pass uses a simplified, consistently structured SOTP Base reconstruction across the selected companies. K is market capitalization divided by peer SOTP Base equity value. The US and Hong Kong cohorts remain separate.
+**Market-data date: 2026-12-07.** The peer pass uses a simplified, consistently structured SOTP Base reconstruction across the selected companies. K is market capitalization divided by peer SOTP Base equity value. The US and Hong Kong cohorts remain separate. These observations are retained here as the prior-run record pending a fresh comparable-company pass against the current primary SOTP.
 
-| Market cohort | Peer sample | Arithmetic mean K | Median K | Interquartile range K | Insilico implied equity value at Base (USD m) | Implied value per share (HKD) |
+| Market cohort | Peer sample | Arithmetic mean K | Median K | Interquartile range K | Insilico implied equity value at prior Base (USD m) | Implied value per share (HKD) |
 |---|---:|---:|---:|---:|---:|---:|
 | US-listed | 6 | 3.15x | 2.12x | 1.65x–2.85x | 3,311 (mean) / 2,224 (median) | 43.06 (mean) / 28.92 (median) |
 | Hong Kong-listed | 2 | 2.56x | 2.56x | 2.50x–2.63x | 2,691 | 34.99 |
@@ -94,10 +98,8 @@ Peer-level observations (USD billions):
 | Hong Kong | XtalPi (2228.HK) | 2.581 | 0.982 | 2.63x |
 | Hong Kong | METiS TechBio (7666.HK) | 1.069 | 0.428 | 2.50x |
 
-Applying the US median coefficient of **2.12x** to Insilico's USD 1,050m intrinsic Base gives approximately **USD 2.224bn / HK$28.92 per share**. The US interquartile range implies approximately **HK$22.51–38.90 per share**. The raw US arithmetic mean implies HK$43.06, but is strongly affected by Absci's high coefficient.
+Applying the US median coefficient of **2.12x** to the prior Insilico USD 1,050m Base gave approximately **USD 2.224bn / HK$28.92 per share**. The US interquartile range implied approximately **HK$22.51–38.90 per share**. The raw US arithmetic mean implied HK$43.06, and was strongly affected by Absci's high coefficient.
 
-As an outlier sensitivity, excluding Absci gives a US mean coefficient of **2.00x** and median of **1.85x**, implying approximately **HK$27.35** and **HK$25.22 per share**, respectively. The Hong Kong cohort mean of **2.56x** implies approximately **USD 2.691bn / HK$34.99 per share**. With only two companies, the Hong Kong statistic is descriptive.
+As an outlier sensitivity, excluding Absci gave a US mean coefficient of **2.00x** and median of **1.85x**, implying approximately **HK$27.35** and **HK$25.22 per share**, respectively. The Hong Kong cohort mean of **2.56x** implied approximately **USD 2.691bn / HK$34.99 per share**. With only two companies, the Hong Kong statistic is descriptive.
 
-**Practical market-calibrated reference:** the US median and Hong Kong cohort mean imply a cross-market reference band of approximately **HK$28.9–35.0 per share**, with a simple midpoint near **HK$32.0**. This is presented after the separate exchange-cohort results; it is not a blended K coefficient and does not replace the intrinsic SOTP Base of HK$13.66.
-
-Peer SOTP Base figures are analyst estimates reconstructed from public financial, contractual, platform, and pipeline disclosures. The peer pass is deliberately coarse, as authorized for this comparison. The US arithmetic mean is not used as the central reference because the Absci denominator produces a high outlier; the US median and the separately reported Hong Kong result are more useful central comparisons. Peer values and coefficients are run-specific and must be rebuilt on future runs.
+Peer SOTP Base figures are analyst estimates reconstructed from public financial, contractual, platform, and pipeline disclosures. The peer pass was deliberately coarse, as authorized for that comparison. Peer values and coefficients are run-specific and must be rebuilt on future runs.
