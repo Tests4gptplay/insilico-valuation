@@ -38,6 +38,11 @@ class EventValuationTests(unittest.TestCase):
             "peak_penetration":0.25,"net_annual_price_usd":1000,"retained_commercial_share":0.8}])
         self.assertAlmostEqual(r["peak_net_sales_usd_m"],0.04)
 
+    def test_patient_funnel_requires_retained_commercial_share(self):
+        with self.assertRaises(ValueError):
+            patient_funnel_peak_sales([{"segment_id":"US","population":1000,"diagnosed_share":0.5,
+                "eligible_share":0.4,"peak_penetration":0.25,"net_annual_price_usd":1000}])
+
     def test_earned_receivable_requires_collection_probability(self):
         r=value_event_schedule([{"event_id":"rec","contract_state":"earned","cash_state":"unpaid",
             "net_cash_flow_usd_m":25,"event_year":2027}],0.1,"2026-01-01")
@@ -95,6 +100,14 @@ class PortfolioAndDilutionTests(unittest.TestCase):
         e={"cohorts":[{"cohort_id":"c","program_ids":["p1"],"new_program_count":1,
            "deal_conversion_probability":0.5,"per_deal_events":[],"cohort_costs":[]}]}
         with self.assertRaises(ValueError): value_future_collaboration_engine(e,0.1,"2026-01-01",existing_program_ids={"p1"})
+
+    def test_future_engine_does_not_assume_missing_per_deal_probability(self):
+        e={"cohorts":[{"cohort_id":"c","new_program_count":2,"deal_conversion_probability":0.5,
+           "per_deal_events":[{"event_id":"milestone","net_cash_flow_usd_m":100,"event_year":2028}],
+           "cohort_costs":[]}]}
+        r=value_future_collaboration_engine(e,0.1,"2026-01-01")
+        self.assertFalse(r["complete"])
+        self.assertEqual(r["unresolved_cohorts"][0]["reason"],"incomplete_event_or_cost_schedule")
 
     def test_option_dilution_uses_treasury_stock_method(self):
         r=diluted_share_count({"issued_m":100,"convertible_treatment":"none","convertible_shares_if_converted_m":0,"rsu_shares_m":0,"options":[{"shares_m":10,"strike_hkd":5}]},1000,7.8)
