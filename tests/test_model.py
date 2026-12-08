@@ -80,11 +80,11 @@ class PortfolioAndDilutionTests(unittest.TestCase):
         with self.assertRaises(ValueError): value_future_collaboration_engine(e,0.1,"2026-01-01",existing_program_ids={"p1"})
 
     def test_option_dilution_uses_treasury_stock_method(self):
-        r=diluted_share_count({"issued_m":100,"options":[{"shares_m":10,"strike_hkd":5}]},1000,7.8)
+        r=diluted_share_count({"issued_m":100,"convertible_treatment":"none","convertible_shares_if_converted_m":0,"rsu_shares_m":0,"options":[{"shares_m":10,"strike_hkd":5}]},1000,7.8)
         self.assertGreater(r["fully_diluted_shares_m"],100); self.assertLess(r["option_incremental_shares_m"],10)
 
     def test_compute_uses_explicit_sections_and_completeness(self):
-        i={"valuation_date":"2026-12-08","fx_usd_hkd":7.8,"discount_rate":0.1,"shares":{"issued_m":100,"options":[]},
+        i={"valuation_date":"2026-12-08","fx_usd_hkd":7.8,"discount_rate":0.1,"shares":{"issued_m":100,"convertible_treatment":"none","convertible_shares_if_converted_m":0,"rsu_shares_m":0,"options":[]},
            "net_financial_assets":{"items":[{"name":"cash","direction":"asset","amount_usd_m":100}],
                                    "working_capital_treatment":"no_separate_adjustment"},"scenarios":{"base":{}}}
         a={"universe_complete":True,"clinical_assets":[],"discovery_programs":[],"platform_cash_flows":[],
