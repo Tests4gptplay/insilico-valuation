@@ -68,6 +68,22 @@ The AI assistant currently conducting the repository task (for example, ChatGPT 
 
 Determine available write permissions before any repository mutation. This project’s default run behavior is read-only with respect to valuation data and conclusions. The Agent may modify methodology or code only when the user explicitly asks for repository changes. A final valuation run by itself authorizes research and calculation, not persistence of its research data or report.
 
+## Calculation engine v2 — mandatory execution model
+
+Use `src/model.py` as an event-based calculation engine, not as a pre-filled company valuation. The engine calculates dated net cash flows from Agent-reviewed inputs. It must not reintroduce generic per-asset compression or residual platform values.
+
+- Value clinical assets from dated commercial cash flows and separate stage-gated development costs. Apply only the remaining joint clinical success probability; cost incurrence probabilities are separate and reflect whether each spend is reached.
+- Value PCC/discovery programs individually by stable program ID and retained economic events. Do not use a portfolio count multiplied by a generic upfront and generic license probability.
+- Value signed contracts from event-level net cash flows. Contract trigger status, accounting status, and cash status are separate. An accounting-recognized but unpaid earned right remains eligible for receivable valuation; cash already received is excluded from future PV.
+- Unknown material amounts, probabilities, and timing remain unresolved. Preserve low/high bounds where supported and report valuation completeness; do not silently convert missing inputs to zero.
+- Model licensing from the complete retained payment and obligation schedule. Select between licensing and self-development only when they are mutually exclusive paths.
+- Model future collaboration cohorts from new-program production, deal conversion, per-deal event schedules, and cohort costs. Exclude current assets and signed rights by identity.
+- Use explicit platform cash flows and corporate costs. Do not add generic `R&D franchise`, `AI increment`, or residual platform value.
+- Reconcile financial assets, working capital, convertibles, options, RSUs, and dilution explicitly. Options use treasury-stock dilution at the model-implied share price; convertibles are treated as debt or if-converted, never both.
+- Provide all required run-specific sections, including explicit empty lists for genuinely empty categories. Invoke the CLI with explicit temporary paths; no repository data defaults are available.
+
+The detailed input contract, formulas, completeness rules, and component ownership are defined in `docs/CALCULATION_ENGINE_DESIGN.md`. The contract event shape is `schemas/contract_economics.schema.json` v2.0.0 and the asset shape is `schemas/asset_portfolio.schema.json`.
+
 ## Advanced comparable-company SOTP valuation
 
 When the user requests or authorizes the advanced market-comparable valuation, execute `docs/COMPARABLE_SOTP_ADVANCED.md` as a distinct secondary valuation module.
