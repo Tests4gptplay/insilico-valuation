@@ -40,6 +40,18 @@ Trace realized value into valuation-date cash, receivables, contract assets/liab
 
 Include platform or AI-related value only where a distinct and supportable economic mechanism can be identified. Avoid arbitrary residual premiums or duplicate capitalization of the same programs and collaborations.
 
+## Calculation engine v2
+
+The reusable Python model is an event-based SOTP/rNPV calculator. It calculates explicit dated net cash flows and keeps research judgment with the AI Agent. Follow `docs/CALCULATION_ENGINE_DESIGN.md` for the complete design.
+
+The primary SOTP components are net financial assets, remaining signed contract rights, asset/indication-level clinical rNPV, individually valued PCC/discovery programs, explicit platform cash flows, future new-program collaboration cohorts, and central corporate costs. The model has no generic R&D-franchise or AI residual add-on.
+
+Clinical commercial cash flows use only the remaining joint clinical probability. Future development costs are probability-weighted by the chance each spend is incurred. Licensing is a full alternative payment/obligation schedule. PCC programs are valued individually. Future collaboration value is based on new-program cohorts and explicit conversion, per-deal event, and cohort-cost assumptions.
+
+Contract events retain independent contract, accounting, and cash states. Earned unpaid rights remain eligible for receivable valuation; received cash is excluded from future PV. Unknown material inputs remain unresolved, supported ranges are propagated, and each scenario carries a completeness flag. Event IDs and economic-right IDs support single-destination inclusion.
+
+The financial bridge itemizes assets and claims and explicitly reconciles working capital. Convertibles are treated as debt or if-converted. Options use treasury-stock dilution at the model-implied price. Inputs are temporary run data and every category is supplied explicitly, including empty arrays.
+
 ## Advanced comparable-company SOTP cross-check
 
 An optional advanced module applies the same SOTP Base architecture to selected listed peers, then compares each peer's independently calculated SOTP equity value with its same-date public-market equity capitalization:
