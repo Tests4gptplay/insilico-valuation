@@ -18,6 +18,17 @@ GitHub Actions validates the Python toolkit. It does not independently perform r
 | Base | 1,182 | 14.50 |
 | Bull | 1,850 | 22.61 |
 
+The clean-start intrinsic SOTP Base is approximately **USD 1.18 billion**, or **HK$14.50 per share**, using approximately **635.8 million fully diluted shares** under the model-implied treasury-stock method. The Base components are net financial assets of approximately USD 856m; remaining retained contractual rights of USD 140m; clinical-asset rNPV of USD 356m; individually assessed early-stage PCC value of USD 50m; independent software/platform DCF of USD 35m; future collaboration cohorts of USD 45m; and present value of central operating costs of approximately USD 300m.
+
+The financial bridge starts from the latest disclosed 30 June 2026 cash and financial-investment balances, adds the approximately USD 301.6m net proceeds from the August 2026 convertible-bond issue, and reconciles receivables, borrowings, leases, payables and the estimated cost of outstanding contract-performance obligations. The convertible is treated on an if-converted basis: its proceeds remain in financial resources and the 41.175m potential conversion shares are included in dilution. November 2026 issued shares, treasury shares, outstanding options and RSUs are reflected in the share calculation. Post-June operating cash movements are scenario-tested because a later balance sheet has not been published.
+
+Clinical rNPV is assigned to Insilico-retained proprietary programs. Partnered clinical programs are valued through the future contractual economics retained by Insilico, rather than capitalized again as wholly owned drug assets. The Rentosertib estimate incorporates the Phase IIa efficacy signal and the subsequent Phase III start while retaining the uncertainty associated with a small Phase IIa study and longer-duration confirmation. The ISM6331 estimate reflects its early human response signal and ongoing dose selection. Headline collaboration caps are not treated as present value: only risk-adjusted future retained cash flows are included, and historical receipts are reflected through financial resources rather than counted again.
+
+The scenario spread is driven by clinical transition and commercial adoption assumptions, future milestone and royalty realization, early-stage program conversion, post-period financial movements, and the duration of central operating costs. The intrinsic SOTP above is the current valuation conclusion. Comparable-company market-pricing analysis is a separate cross-check and is not included in the intrinsic SOTP.
+
+
+This section records the current valuation estimate. On each new valuation run, independently reconstruct current facts, rights, evidence, and assumptions; do not use this table as a starting value. Keep research materials and intermediate calculations out of README and the repository.
+
 ### ISM9528 per-share sensitivity · 16 December 2026
 
 The [15 December close](https://www.laohu8.com/m/hq/s/03696/) was **HK$32.36**. The published Base of **HK$14.50** sits 55.2% below that close. The December 8 summary does not itemize ISM9528, so the amount already included is unknown.
@@ -30,18 +41,7 @@ The [15 December close](https://www.laohu8.com/m/hq/s/03696/) was **HK$32.36**. 
 | 50 | 11.40 | 0.14 | 14.64 |
 | 100 | 22.80 | 0.28 | 14.78 |
 
-These hypothetical values include downstream risks, retained economics and future costs. The calculation holds earlier costs fixed and assumes certain Phase I initiation. Multiply the increment by the probability of initiation if lower. Each USD 50m of conditional net value adds HK$0.14 at the published dilution and FX. The interview alone cannot establish the asset's dollar value or a revised company price target.
-
-The clean-start intrinsic SOTP Base is approximately **USD 1.18 billion**, or **HK$14.50 per share**, using approximately **635.8 million fully diluted shares** under the model-implied treasury-stock method. The Base components are net financial assets of approximately USD 856m; remaining retained contractual rights of USD 140m; clinical-asset rNPV of USD 356m; individually assessed early-stage PCC value of USD 50m; independent software/platform DCF of USD 35m; future collaboration cohorts of USD 45m; and present value of central operating costs of approximately USD 300m.
-
-The financial bridge starts from the latest disclosed 30 June 2026 cash and financial-investment balances, adds the approximately USD 301.6m net proceeds from the August 2026 convertible-bond issue, and reconciles receivables, borrowings, leases, payables and the estimated cost of outstanding contract-performance obligations. The convertible is treated on an if-converted basis: its proceeds remain in financial resources and the 41.175m potential conversion shares are included in dilution. November 2026 issued shares, treasury shares, outstanding options and RSUs are reflected in the share calculation. Post-June operating cash movements are scenario-tested because a later balance sheet has not been published.
-
-Clinical rNPV is assigned to Insilico-retained proprietary programs. Partnered clinical programs are valued through the future contractual economics retained by Insilico, rather than capitalized again as wholly owned drug assets. The Rentosertib estimate incorporates the Phase IIa efficacy signal and the subsequent Phase III start while retaining the uncertainty associated with a small Phase IIa study and longer-duration confirmation. The ISM6331 estimate reflects its early human response signal and ongoing dose selection. Headline collaboration caps are not treated as present value: only risk-adjusted future retained cash flows are included, and historical receipts are reflected through financial resources rather than counted again.
-
-The scenario spread is driven by clinical transition and commercial adoption assumptions, future milestone and royalty realization, early-stage program conversion, post-period financial movements, and the duration of central operating costs. The intrinsic SOTP above is the current valuation conclusion. Comparable-company market-pricing analysis is a separate cross-check and is not included in the intrinsic SOTP.
-
-
-This section records the current valuation estimate. On each new valuation run, independently reconstruct current facts, rights, evidence, and assumptions; do not use this table as a starting value. Keep research materials and intermediate calculations out of README and the repository.
+These hypothetical values include downstream risks, retained economics and future costs. The calculation holds earlier costs fixed and assumes certain Phase I initiation. Multiply the increment by the probability of initiation if lower. Under this probability change, each USD 50m of conditional net value adds HK$0.14 at the published dilution and FX. The interview alone cannot establish the asset's dollar value or a revised company price target.
 
 ## Run isolation
 
