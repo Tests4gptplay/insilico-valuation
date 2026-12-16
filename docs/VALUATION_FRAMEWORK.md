@@ -20,6 +20,10 @@ For each material item, verify identity, current status, effective date, economi
 
 Use asset- and indication-specific rNPV where the evidence supports it. Establish the remaining development pathway and costs, matched clinical reference classes, trial endpoint evidence, regulatory path, commercial opportunity, retained rights, and launch economics. Separate endpoint success, phase transition, filing, and approval probabilities. Use conditional probabilities only for transitions remaining at the valuation date.
 
+### Evidence-driven early clinical risk updates
+
+Separate the registry's phase label from completed development events and residual regulatory requirements. Exploratory human PK, tolerability and PD can materially reduce specific remaining development risks before conventional Phase I completion. Evaluate contemporaneous, data-linked public statements by accountable scientific executives as a distinct evidence source, alongside the underlying measurements and trial design. Update the relevant conditional transition and its timing, then propagate the effect through dependent development costs and commercial or licensing cash flows. For indications with rapid observable responses, distinguish experimental human PD from controlled patient outcomes and assess each indication separately. Use matched cohorts and document evidence dependence, calibration or scenario-based uncertainty in the temporary working analysis. See `research/valuation/AGENT.md` for the operating procedure.
+
 ## Commercial valuation
 
 Build a bottom-up patient funnel using sourced epidemiology, diagnosis, treatment eligibility, competitive positioning, standard of care, net price, adoption, geography, launch timing, and company economics. Explain each analyst assumption and quantify uncertainty.

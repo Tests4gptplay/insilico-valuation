@@ -57,6 +57,7 @@ The AI assistant currently conducting the repository task (for example, ChatGPT 
 - Keep conditional, triggered-but-unpaid, recurring, and commercial cash flows distinct.
 - For each pipeline, classify indication, pathology/phenotype, mechanism/modality, endpoint, treatment setting, and remaining clinical event; research matched historical cohorts before estimating conditional phase-transition probabilities.
 - Keep trial endpoint success, program phase transition, filing, and regulatory approval as separate outcomes. Multiply only transitions remaining from the valuation-date state.
+- Assess exploratory human PK/PD and observed tolerability against the actual remaining development events, including data-linked public assessments by accountable scientific executives. Update the specific conditional transition, timing, and dependent economics using the procedure in `research/valuation/AGENT.md`; distinguish formal clinical advancement from the evidence that de-risks it.
 - Probabilities must describe a specific event from the valuation date with an explicit empirical or mechanistic basis. Avoid double-counting nested probabilities and do not invent qualitative multipliers.
 - Use event-level expected timing and signed net cash flows; partner-funded receipts are positive and Insilico obligations are negative.
 - Preserve identity across programs, agreements, rights, and events during the current analysis to prevent duplicate SOTP inclusion.
