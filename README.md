@@ -10,38 +10,19 @@ GitHub Actions validates the Python toolkit. It does not independently perform r
 
 ## Latest valuation conclusion
 
-**Valuation date: 2026-12-08** · **Currency: USD; HKD per-share values translated at USD/HKD 7.8**
+**16 December 2026 · Intrinsic SOTP · Partial coverage · USD/HKD 7.8**
 
-| Scenario | Equity value (USD m) | Implied value per share (HKD) |
-|---|---:|---:|
-| Bear | 747 | 9.22 |
-| Base | 1,182 | 14.50 |
-| Bull | 1,850 | 22.61 |
+| Scenario | Equity estimate (USD m) | Diluted shares (m) | Value per share (HKD) |
+|---|---:|---:|---:|
+| Bear | 507.7 | 630.19 | 6.28 |
+| Base | 967.5 | 635.79 | **11.87** |
+| Bull | 3,137.6 | 640.67 | 38.20 |
 
-The clean-start intrinsic SOTP Base is approximately **USD 1.18 billion**, or **HK$14.50 per share**, using approximately **635.8 million fully diluted shares** under the model-implied treasury-stock method. The Base components are net financial assets of approximately USD 856m; remaining retained contractual rights of USD 140m; clinical-asset rNPV of USD 356m; individually assessed early-stage PCC value of USD 50m; independent software/platform DCF of USD 35m; future collaboration cohorts of USD 45m; and present value of central operating costs of approximately USD 300m.
+The event-based model estimates Base equity at **USD 967.5m**. Net financial assets contribute USD 807.6m, clinical programs USD 267.9m, modeled partner payments USD 27.1m, discovery programs USD 9.1m and software USD 14.9m. Future collaboration cohorts consume a net USD 0.6m and central expenses reduce value by USD 158.5m. Figures are rounded. The calculation assumes bond conversion and uses treasury-stock dilution.
 
-The financial bridge starts from the latest disclosed 30 June 2026 cash and financial-investment balances, adds the approximately USD 301.6m net proceeds from the August 2026 convertible-bond issue, and reconciles receivables, borrowings, leases, payables and the estimated cost of outstanding contract-performance obligations. The convertible is treated on an if-converted basis: its proceeds remain in financial resources and the 41.175m potential conversion shares are included in dilution. November 2026 issued shares, treasury shares, outstanding options and RSUs are reflected in the share calculation. Post-June operating cash movements are scenario-tested because a later balance sheet has not been published.
+Rentosertib contributes USD 159.2m in Base. The largest upside depends on successful development outside China and commercial uptake. ISM9528's modeled self-development cash flows yield approximately −USD 1.0m in Base after expected development costs and USD 180.5m in Bull. The scenarios reflect different patient outcomes, launch dates and adoption. The model values continued development and leaves the option to license or discontinue unpriced.
 
-Clinical rNPV is assigned to Insilico-retained proprietary programs. Partnered clinical programs are valued through the future contractual economics retained by Insilico, rather than capitalized again as wholly owned drug assets. The Rentosertib estimate incorporates the Phase IIa efficacy signal and the subsequent Phase III start while retaining the uncertainty associated with a small Phase IIa study and longer-duration confirmation. The ISM6331 estimate reflects its early human response signal and ongoing dose selection. Headline collaboration caps are not treated as present value: only risk-adjusted future retained cash flows are included, and historical receipts are reflected through financial resources rather than counted again.
-
-The scenario spread is driven by clinical transition and commercial adoption assumptions, future milestone and royalty realization, early-stage program conversion, post-period financial movements, and the duration of central operating costs. The intrinsic SOTP above is the current valuation conclusion. Comparable-company market-pricing analysis is a separate cross-check and is not included in the intrinsic SOTP.
-
-
-This section records the current valuation estimate. On each new valuation run, independently reconstruct current facts, rights, evidence, and assumptions; do not use this table as a starting value. Keep research materials and intermediate calculations out of README and the repository.
-
-### ISM9528 per-share sensitivity · 16 December 2026
-
-The [15 December close](https://www.laohu8.com/m/hq/s/03696/) was **HK$32.36**. The published Base of **HK$14.50** sits 55.2% below that close. The December 8 summary does not itemize ISM9528, so the amount already included is unknown.
-
-[Exploratory human exposure](https://www.hkexnews.hk/listedco/listconews/sehk/2026/1117/2026111701273.pdf) and the reported management assessment support testing a stronger early advancement outlook. The table isolates the effect of raising the probability of reaching Phase II from **67.2%** ([historical lower-abuse-potential pain cohort, Table 1](https://doi.org/10.1097/ALN.0000000000004265)) to **90%** in an optimistic stress test. Both probabilities assume formal Phase I starts. The interview provides no calibrated probability.
-
-| Net value conditional on Phase II entry, discounted to today (USD m) | Incremental equity (USD m) | Increment per share (HKD) | Illustrative Base if the benchmark was embedded (HKD) |
-|---:|---:|---:|---:|
-| 25 | 5.70 | 0.07 | 14.57 |
-| 50 | 11.40 | 0.14 | 14.64 |
-| 100 | 22.80 | 0.28 | 14.78 |
-
-These hypothetical values include downstream risks, retained economics and future costs. The calculation holds earlier costs fixed and assumes certain Phase I initiation. Multiply the increment by the probability of initiation if lower. Under this probability change, each USD 50m of conditional net value adds HK$0.14 at the published dilution and FX. The interview alone cannot establish the asset's dollar value or a revised company price target.
+**Coverage.** The engine flags incomplete coverage. Post-June cash movements, option strikes and partner payments are estimates. Undisclosed royalties, additional milestones and unquantified program rights remain unresolved. The results are scenario estimates for the modeled scope.
 
 ## Run isolation
 
@@ -79,11 +60,11 @@ Example invocation: python src/model.py --inputs /tmp/run/inputs.json --assets /
 
 The framework covers current net financial assets and dilution, proprietary clinical-asset rNPV, event-level partnered rights, individually valued PCC/discovery programs, explicit platform cash flows, future collaboration cohorts, central corporate costs, scenario construction, and sensitivity analysis. The Agent must establish the current perimeter and evidence independently on each run.
 
-## Advanced valuation: comparable-company SOTP market pricing
+## Historical comparable-company analysis · December 2026\n\nThe following comparison uses the December 8 valuation and December 7 market data. It predates the December 16 intrinsic scenarios.
 
 The advanced cross-market comparison has been rebuilt using a fresh, same-method peer SOTP Base for each selected company. Market capitalization is measured at the 7 December 2026 close; peer financial and operating information uses the latest available 2026 disclosures. All values below are USD millions unless stated otherwise. Hong Kong market capitalizations are translated at USD/HKD 7.8.
 
-### Current comparable-company cross-check
+### December 8 comparable-company cross-check
 
 | Cohort | n | Mean K | Median K | 25th–75th percentile K | Implied Insilico equity value at Base (mean / median, USD m) | Implied value per share (mean / median, HKD) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -110,12 +91,12 @@ Peer SOTP Base estimates use the same economic component map: net financial asse
 
 ### Application to Insilico
 
-The current intrinsic Base remains **USD 1,182m / HK$14.50 per share**. Applying the peer coefficients only as separate market-pricing cross-checks gives:
+The December 8 intrinsic Base was **USD 1,182m / HK$14.50 per share**. Applying the peer coefficients only as separate market-pricing cross-checks gives:
 
 - **US cohort:** mean-based HK$35.58; median-based HK$24.92 per share.
 - **Hong Kong cohort:** mean-based HK$23.45; median-based HK$24.07 per share.
 - **US outlier sensitivity (excluding Absci):** mean-based HK$27.37 per share.
 
-The US median and Hong Kong median converge around **HK$24–25 per share**. The US arithmetic mean is materially higher because the Absci coefficient is 5.28x. This comparison therefore points to a market-pricing overlay above the intrinsic Base, with the central peer signal closer to HK$24–25 than the unadjusted US mean. It does not change the primary intrinsic SOTP or its Bear/Base/Bull values.
+The US median and Hong Kong median converge around **HK$24–25 per share**. The US arithmetic mean is materially higher because the Absci coefficient is 5.28x. This comparison therefore points to a market-pricing overlay above the intrinsic Base, with the central peer signal closer to HK$24–25 than the unadjusted US mean. 
 
 Peer selection and valuation-date facts were refreshed for this pass. Market capitalization uses equity value, not enterprise value; peer SOTP denominators are equity values after the peer-level financial and operating claims bridge.
