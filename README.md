@@ -18,6 +18,20 @@ GitHub Actions validates the Python toolkit. It does not independently perform r
 | Base | 1,182 | 14.50 |
 | Bull | 1,850 | 22.61 |
 
+### ISM9528 per-share sensitivity · 16 December 2026
+
+The [15 December close](https://www.laohu8.com/m/hq/s/03696/) was **HK$32.36**. The published Base of **HK$14.50** sits 55.2% below that close. The December 8 summary does not itemize ISM9528, so the amount already included is unknown.
+
+[Exploratory human exposure](https://www.hkexnews.hk/listedco/listconews/sehk/2026/1117/2026111701273.pdf) and the reported management assessment support testing a stronger early advancement outlook. The table isolates the effect of raising the probability of reaching Phase II from **67.2%** ([historical lower-abuse-potential pain cohort, Table 1](https://doi.org/10.1097/ALN.0000000000004265)) to **90%** in an optimistic stress test. Both probabilities assume formal Phase I starts. The interview provides no calibrated probability.
+
+| Net value conditional on Phase II entry, discounted to today (USD m) | Incremental equity (USD m) | Increment per share (HKD) | Illustrative Base if the benchmark was embedded (HKD) |
+|---:|---:|---:|---:|
+| 25 | 5.70 | 0.07 | 14.57 |
+| 50 | 11.40 | 0.14 | 14.64 |
+| 100 | 22.80 | 0.28 | 14.78 |
+
+These hypothetical values include downstream risks, retained economics and future costs. The calculation holds earlier costs fixed and assumes certain Phase I initiation. Multiply the increment by the probability of initiation if lower. Each USD 50m of conditional net value adds HK$0.14 at the published dilution and FX. The interview alone cannot establish the asset's dollar value or a revised company price target.
+
 The clean-start intrinsic SOTP Base is approximately **USD 1.18 billion**, or **HK$14.50 per share**, using approximately **635.8 million fully diluted shares** under the model-implied treasury-stock method. The Base components are net financial assets of approximately USD 856m; remaining retained contractual rights of USD 140m; clinical-asset rNPV of USD 356m; individually assessed early-stage PCC value of USD 50m; independent software/platform DCF of USD 35m; future collaboration cohorts of USD 45m; and present value of central operating costs of approximately USD 300m.
 
 The financial bridge starts from the latest disclosed 30 June 2026 cash and financial-investment balances, adds the approximately USD 301.6m net proceeds from the August 2026 convertible-bond issue, and reconciles receivables, borrowings, leases, payables and the estimated cost of outstanding contract-performance obligations. The convertible is treated on an if-converted basis: its proceeds remain in financial resources and the 41.175m potential conversion shares are included in dilution. November 2026 issued shares, treasury shares, outstanding options and RSUs are reflected in the share calculation. Post-June operating cash movements are scenario-tested because a later balance sheet has not been published.
@@ -26,7 +40,6 @@ Clinical rNPV is assigned to Insilico-retained proprietary programs. Partnered c
 
 The scenario spread is driven by clinical transition and commercial adoption assumptions, future milestone and royalty realization, early-stage program conversion, post-period financial movements, and the duration of central operating costs. The intrinsic SOTP above is the current valuation conclusion. Comparable-company market-pricing analysis is a separate cross-check and is not included in the intrinsic SOTP.
 
-**Focused clinical-risk assessment — 2026-12-16 (ISM9528).** The completed exploratory human dosing study and favorable PK, together with the scientific co-CEO's data-linked assessment of Phase I advancement in the December 15 CCTV interview excerpt, support treating ISM9528 as a human-exposure-de-risked early asset rather than a conventional pre-human PCC. This primarily improves the remaining Phase I advancement outlook and the evidence available for dose selection. Formal Phase I remains the next development milestone; controlled patient evidence of analgesic efficacy and adequate therapeutic exposure will be a major subsequent value driver. As a sensitivity, an illustrative Phase I advancement probability of 85–95%, holding downstream clinical and commercial assumptions constant, implies approximately **1.26–1.41×** the approval-weighted commercial cash-flow PV versus the historical lower-perceived-abuse pain cohort and **2.13–2.38×** versus the recent novel-pain development cohort. This is a scoped risk sensitivity, before development-cost and licensing-path changes, not an updated company-wide SOTP; the December 8 comprehensive estimate remains the separately dated conclusion above. Each subsequent valuation run will independently reassess current clinical evidence and the full remaining development and economic pathway.
 
 This section records the current valuation estimate. On each new valuation run, independently reconstruct current facts, rights, evidence, and assumptions; do not use this table as a starting value. Keep research materials and intermediate calculations out of README and the repository.
 
